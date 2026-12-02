@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<script>/*clean-url*/(function(){if(location.protocol==="file:")return;var p=location.pathname,q=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(q!==p)history.replaceState(null,"",q+location.search+location.hash);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тематична атестація: Адмін бази «Смак» — СКБД (кухарі)</title>
+<meta name="description" content="Гра-атестація з розділу «Системи керування базами даних» для кухарів: 6 заявок у базі кафе — терміни, таблиці страв і замовлень, типи даних, зв’язки, сортування й фільтри. 12 балів.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css?v=23f00d98">
+<style>
+.mt [hidden]{ display:none !important; }
+.mt{ --acc:#a4373a; --acc2:#c9474b; --lime:#c3f53c; }
+.mt-hero{ display:grid; grid-template-columns: 1.4fr .8fr; gap: 20px; align-items:end; margin-bottom: 20px; }
+@media (max-width: 860px){ .mt-hero{ grid-template-columns: 1fr; } }
+.mt-hero .lead{ margin-bottom: 14px; }
+.mt-chips{ display:flex; flex-wrap:wrap; gap: 8px; }
+.mt-chip{ font-size: 12.5px; font-weight: 800; color:#d9def5; background: rgba(255,255,255,.05); border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 12px; }
+.mt-rules{ padding: 18px 20px; font-size: 13.5px; color: var(--muted); font-weight: 600; line-height: 1.6; }
+.mt-rules b{ color: var(--ink); }
+.mt-rules table{ width:100%; border-collapse: collapse; margin-top: 6px; }
+.mt-rules td{ padding: 3px 0; border-bottom: 1px dashed var(--border); } .mt-rules td:last-child{ text-align:right; color: var(--ink); font-weight: 800; }
+
+.gate{ padding: 22px; max-width: 640px; margin: 0 auto 24px; }
+.gate h2{ font-family: var(--font-display); margin: 0 0 8px; font-size: 20px; }
+.gate p{ color: var(--muted); font-weight: 600; margin: 0 0 14px; font-size: 14px; line-height: 1.6; }
+.gate .row{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 600px){ .gate .row{ grid-template-columns: 1fr; } }
+.gate label{ display:grid; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.gate input, .gate select{ font: 600 15px var(--font-body); color: var(--ink); background: #0d1430; border: 1.5px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; }
+.gate .err{ color: #fb7185; font-weight: 800; font-size: 13px; margin-top: 8px; }
+
+.hudm{ display:grid; grid-template-columns: 1.4fr repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 720px){ .hudm{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.hudm div{ background: var(--glass); border:1px solid var(--border); border-radius: 16px; padding: 10px 14px; min-width: 0; }
+.hudm small{ display:block; font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.hudm b{ font-family: var(--font-display); font-size: 17px; font-weight: 700; white-space: nowrap; overflow:hidden; text-overflow: ellipsis; display:block; }
+.dbbar{ height: 8px; border-radius: 8px; background: rgba(255,255,255,.08); overflow:hidden; margin-top: 6px; }
+.dbbar i{ display:block; height:100%; width:0; background: linear-gradient(90deg, var(--acc2), var(--lime)); transition: width .5s; }
+
+.tickets{ display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+@media (max-width: 900px){ .tickets{ grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.tk{ appearance:none; text-align:left; border: 1.5px solid var(--border-strong); background: var(--panel); color: var(--ink); border-radius: 14px; padding: 10px 11px; cursor:pointer; font-family: var(--font-body); min-width:0; }
+.tk small{ display:block; font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.tk b{ display:block; font-size: 13px; font-weight: 800; line-height: 1.3; margin-top: 2px; }
+.tk .st{ display:block; margin-top: 5px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.tk.cur{ border-color: var(--lime); box-shadow: 0 0 0 3px rgba(195,245,60,.14); }
+.tk.done{ background: rgba(195,245,60,.07); } .tk.done .st{ color: var(--lime); }
+
+/* вікно Access */
+.ax{ background:#f3f2f1; color:#201f1e; border-radius: 14px; overflow:hidden; box-shadow: var(--shadow-md); }
+.ax-title{ background: var(--acc); color:#fff; display:flex; align-items:center; gap: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+.ax-title .A{ width: 22px; height: 22px; border-radius: 5px; background:#fff; color: var(--acc); font-weight: 900; display:grid; place-items:center; font-size: 13px; }
+.ax-title .t{ white-space:nowrap; overflow:hidden; text-overflow: ellipsis; }
+.ax-title .w{ margin-left:auto; letter-spacing: 10px; opacity:.8; }
+.ax-rib{ display:flex; gap: 2px; background: var(--acc); padding: 0 8px; overflow:hidden; }
+.ax-rib span{ color:#fbe9ea; font-size: 12.5px; font-weight: 700; padding: 6px 10px; white-space:nowrap; } .ax-rib span.on{ background:#f3f2f1; color: var(--acc); border-radius: 6px 6px 0 0; }
+.ax-main{ display:grid; grid-template-columns: 200px minmax(0,1fr); min-height: 420px; }
+@media (max-width: 760px){ .ax-main{ grid-template-columns: 1fr; } .ax-nav{ display:none; } }
+.ax-nav{ background:#fff; border-right: 1px solid #e1dfdd; padding: 10px 0; font-size: 13px; }
+.ax-nav h5{ margin: 8px 12px 4px; font-size: 11px; color: var(--acc); text-transform: uppercase; letter-spacing: .5px; }
+.ax-nav div{ padding: 4px 14px; color:#323130; font-weight: 600; }
+.ax-body{ padding: 16px; min-width: 0; }
+.ax-status{ background: var(--acc); color:#fbe9ea; font-size: 12px; font-weight: 700; padding: 5px 12px; display:flex; justify-content:space-between; gap: 10px; }
+.brief{ display:flex; gap: 12px; align-items:flex-start; background:#fff; border:1px solid #e1dfdd; border-left: 4px solid var(--acc); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+.brief .av{ font-size: 28px; line-height: 1; }
+.brief b{ display:block; font-size: 15px; } .brief p{ margin: 3px 0 0; font-size: 14px; color:#3b3a39; font-weight: 600; line-height: 1.5; }
+.brief .pts{ margin-left:auto; flex-shrink:0; background: var(--acc); color:#fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 800; }
+.atask{ background:#fff; border:1px solid #e1dfdd; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+.atask.on{ border-color: var(--acc); box-shadow: 0 0 0 3px rgba(164,55,58,.14); }
+.atask h4{ margin: 0 0 8px; font-size: 14.5px; line-height: 1.45; display:flex; gap: 8px; }
+.atask h4 .n{ flex-shrink:0; width: 22px; height: 22px; border-radius: 6px; background: var(--acc); color:#fff; display:grid; place-items:center; font-size: 12px; }
+.atask .ans{ font-size: 12.5px; font-weight: 800; color:#107c10; margin-top: 6px; }
+.atask .ans.none{ color:#8a8886; }
+.ropts{ display:grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+@media (max-width: 600px){ .ropts{ grid-template-columns: 1fr; } }
+.ropt{ display:flex; gap: 8px; align-items:center; border: 1.5px solid #d2d0ce; border-radius: 8px; padding: 9px 10px; cursor:pointer; font-size: 14px; font-weight: 600; background:#fff; }
+.ropt:has(input:checked){ border-color: var(--acc); background:#fdf1f1; }
+.ropt input{ accent-color: var(--acc); width: 17px; height: 17px; margin: 0; flex-shrink:0; }
+.achips{ display:flex; flex-wrap:wrap; gap: 6px; }
+.achip{ border: 1.5px solid #d2d0ce; background:#fff; border-radius: 8px; padding: 8px 11px; font: 700 13.5px var(--font-body); cursor:pointer; color:#201f1e; }
+.achip.sel{ border-color: var(--acc); background:#fdf1f1; color: var(--acc); }
+.mt select.ax-sel, .mt input.ax-in{ font: 600 14px var(--font-body); color:#201f1e; background:#fff; border: 1.5px solid #d2d0ce; border-radius: 8px; padding: 8px 9px; }
+.mt select.ax-sel:focus, .mt input.ax-in:focus{ outline: none; border-color: var(--acc); }
+.mt input.ax-in{ width: 110px; }
+
+/* таблиця даних */
+.ds-wrap{ overflow-x:auto; border: 1px solid #c8c6c4; border-radius: 6px; background:#fff; -webkit-overflow-scrolling: touch; }
+.ds{ border-collapse: collapse; font-size: 13px; min-width: 100%; white-space: nowrap; }
+.ds th, .ds td{ border: 1px solid #e1dfdd; padding: 6px 9px; text-align:left; }
+.ds th{ background:#f3f2f1; font-weight: 800; color:#323130; position: relative; }
+.ds td.sel-mark, .ds th.sel-mark{ width: 18px; padding: 0; background:#f3f2f1; }
+.ds.click th:not(.sel-mark), .ds.click td{ cursor: pointer; }
+.ds.click td:hover{ background:#f6e9ea; }
+.ds tr.pick-row td{ background:#fbe3e4; } .ds td.pick-col, .ds th.pick-col{ background:#fbe3e4 !important; }
+.ds td.pick-cell{ outline: 2px solid var(--acc); outline-offset: -2px; background:#fbe3e4; }
+.ds-nav{ display:flex; gap: 10px; align-items:center; font-size: 12px; font-weight: 700; color:#605e5c; padding: 6px 2px; flex-wrap: wrap; }
+.ds th .hbtn{ appearance:none; border:0; background: transparent; font: 800 13px var(--font-body); color:#323130; cursor:pointer; display:flex; align-items:center; gap: 6px; padding: 0; }
+.ds th .hbtn::after{ content:'▾'; font-size: 11px; color:#8a8886; }
+.ds th .ic{ font-size: 11px; color: var(--acc); margin-left: 4px; }
+.menu{ position:absolute; z-index: 20; background:#fff; border:1px solid #c8c6c4; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.25); padding: 6px; min-width: 210px; font-size: 13px; color:#201f1e; }
+.menu button{ display:block; width:100%; text-align:left; border:0; background: transparent; padding: 8px 10px; border-radius: 6px; font: 600 13px var(--font-body); cursor:pointer; color:#201f1e; }
+.menu button:hover{ background:#f3f2f1; }
+.menu hr{ border:0; border-top: 1px solid #e1dfdd; margin: 4px 0; }
+.menu label{ display:flex; gap: 8px; align-items:center; padding: 4px 10px; font-weight: 600; cursor:pointer; }
+.menu .num{ display:flex; gap: 6px; align-items:center; padding: 4px 10px; }
+.menu .num input{ width: 90px; }
+.menu .ok{ background: var(--acc); color:#fff; text-align:center; margin-top: 4px; }
+.menu .ok:hover{ background: var(--acc2); }
+.tools{ display:flex; gap: 8px; flex-wrap: wrap; align-items:center; margin: 8px 0; }
+.abtn{ border: 0; border-radius: 8px; padding: 9px 14px; font: 800 13.5px var(--font-body); cursor:pointer; background: var(--acc); color:#fff; }
+.abtn.ghost{ background:#edebe9; color:#323130; }
+.abtn:disabled{ opacity: .5; cursor: default; }
+.flt{ font-size: 12px; font-weight: 800; color: var(--acc); }
+
+/* схема даних */
+.schema{ display:flex; gap: 26px; flex-wrap: wrap; justify-content:center; padding: 12px; background: #faf9f8; border:1px solid #e1dfdd; border-radius: 10px; margin-bottom: 12px; position:relative; }
+.tbox{ width: 160px; background:#fff; border: 1.5px solid #8a8886; border-radius: 6px; overflow:hidden; font-size: 13px; }
+.tbox h6{ margin:0; background: var(--acc); color:#fff; font-size: 13px; padding: 5px 8px; }
+.tbox div{ padding: 4px 8px; border-top: 1px solid #f3f2f1; font-weight: 600; }
+.tbox .k::before{ content:'🔑 '; }
+.tbox .hl{ background:#fbe3e4; color: var(--acc); font-weight: 800; }
+
+.ax-foot{ display:flex; gap: 10px; flex-wrap: wrap; align-items:center; margin-top: 12px; }
+.ax-foot .note{ font-size: 12.5px; font-weight: 700; color:#605e5c; }
+.locked-note{ background:#dff6dd; border:1px solid #9fd89f; color:#107c10; border-radius: 8px; padding: 10px 12px; font-weight: 800; font-size: 13.5px; }
+
+/* сертифікат */
+.cert{ margin-top: 18px; padding: 24px; text-align:center; }
+.cert .seal{ font-size: 46px; }
+.cert h2{ font-family: var(--font-display); margin: 6px 0; font-size: 22px; }
+.cert .big{ font-family: var(--font-display); font-size: 48px; font-weight: 700; background: linear-gradient(90deg, var(--acc2), var(--lime)); -webkit-background-clip:text; background-clip:text; color: transparent; }
+.cert .sub{ color: var(--muted); font-weight: 700; }
+.cert-grid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 16px 0; text-align:left; }
+@media (max-width: 600px){ .cert-grid{ grid-template-columns: 1fr 1fr; } }
+.cert-grid div{ background: rgba(255,255,255,.04); border:1px solid var(--border); border-radius: 12px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.cert-grid b{ display:block; color: var(--ink); font-size: 16px; font-family: var(--font-display); }
+.review{ text-align:left; margin-top: 12px; }
+.review h3{ font-size: 15px; margin: 16px 0 6px; font-family: var(--font-display); font-weight: 600; }
+.review li{ font-size: 13.5px; font-weight: 600; color: #d9def5; margin: 4px 0; line-height: 1.5; }
+.review li.bad{ color: #fbc4cd; } .review li small{ display:block; color: var(--muted); }
+.review ul{ list-style:none; padding:0; margin:0; }
+.send-st{ font-weight: 800; font-size: 13.5px; margin-top: 10px; }
+.send-st.ok{ color: var(--green); } .send-st.err{ color: var(--red); }
+.toastm{ position: fixed; left:50%; bottom: 22px; transform: translate(-50%, 160%); background:#0f1a33; border:1px solid rgba(195,245,60,.5); color: var(--ink); border-radius: 14px; padding: 11px 18px; font-weight: 800; font-size: 14px; z-index: 300; transition: transform .35s cubic-bezier(.2,1.4,.4,1); max-width: calc(100vw - 32px); text-align:center; }
+.toastm.show{ transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="logo" href="../">
+      <img src="../assets/logo.png" alt="Логотип КПЛТ">
+      <span class="brand"><b>Інформатика</b><small>КПЛТ</small></span>
+    </a>
+    <div class="links">
+      <a href="../">Головна</a>
+      <a href="../#rozdily" class="active">Розділи</a>
+      <a href="../pidruchnyk">Підручник</a>
+      <a href="../submit">Здати роботу</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap mt">
+  <div class="mt-hero">
+    <div>
+      <div class="eyebrow">Розділ 3 · Тематична атестація · Варіант для кухарів</div>
+      <h1>Адмін бази <span class="grad">«Смак»</span></h1>
+      <p class="lead">Кафе «Смак» переходить на електронний облік страв і замовлень — і шукає адміністратора бази даних. Виконай 6 заявок від кухні й залу в базі Access: терміни, таблиці, типи даних, зв’язки, сортування й фільтри — і отримай посаду головного адміністратора!</p>
+      <div class="mt-chips"><span class="mt-chip">🗂️ 6 заявок</span><span class="mt-chip">🎯 12 балів</span><span class="mt-chip">🔒 одна спроба</span><span class="mt-chip">📨 результат — учителю</span></div>
+    </div>
+    <div class="card-glass mt-rules">
+      <b>Бали за заявки</b>
+      <table>
+        <tr><td>1 · Планірка: терміни</td><td>3</td></tr>
+        <tr><td>2 · Огляд таблиці «Страви»</td><td>2</td></tr>
+        <tr><td>3 · Конструктор «Замовлення»</td><td>2</td></tr>
+        <tr><td>4 · Схема даних</td><td>1,5</td></tr>
+        <tr><td>5 · Термінові запити</td><td>2</td></tr>
+        <tr><td>6 · Довідник адміна</td><td>1,5</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card-glass gate" id="gate">
+    <h2>👷 Оформлення на роботу</h2>
+    <p>Атестацію можна пройти <b>лише один раз</b>. Кожну заявку підтверджуй кнопкою «Здати заявку» — після цього її не змінити. Правильні відповіді з’являться після завершення, а результат автоматично піде вчителю.</p>
+    <div class="row">
+      <label>Прізвище<input id="lastname" autocomplete="family-name"></label>
+      <label>Ім’я<input id="firstname" autocomplete="given-name"></label>
+      <label>Група<select id="klass"><option value="">— обери —</option><option>101</option><option>102</option><option>105</option><option>109</option><option>110</option><option>201</option><option>202</option><option>205</option><option>209</option><option>210</option><option>301</option><option>310</option></select></label>
+    </div>
+    <button class="btn" type="button" id="startBtn">🔑 Отримати доступ до бази</button>
+    <div class="err" id="gateErr" hidden></div>
+  </div>
+
+  <div id="game" hidden>
+    <div class="hudm">
+      <div><small>Адміністратор</small><b id="hWho">—</b></div>
+      <div><small>Заявки</small><b id="hDone">0 / 6</b></div>
+      <div><small>Час</small><b id="hTime">0:00</b></div>
+      <div><small>База відновлена</small><div class="dbbar"><i id="hBar"></i></div></div>
+    </div>
+    <div class="tickets" id="tickets"></div>
+    <div class="ax">
+      <div class="ax-title"><span class="A">A</span><span class="t" id="axTitle">Смак.accdb — Access</span><span class="w">— ▢ ✕</span></div>
+      <div class="ax-rib" id="axRib"><span>Файл</span><span class="on">Основне</span><span>Створити</span><span>Зовнішні дані</span><span>Знаряддя бази даних</span></div>
+      <div class="ax-main">
+        <div class="ax-nav">
+          <h5>Таблиці</h5><div>▦ Страви</div><div>▦ Замовлення</div><div>▦ Позиції</div><div>▦ Офіціанти</div>
+          <h5>Запити</h5><div>⧉ Замовлення_понад_500</div>
+          <h5>Форми</h5><div>▤ Нове_замовлення</div>
+          <h5>Звіти</h5><div>▥ Меню_на_друк</div>
+        </div>
+        <div class="ax-body" id="axBody"></div>
+      </div>
+      <div class="ax-status"><span id="axStatus">Готово</span><span>Смак.accdb</span></div>
+    </div>
+    <div class="gm-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn btn-ghost btn-sm" type="button" id="finishBtn">🏁 Завершити атестацію</button>
+    </div>
+  </div>
+
+  <div class="card-glass cert" id="cert" hidden>
+    <div class="seal" id="cSeal">🏅</div>
+    <div class="sub" id="cWho"></div>
+    <h2 id="cRank"></h2>
+    <div class="big" id="cScore"></div>
+    <div class="sub" id="cGrade"></div>
+    <div class="cert-grid" id="cGrid"></div>
+    <div class="send-st" id="sendSt"></div>
+    <button class="btn btn-ghost btn-sm" type="button" id="resendBtn" hidden>📨 Надіслати ще раз</button>
+    <div class="review" id="review"></div>
+  </div>
+</main>
+<div class="toastm" id="toast" role="status"></div>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-brand"><img src="../assets/logo.png" alt=""><div><b>Інформатика</b><small>Київський професійний ліцей транспорту</small></div></div>
+    <div class="sf-teacher">Викладач інформатики — <b>Шутько Максим Олександрович</b></div>
+    <div class="sf-links"><a href="../#rozdily">Розділи</a><a href="../submit">Здати роботу</a><a href="../qr-quest/">QR-квест</a><a href="https://kplt.in.ua/" target="_blank" rel="noopener">Сайт ліцею ↗</a></div>
+    <div class="sf-credits">Ілюстрації: <a href="https://storyset.com/" target="_blank" rel="noopener">Storyset</a>, <a href="https://undraw.co/" target="_blank" rel="noopener">unDraw</a></div>
+  </div>
+</footer>
+<script src="../assets/config.js"></script>
+<script>
+(function(){
+  var C = {"key": "inf-atest-r3-kafe", "lesson": "Розділ 3 — Тематична атестація (Адмін бази «Смак», кухарі)", "names": ["Планірка: терміни", "Огляд таблиці «Страви»", "Конструктор «Замовлення»", "Схема даних", "Термінові запити", "Довідник адміна"], "who": [["👨‍🍳", "Шеф-кухар Андрій", "Перш ніж дати доступ до бази, перевірю, чи знаєш ти основні терміни. 6 питань — по 0,5 бала."], ["👩‍🍳", "Су-шефиня Оля", "Відкрий таблицю «Страви» й покажи, де що лежить: клацай прямо в таблиці."], ["👨‍💻", "Програміст Денис", "Я почав таблицю «Замовлення» в режимі конструктора. Підбери кожному полю тип даних і обери первинний ключ."], ["👩‍💼", "Адміністраторка залу Віра", "Ось схема даних нашої бази. Розберися, як пов’язані таблиці й через які поля."], ["🧑‍🍳", "Менеджер кафе Тарас", "Термінові запити! Використовуй сортування й фільтри в заголовках стовпців (клацни на назву поля) і фіксуй результат."], ["👩‍💼", "Власниця кафе", "Останнє: склади довідник — для якої задачі який засіб Access потрібен."]], "titles": ["Смак.accdb — Access", "Страви : таблиця", "Замовлення : таблиця (конструктор)", "Схема даних", "Замовлення : таблиця", "Смак.accdb — Довідник"], "cert": "Сертифікат кафе «Смак»", "s2": {"table": "Страви", "rows": [[1, "Борщ український", "Супи", 350, 95, "Шевченко"], [2, "Солянка", "Супи", 300, 110, "Гончар"], [3, "Вареники з картоплею", "Гарячі страви", 250, 85, "Шевченко"], [4, "Котлета по-київськи", "Гарячі страви", 280, 165, "Лисенко"], [5, "Деруни зі сметаною", "Гарячі страви", 260, 90, "Гончар"], [6, "Салат «Олів’є»", "Салати", 200, 75, "Лисенко"], [7, "Сирники", "Десерти", 220, 80, "Шевченко"], [8, "Медовик", "Десерти", 150, 70, "Гончар"]], "cols": ["Код страви", "Назва", "Категорія", "Вихід, г", "Ціна", "Кухар"], "fields": [["Ціна", "ціна порції"], ["Вихід, г", "вага порції в грамах"], ["Кухар", "прізвище кухаря"]], "recCol": 1, "recQ": "Виділи <b>запис</b> про страву {x} — клацни будь-де в її рядку.", "recItem": "Запис про страву {x}", "cellIdCol": 1, "cellCol": "Категорія", "cellQ": "Клацни на <b>клітинку</b>, де записано категорію страви {x}.", "cellItem": "Клітинка з категорією страви {x}"}, "s3": {"table": "Замовлення", "key": "Код замовлення"}, "s4": {"tb": [["Офіціанти", ["Код офіціанта", "ПІБ", "Зміна"], "Код офіціанта"], ["Замовлення", ["Код замовлення", "Столик", "Дата", "Код офіціанта"], "Код замовлення"], ["Позиції", ["Код позиції", "Код замовлення", "Страва", "Кількість"], "Код позиції"]], "relQ": "Один офіціант за зміну приймає багато замовлень. Який тип зв’язку між таблицями «Офіціанти» і «Замовлення»?", "relItem": "Тип зв’язку «Офіціанти» → «Замовлення»", "relRight": "один-до-багатьох (один офіціант — багато замовлень)", "fkTable": "Замовлення", "fk": "Код офіціанта", "linkTable": "Позиції", "link": "Код замовлення", "linkQ": "Через яке поле таблиця «Позиції» пов’язана з таблицею «Замовлення»?", "linkItem": "Поле, що зв’язує «Позиції» із «Замовленнями»"}, "s5": {"rows": [[1, "03.11.2026", "Столик 1", "Супи", "Борщ ×2", 190, "Литвин"], [2, "03.11.2026", "Столик 4", "Гарячі страви", "Котлета по-київськи ×3", 495, "Бойко"], [3, "04.11.2026", "Столик 2", "Десерти", "Медовик ×4", 280, "Марченко"], [4, "04.11.2026", "Столик 6", "Гарячі страви", "Вареники ×6", 510, "Литвин"], [5, "05.11.2026", "Столик 3", "Салати", "Олів’є ×2", 150, "Бойко"], [6, "05.11.2026", "Столик 5", "Супи", "Солянка ×5", 550, "Марченко"], [7, "06.11.2026", "Столик 1", "Гарячі страви", "Деруни ×9", 810, "Литвин"], [8, "06.11.2026", "Столик 7", "Салати", "Олів’є ×4", 300, "Бойко"], [9, "07.11.2026", "Столик 2", "Десерти", "Сирники ×5", 400, "Марченко"], [10, "07.11.2026", "Столик 8", "Супи", "Борщ ×10", 950, "Литвин"], [11, "10.11.2026", "Столик 3", "Гарячі страви", "Котлета по-київськи ×4", 660, "Бойко"], [12, "10.11.2026", "Столик 5", "Салати", "Олів’є ×7", 525, "Марченко"]], "rcols": ["Дата", "Столик", "Категорія", "Страва", "Сума, грн", "Офіціант"], "people": ["Литвин", "Бойко", "Марченко"], "cats": ["Супи", "Гарячі страви", "Десерти"], "thr": [300, 500, 800], "peopleTask": "Покажи <b>лише замовлення офіціанта {x}</b> і зафіксуй.", "peopleItem": "Лише замовлення офіціанта {x}", "sortTask": "Покажи <b>усі</b> замовлення, відсортовані <b>від найбільшої суми</b> до найменшої, і зафіксуй.", "sortItem": "Усі замовлення від найбільшої суми до найменшої", "thrTask": "Покажи замовлення <b>на суму понад {x} грн</b> і зафіксуй.", "thrItem": "Замовлення на суму понад {x} грн", "cntTask": "Скільки замовлень у категорії <b>{x}</b>?", "cntItem": "Скільки замовлень у категорії {x}"}, "design": [["Код замовлення", "Лічильник", "автоматичний номер кожного замовлення"], ["Дата замовлення", "Дата й час", "коли гість зробив замовлення"], ["Сума", "Грошовий", "загальна вартість у гривнях"], ["Кількість гостей", "Число", "скільки людей за столиком"], ["Побажання гостя", "Короткий текст", "наприклад, «без цибулі»"], ["Доставка", "Так/Ні", "чи потрібна доставка додому"]], "match": [["Зручно вводити нові замовлення по одному на екрані", "Форма"], ["Збережене правило: усі десерти дорожчі за 80 грн", "Запит"], ["Меню для друку з цінами, згруповане за категоріями", "Звіт"], ["Зберігання всіх страв у рядках і стовпцях", "Таблиця"], ["Телефон гостя вводиться лише у вигляді (000) 000-00-00", "Маска введення"], ["Ціна страви не може бути меншою за 0 грн", "Умова на значення"]]}, MCQ = [["СКБД — це…", ["програма для створення баз даних і роботи з ними", "впорядкований набір даних про предметну область", "таблиця з рядками й стовпцями в Excel", "файл бази даних з розширенням .accdb"]], ["Як у базі даних називається рядок таблиці?", ["запис", "поле", "ключ", "звіт"]], ["Яке розширення має файл бази даних Microsoft Access?", [".accdb", ".xlsx", ".docx", ".pptx"]], ["Реляційна база даних — це база, у якій…", ["дані зберігаються в пов’язаних між собою таблицях", "дані зберігаються в одному текстовому документі", "усі дані записано в одну велику клітинку", "таблиці не можуть мати жодних зв’язків"]], ["Яка з цих СКБД є серверною?", ["MySQL", "Microsoft Access", "LibreOffice Base", "Microsoft Excel"]], ["Первинний ключ — це поле, яке…", ["однозначно визначає кожен запис таблиці", "завжди містить прізвище клієнта", "зв’язує базу з інтернетом і поштою", "може містити однакові значення"]]], TYPES = ["Короткий текст", "Число", "Дата й час", "Грошовий", "Так/Ні", "Лічильник"];
+  var CARS = C.s2.rows, REP = C.s5.rows, DESIGN = C.design, MATCH = C.match, LESSON = C.lesson;
+  var KEY = C.key, MAXP = [3, 2, 2, 1.5, 2, 1.5];
+  function F(t, x){ return t.replace('{x}', x); }
+  var NAMES = C.names, WHO = C.who;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(x){ return String(x).replace('.', ','); }
+  function half(c, n, max){ return Math.round(c / n * max * 2) / 2; }
+  function rint(n){ return Math.floor(Math.random() * n); }
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = rint(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var toastT; function toast(t){ var e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ e.classList.remove('show'); }, 2200); }
+
+  // ---------- стан ----------
+  var S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function newState(who){
+    var FIELDS = C.s2.fields, masters = C.s5.people, brands = C.s5.cats, thr = C.s5.thr;
+    var c1 = rint(CARS.length), c2 = (c1 + 1 + rint(CARS.length - 1)) % CARS.length;
+    return { who: who, t0: Date.now(), cur: 0, locked: [false, false, false, false, false, false], done: false,
+      v: { rec: c1, fld: FIELDS[rint(3)], cell: c2, master: masters[rint(3)], brand: brands[rint(3)], thr: thr[rint(3)],
+           // порядок варіантів у питаннях: правильна відповідь на позиції (i + зсув) % 4 — рівномірно
+           mcq: (function(){ var sh = rint(4); return MCQ.map(function(q, i){ var pos = (i + sh) % 4, rest = shuffle(q[1].slice(1)); rest.splice(pos, 0, q[1][0]); return rest; }); })(),
+           mright: shuffle(MATCH.map(function(m){ return m[1]; })) },
+      a: { mcq: [null, null, null, null, null, null], s2: { rec: null, fld: null, cell: null, cnt: '' }, s2step: 0,
+           types: DESIGN.map(function(){ return ''; }), key: null, rel: null, fk: null, link: null,
+           q: { master: null, sort: null, thr: null, cnt: '' }, match: MATCH.map(function(){ return ''; }) } };
+  }
+
+  // ---------- оцінювання (повертає бали й розбір) ----------
+  function visRows(view){ // view: {sort:{col,dir}, flt:{col:[values]}, num:{gt}}
+    var rows = REP.filter(function(r){
+      for (var c in view.flt){ if (view.flt[c] && view.flt[c].indexOf(String(r[+c])) < 0) return false; }
+      if (view.num != null && !(r[5] > view.num)) return false;
+      return true;
+    });
+    if (view.sort){ var c = view.sort.col, d = view.sort.dir; rows = rows.slice().sort(function(a, b){ var x = a[c], y = b[c]; if (c === 1){ x = x.split('.').reverse().join(''); y = y.split('.').reverse().join(''); } return (x > y ? 1 : x < y ? -1 : 0) * d || a[0] - b[0]; }); }
+    return rows;
+  }
+  function sameSet(ids, pred){ var want = REP.filter(pred).map(function(r){ return r[0]; }).sort(function(a,b){return a-b;}); var got = (ids || []).slice().sort(function(a,b){return a-b;}); return want.length === got.length && want.every(function(x, i){ return x === got[i]; }); }
+  function grade(){
+    var a = S.a, v = S.v, R = [];
+    // 1
+    var it = MCQ.map(function(q, i){ var o = v.mcq[i], ch = a.mcq[i]; return { q: q[0], ok: ch != null && o[ch] === q[1][0], your: ch != null ? o[ch] : '—', right: q[1][0] }; });
+    R.push({ pts: it.filter(function(x){ return x.ok; }).length * .5, items: it });
+    // 2
+    var car = CARS[v.rec], cc = CARS[v.cell], cnt = +String(a.s2.cnt).trim();
+    it = [ { q: F(C.s2.recItem, car[C.s2.recCol]), ok: a.s2.rec === car[0], your: a.s2.rec ? 'запис № ' + a.s2.rec : '—', right: 'рядок із кодом ' + car[0] },
+           { q: 'Поле, у якому зберігається ' + v.fld[1], ok: a.s2.fld === v.fld[0], your: a.s2.fld || '—', right: 'стовпець «' + v.fld[0] + '»' },
+           { q: F(C.s2.cellItem, cc[C.s2.cellIdCol]), ok: !!a.s2.cell && a.s2.cell[0] === cc[0] && a.s2.cell[1] === C.s2.cellCol, your: a.s2.cell ? 'запис ' + a.s2.cell[0] + ', поле «' + a.s2.cell[1] + '»' : '—', right: 'запис ' + cc[0] + ', поле «' + C.s2.cellCol + '» (' + cc[C.s2.cols.indexOf(C.s2.cellCol)] + ')' },
+           { q: 'Кількість записів у таблиці', ok: cnt === CARS.length, your: a.s2.cnt === '' ? '—' : a.s2.cnt, right: String(CARS.length) } ];
+    R.push({ pts: it.filter(function(x){ return x.ok; }).length * .5, items: it });
+    // 3
+    it = DESIGN.map(function(d, i){ return { q: 'Тип поля «' + d[0] + '»', ok: a.types[i] === d[1], your: a.types[i] || '—', right: d[1] }; });
+    it.push({ q: 'Первинний ключ таблиці «' + C.s3.table + '»', ok: a.key === C.s3.key, your: a.key || '—', right: C.s3.key });
+    R.push({ pts: half(it.filter(function(x){ return x.ok; }).length, it.length, 2), items: it });
+    // 4
+    var C4 = C.s4;
+    it = [ { q: C4.relItem, ok: a.rel === 'один-до-багатьох', your: a.rel || '—', right: C4.relRight },
+           { q: 'Зовнішній ключ у таблиці «' + C4.fkTable + '»', ok: a.fk === C4.fk, your: a.fk || '—', right: C4.fk },
+           { q: C4.linkItem, ok: a.link === C4.link, your: a.link || '—', right: C4.link } ];
+    R.push({ pts: it.filter(function(x){ return x.ok; }).length * .5, items: it });
+    // 5
+    var q = a.q, sortOk = !!q.sort && q.sort.length === REP.length && q.sort.every(function(id, i){ return i === 0 || cost(id) <= cost(q.sort[i - 1]); });
+    var bc = REP.filter(function(r){ return r[3] === v.brand; }).length;
+    var C5 = C.s5;
+    it = [ { q: F(C5.peopleItem, v.master), ok: sameSet(q.master, function(r){ return r[6] === v.master; }), your: q.master ? q.master.length + ' записів' : 'не зафіксовано', right: 'фільтр «' + C5.rcols[5] + '» = ' + v.master + ' (' + REP.filter(function(r){ return r[6] === v.master; }).length + ' записи)' },
+           { q: C5.sortItem, ok: sortOk, your: q.sort ? (q.sort.length === REP.length ? 'зафіксовано' : 'показано не всі записи') : 'не зафіксовано', right: 'сортування «' + C5.rcols[4] + '» за спаданням (Я→А), без фільтрів' },
+           { q: F(C5.thrItem, v.thr), ok: sameSet(q.thr, function(r){ return r[5] > v.thr; }), your: q.thr ? q.thr.length + ' записів' : 'не зафіксовано', right: 'числовий фільтр «' + C5.rcols[4] + '» більше ніж ' + v.thr + ' (' + REP.filter(function(r){ return r[5] > v.thr; }).length + ')' },
+           { q: F(C5.cntItem, v.brand), ok: +String(q.cnt).trim() === bc && String(q.cnt).trim() !== '', your: q.cnt === '' ? '—' : q.cnt, right: String(bc) } ];
+    R.push({ pts: it.filter(function(x){ return x.ok; }).length * .5, items: it });
+    // 6
+    it = MATCH.map(function(m, i){ return { q: m[0], ok: a.match[i] === m[1], your: a.match[i] || '—', right: m[1] }; });
+    R.push({ pts: half(it.filter(function(x){ return x.ok; }).length, it.length, 1.5), items: it });
+    var total = R.reduce(function(s, r){ return s + r.pts; }, 0);
+    return { R: R, total: total, grade: Math.max(1, Math.round(total)) };
+  }
+  function cost(id){ for (var i = 0; i < REP.length; i++) if (REP[i][0] === id) return REP[i][5]; }
+
+  // ---------- каркас ----------
+  function paintHud(){
+    var n = S.locked.filter(Boolean).length;
+    $('hWho').textContent = S.who.lastname + ' ' + S.who.firstname + ' · ' + S.who.klass;
+    $('hDone').textContent = n + ' / 6'; $('hBar').style.width = (n / 6 * 100) + '%';
+    $('tickets').innerHTML = NAMES.map(function(nm, i){
+      return '<button type="button" class="tk' + (i === S.cur ? ' cur' : '') + (S.locked[i] ? ' done' : '') + '" data-i="' + i + '"><small>Заявка ' + (i + 1) + ' · ' + fmt(MAXP[i]) + ' б</small><b>' + esc(nm) + '</b><span class="st">' + (S.locked[i] ? '✔ здано' : i === S.cur ? '● відкрита' : '○ очікує') + '</span></button>';
+    }).join('');
+  }
+  var tickT = null;
+  function clock(){ var s = Math.floor((Date.now() - S.t0) / 1000); $('hTime').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  $('tickets').addEventListener('click', function(e){ var b = e.target.closest('.tk'); if (!b) return; S.cur = +b.getAttribute('data-i'); save(); paintHud(); render(); });
+
+  function brief(i){
+    var w = WHO[i];
+    return '<div class="brief"><span class="av">' + w[0] + '</span><div><b>Заявка ' + (i + 1) + ' · ' + esc(w[1]) + '</b><p>' + esc(w[2]) + '</p></div><span class="pts">' + fmt(MAXP[i]) + ' б</span></div>';
+  }
+  function foot(i, ready){
+    if (S.locked[i]) return '<div class="ax-foot"><div class="locked-note">✔ Заявку здано. Відповіді вже не змінити — результат побачиш після завершення атестації.</div></div>';
+    return '<div class="ax-foot"><button class="abtn" type="button" data-act="lock">📤 Здати заявку</button><span class="note">' + (ready ? 'Усе заповнено.' : 'Є незаповнені завдання — їх буде зараховано як неправильні.') + '</span></div>';
+  }
+  function render(){
+    var i = S.cur, L = S.locked[i], dis = L ? ' disabled' : '';
+    $('axTitle').textContent = C.titles[i];
+    $('axStatus').textContent = ['Готово', 'Режим таблиці', 'Режим конструктора', 'Схема даних', 'Режим таблиці · фільтр', 'Готово'][i];
+    var h = brief(i), a = S.a, v = S.v;
+    if (i === 0){
+      h += MCQ.map(function(q, k){
+        return '<div class="atask"><h4><span class="n">' + (k + 1) + '</span><span>' + esc(q[0]) + '</span></h4><div class="ropts">' + v.mcq[k].map(function(o, j){
+          return '<label class="ropt"><input type="radio" name="m' + k + '" data-k="' + k + '" value="' + j + '"' + (a.mcq[k] === j ? ' checked' : '') + dis + '><span>' + esc(o) + '</span></label>'; }).join('') + '</div></div>';
+      }).join('');
+      h += foot(0, a.mcq.every(function(x){ return x != null; }));
+    }
+    if (i === 1){
+      var car = CARS[v.rec], cc = CARS[v.cell], st = a.s2step;
+      var T = [F(C.s2.recQ, '<b>' + esc(car[C.s2.recCol]) + '</b>'),
+               'Клацни на <b>поле</b>, у якому зберігається <b>' + esc(v.fld[1]) + '</b>.',
+               F(C.s2.cellQ, '<b>' + esc(cc[C.s2.cellIdCol]) + '</b>'),
+               'Скільки <b>записів</b> у таблиці «' + C.s2.table + '»? <input class="ax-in" id="s2cnt" inputmode="numeric" value="' + esc(a.s2.cnt) + '"' + dis + '>'];
+      var ANS = [a.s2.rec ? 'Обрано запис № ' + a.s2.rec : null, a.s2.fld ? 'Обрано поле «' + a.s2.fld + '»' : null, a.s2.cell ? 'Обрано клітинку: запис ' + a.s2.cell[0] + ', поле «' + a.s2.cell[1] + '»' : null, null];
+      h += T.map(function(t, k){ return '<div class="atask' + (k === st && k < 3 && !L ? ' on' : '') + '" data-step="' + k + '"><h4><span class="n">' + (k + 1) + '</span><span>' + t + '</span></h4>' + (k < 3 ? '<div class="ans' + (ANS[k] ? '' : ' none') + '">' + (ANS[k] || (k === st ? '👉 Активне завдання — клацни в таблиці' : 'Ще не виконано (клацни на завдання, щоб зробити активним)')) + '</div>' : '') + '</div>'; }).join('');
+      var cols = C.s2.cols;
+      h += '<div class="ds-wrap"><table class="ds' + (L ? '' : ' click') + '" id="dsCars"><thead><tr><th class="sel-mark"></th>' + cols.map(function(c){ return '<th data-col="' + c + '" class="' + (a.s2.fld === c && st === 1 ? 'pick-col' : '') + '">' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        CARS.map(function(r){ return '<tr data-id="' + r[0] + '" class="' + (a.s2.rec === r[0] ? 'pick-row' : '') + '"><td class="sel-mark"></td>' + r.map(function(x, j){
+          var pc = a.s2.cell && a.s2.cell[0] === r[0] && a.s2.cell[1] === cols[j];
+          return '<td data-col="' + cols[j] + '" class="' + (pc ? 'pick-cell' : '') + (a.s2.fld === cols[j] ? ' pick-col' : '') + '">' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') +
+        '</tbody></table></div><div class="ds-nav">Запис: ◂ ▸ з ? &nbsp;·&nbsp; Без фільтра &nbsp;·&nbsp; Пошук</div>';
+      h += foot(1, !!(a.s2.rec && a.s2.fld && a.s2.cell && String(a.s2.cnt).trim()));
+    }
+    if (i === 2){
+      h += '<div class="ds-wrap"><table class="ds"><thead><tr><th>🔑</th><th>Ім’я поля</th><th>Тип даних</th><th>Опис</th></tr></thead><tbody>' + DESIGN.map(function(d, k){
+        return '<tr><td><input type="radio" name="pk" value="' + esc(d[0]) + '"' + (a.key === d[0] ? ' checked' : '') + dis + ' aria-label="Первинний ключ: ' + esc(d[0]) + '" style="accent-color:#a4373a;width:17px;height:17px"></td><td><b>' + esc(d[0]) + '</b></td><td><select class="ax-sel" data-k="' + k + '"' + dis + '><option value="">— тип —</option>' +
+          TYPES.map(function(t){ return '<option' + (a.types[k] === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></td><td style="white-space:normal;color:#605e5c">' + esc(d[2]) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      h += '<div class="ds-nav">Познач 🔑 поле, яке буде первинним ключем, і обери тип даних для кожного поля. Бали: 7 відповідей → 2 бали.</div>';
+      h += foot(2, a.key && a.types.every(Boolean));
+    }
+    if (i === 3){
+      var TB = C.s4.tb;
+      h += '<div class="schema">' + TB.map(function(t){ return '<div class="tbox"><h6>' + t[0] + '</h6>' + t[1].map(function(f){
+        var hl = (t[0] === C.s4.fkTable && a.fk === f) || (t[0] === C.s4.linkTable && a.link === f);
+        return '<div class="' + (f === t[2] ? 'k' : '') + (hl ? ' hl' : '') + '">' + f + '</div>'; }).join('') + '</div>'; }).join('') + '</div>';
+      h += '<div class="atask"><h4><span class="n">1</span><span>' + C.s4.relQ + '</span></h4><div class="achips">' +
+        ['один-до-одного', 'один-до-багатьох', 'багато-до-багатьох'].map(function(x){ return '<button type="button" class="achip' + (a.rel === x ? ' sel' : '') + '" data-set="rel" data-v="' + x + '"' + dis + '>' + x + '</button>'; }).join('') + '</div></div>';
+      h += '<div class="atask"><h4><span class="n">2</span><span>Яке поле в таблиці «' + C.s4.fkTable + '» є <b>зовнішнім ключем</b> (посилається на іншу таблицю)?</span></h4><div class="achips">' +
+        TB[1][1].map(function(x){ return '<button type="button" class="achip' + (a.fk === x ? ' sel' : '') + '" data-set="fk" data-v="' + x + '"' + dis + '>' + x + '</button>'; }).join('') + '</div></div>';
+      h += '<div class="atask"><h4><span class="n">3</span><span>' + C.s4.linkQ + '</span></h4><div class="achips">' +
+        TB[2][1].map(function(x){ return '<button type="button" class="achip' + (a.link === x ? ' sel' : '') + '" data-set="link" data-v="' + x + '"' + dis + '>' + x + '</button>'; }).join('') + '</div></div>';
+      h += foot(3, a.rel && a.fk && a.link);
+    }
+    if (i === 4){
+      var q = a.q;
+      var QT = [['master', F(C.s5.peopleTask, v.master), q.master], ['sort', C.s5.sortTask, q.sort], ['thr', F(C.s5.thrTask, v.thr), q.thr]];
+      h += QT.map(function(t, k){ return '<div class="atask"><h4><span class="n">' + (k + 1) + '</span><span>' + t[1] + '</span></h4><div class="tools"><button class="abtn ghost" type="button" data-fix="' + t[0] + '"' + dis + '>📌 Зафіксувати поточний вигляд</button><span class="ans' + (t[2] ? '' : ' none') + '">' + (t[2] ? 'Зафіксовано: ' + t[2].length + ' записів' : 'ще не зафіксовано') + '</span></div></div>'; }).join('');
+      h += '<div class="atask"><h4><span class="n">4</span><span>' + F(C.s5.cntTask, v.brand) + ' <input class="ax-in" id="s5cnt" inputmode="numeric" value="' + esc(q.cnt) + '"' + dis + '></span></h4></div>';
+      h += '<div class="tools"><button class="abtn ghost" type="button" data-act="reset"' + dis + '>↺ Зняти всі фільтри й сортування</button><span class="flt" id="fltInfo"></span></div>';
+      h += '<div class="ds-wrap" style="position:relative"><div id="dsRep"></div></div><div class="ds-nav" id="repNav"></div>';
+      h += foot(4, q.master && q.sort && q.thr && String(q.cnt).trim());
+    }
+    if (i === 5){
+      h += MATCH.map(function(m, k){ return '<div class="atask"><h4><span class="n">' + (k + 1) + '</span><span>' + esc(m[0]) + '</span></h4><select class="ax-sel" data-m="' + k + '"' + dis + '><option value="">— обери засіб —</option>' +
+        v.mright.map(function(r){ return '<option' + (a.match[k] === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></div>'; }).join('');
+      h += foot(5, a.match.every(Boolean));
+    }
+    $('axBody').innerHTML = h;
+    if (i === 4) renderRep();
+  }
+
+  // ---------- заявка 5: жива таблиця ----------
+  var VIEW = { sort: null, flt: {}, num: null };
+  var RCOLS = C.s5.rcols;
+  function renderRep(){
+    var rows = visRows(VIEW), L = S.locked[4];
+    $('dsRep').innerHTML = '<table class="ds"><thead><tr>' + RCOLS.map(function(c, j){
+      var col = j + 1, ic = (VIEW.sort && VIEW.sort.col === col ? (VIEW.sort.dir > 0 ? '↑' : '↓') : '') + (VIEW.flt[col] || (col === 5 && VIEW.num != null) ? '⏷' : '');
+      return '<th><button type="button" class="hbtn" data-col="' + col + '"' + (L ? ' disabled' : '') + '>' + c + (ic ? '<span class="ic">' + ic + '</span>' : '') + '</button></th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr data-id="' + r[0] + '">' + r.slice(1).map(function(x){ return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    var fl = Object.keys(VIEW.flt).filter(function(k){ return VIEW.flt[k]; }).length + (VIEW.num != null ? 1 : 0);
+    $('repNav').textContent = 'Записів показано: ' + rows.length + ' з ' + REP.length + (fl ? ' · Відфільтровано' : ' · Без фільтра') + (VIEW.sort ? ' · Сортування: ' + RCOLS[VIEW.sort.col - 1] + (VIEW.sort.dir > 0 ? ' ↑' : ' ↓') : '');
+    $('fltInfo').textContent = fl ? '⏷ Фільтрів: ' + fl : '';
+  }
+  function closeMenu(){ var m = document.querySelector('.menu'); if (m){ m.parentNode.style.minHeight = ''; m.remove(); } }
+  function openMenu(btn, col){
+    closeMenu();
+    var m = document.createElement('div'); m.className = 'menu';
+    var vals = REP.map(function(r){ return String(r[col]); }).filter(function(x, i, a){ return a.indexOf(x) === i; }).sort();
+    var cur = VIEW.flt[col];
+    var h = '<button type="button" data-m="asc">↑ Сортувати від А до Я (за зростанням)</button><button type="button" data-m="desc">↓ Сортувати від Я до А (за спаданням)</button><hr>';
+    if (col === 5) h += '<div class="num">Більше ніж <input class="ax-in" id="numIn" inputmode="numeric" value="' + (VIEW.num != null ? VIEW.num : '') + '"></div>';
+    else h += vals.map(function(x){ return '<label><input type="checkbox" value="' + esc(x) + '"' + (!cur || cur.indexOf(x) >= 0 ? ' checked' : '') + '> ' + esc(x) + '</label>'; }).join('');
+    h += '<button type="button" class="ok" data-m="ok">Застосувати фільтр</button><button type="button" data-m="clear">✕ Зняти фільтр з поля</button>';
+    m.innerHTML = h; m.setAttribute('data-col', col);
+    var wrap = btn.closest('.ds-wrap'); wrap.appendChild(m);
+    var bx = btn.getBoundingClientRect(), wx = wrap.getBoundingClientRect();
+    m.style.top = (bx.bottom - wx.top + wrap.scrollTop + 4) + 'px';
+    m.style.left = Math.max(4, Math.min(bx.left - wx.left + wrap.scrollLeft, wrap.scrollWidth - 220)) + 'px';
+    if (wrap.clientHeight < m.offsetTop + m.offsetHeight + 8) wrap.style.minHeight = (m.offsetTop + m.offsetHeight + 8) + 'px';
+  }
+  function menuAct(m, act){
+    var col = +m.getAttribute('data-col');
+    if (act === 'asc' || act === 'desc') VIEW.sort = { col: col, dir: act === 'asc' ? 1 : -1 };
+    else if (act === 'clear'){ if (col === 5) VIEW.num = null; else delete VIEW.flt[col]; }
+    else if (act === 'ok'){
+      if (col === 5){ var x = $('numIn').value.trim().replace(/\s/g, ''); VIEW.num = x === '' ? null : +x; if (isNaN(VIEW.num)) VIEW.num = null; }
+      else { var ch = Array.prototype.filter.call(m.querySelectorAll('input[type=checkbox]'), function(c){ return c.checked; }).map(function(c){ return c.value; });
+             var all = m.querySelectorAll('input[type=checkbox]').length; VIEW.flt[col] = ch.length === all ? null : ch; if (!VIEW.flt[col]) delete VIEW.flt[col]; }
+    }
+    closeMenu(); var w = document.querySelector('#dsRep'); if (w) w.parentNode.style.minHeight = ''; renderRep();
+  }
+
+  // ---------- події ----------
+  $('axBody').addEventListener('click', function(e){
+    var i = S.cur, a = S.a, L = S.locked[i];
+    var mb = e.target.closest('.menu button'); if (mb){ menuAct(mb.closest('.menu'), mb.getAttribute('data-m')); return; }
+    if (e.target.closest('.menu')) return;
+    var act = e.target.closest('[data-act]');
+    if (act && act.getAttribute('data-act') === 'lock'){ lock(i); return; }
+    if (act && act.getAttribute('data-act') === 'reset'){ VIEW = { sort: null, flt: {}, num: null }; closeMenu(); renderRep(); return; }
+    if (L) return;
+    if (i === 1){
+      var tk = e.target.closest('.atask[data-step]'); if (tk && +tk.getAttribute('data-step') < 3 && !e.target.closest('input')){ a.s2step = +tk.getAttribute('data-step'); save(); render(); return; }
+      var cell = e.target.closest('#dsCars td, #dsCars th'); if (!cell || cell.classList.contains('sel-mark') && !cell.closest('tr').getAttribute('data-id')) return;
+      var tr = cell.closest('tr'), id = +tr.getAttribute('data-id') || null, col = cell.getAttribute('data-col');
+      if (a.s2step === 0){ if (!id) return; a.s2.rec = id; }
+      else if (a.s2step === 1){ if (!col) return; a.s2.fld = col; }
+      else if (a.s2step === 2){ if (!id || !col) return; a.s2.cell = [id, col]; }
+      else return;
+      if (a.s2step < 2) a.s2step++; else a.s2step = 3;
+      save(); render(); return;
+    }
+    var chip = e.target.closest('.achip[data-set]'); if (chip && i === 3){ a[chip.getAttribute('data-set')] = chip.getAttribute('data-v'); save(); render(); return; }
+    if (i === 4){
+      var hb = e.target.closest('.hbtn'); if (hb){ var open = document.querySelector('.menu'); if (open && +open.getAttribute('data-col') === +hb.getAttribute('data-col')) closeMenu(); else openMenu(hb, +hb.getAttribute('data-col')); return; }
+      var fx = e.target.closest('[data-fix]'); if (fx){ a.q[fx.getAttribute('data-fix')] = visRows(VIEW).map(function(r){ return r[0]; }); save(); render(); toast('📌 Вигляд таблиці зафіксовано'); return; }
+      closeMenu();
+    }
+  });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.menu') && !e.target.closest('.hbtn')) closeMenu(); });
+  $('axBody').addEventListener('change', function(e){
+    var i = S.cur, a = S.a, t = e.target; if (S.locked[i]) return;
+    if (i === 0 && t.name && t.name[0] === 'm'){ a.mcq[+t.getAttribute('data-k')] = +t.value; }
+    else if (i === 2 && t.name === 'pk'){ a.key = t.value; }
+    else if (i === 2 && t.hasAttribute('data-k')){ a.types[+t.getAttribute('data-k')] = t.value; }
+    else if (i === 5 && t.hasAttribute('data-m')){ a.match[+t.getAttribute('data-m')] = t.value; }
+    else return;
+    save(); var f = document.querySelector('.ax-foot .note'); if (f) { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  });
+  $('axBody').addEventListener('input', function(e){
+    if (S.locked[S.cur]) return;
+    if (e.target.id === 's2cnt') S.a.s2.cnt = e.target.value;
+    if (e.target.id === 's5cnt') S.a.q.cnt = e.target.value;
+    save();
+  });
+
+  function lock(i){
+    if (!confirm('Здати заявку ' + (i + 1) + '? Після цього відповіді змінити не можна.')) return;
+    S.locked[i] = true;
+    var nx = S.locked.indexOf(false); if (nx >= 0) S.cur = nx;
+    save(); paintHud(); render(); window.scrollTo({ top: $('tickets').getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+    toast(nx >= 0 ? '✔ Заявку ' + (i + 1) + ' здано! Наступна — заявка ' + (nx + 1) : '✔ Усі заявки здано!');
+    if (nx < 0) finish(true);
+  }
+  $('finishBtn').addEventListener('click', function(){
+    var left = S.locked.filter(function(x){ return !x; }).length;
+    if (!confirm(left ? 'Не здано заявок: ' + left + '. Їх відповіді буде зараховано як є (порожні — як неправильні). Завершити атестацію?' : 'Завершити атестацію?')) return;
+    finish(true);
+  });
+
+  // ---------- завершення ----------
+  function rankOf(t){ return t >= 10 ? ['🏆', 'Головний адміністратор бази даних'] : t >= 7 ? ['🥇', 'Адміністратор бази даних'] : t >= 4 ? ['🥈', 'Оператор бази даних'] : ['🎓', 'Стажер бази даних']; }
+  function finish(send){
+    S.locked = S.locked.map(function(){ return true; });
+    var G = grade(); S.done = true; S.result = { total: G.total, grade: G.grade, parts: G.R.map(function(r){ return r.pts; }) }; S.t1 = S.t1 || Date.now(); save();
+    clearInterval(tickT); showCert(G);
+    if (send && !S.sent) sendResult(G);
+  }
+  function showCert(G){
+    $('gate').hidden = true; $('game').hidden = true; $('cert').hidden = false;
+    var rk = rankOf(G.total), sec = Math.round(((S.t1 || Date.now()) - S.t0) / 1000);
+    $('cSeal').textContent = rk[0]; $('cRank').textContent = rk[1];
+    $('cWho').textContent = C.cert + ' · ' + S.who.lastname + ' ' + S.who.firstname + ', група ' + S.who.klass;
+    $('cScore').textContent = fmt(G.total) + ' / 12';
+    $('cGrade').textContent = 'Оцінка: ' + G.grade + ' з 12 · час: ' + Math.floor(sec / 60) + ' хв ' + sec % 60 + ' с';
+    $('cGrid').innerHTML = G.R.map(function(r, i){ return '<div>' + (i + 1) + '. ' + esc(NAMES[i]) + '<b>' + fmt(r.pts) + ' / ' + fmt(MAXP[i]) + '</b></div>'; }).join('');
+    $('review').innerHTML = '<h3 style="text-align:center">Розбір відповідей</h3>' + G.R.map(function(r, i){
+      return '<h3>Заявка ' + (i + 1) + ' · ' + esc(NAMES[i]) + ' — ' + fmt(r.pts) + ' / ' + fmt(MAXP[i]) + '</h3><ul>' + r.items.map(function(x){
+        return '<li class="' + (x.ok ? '' : 'bad') + '">' + (x.ok ? '✅ ' : '❌ ') + esc(x.q) + '<small>Твоя відповідь: ' + esc(x.your) + (x.ok ? '' : ' · Правильно: ' + esc(x.right)) + '</small></li>'; }).join('') + '</ul>';
+    }).join('');
+    paintSend();
+  }
+  function paintSend(){
+    var st = $('sendSt');
+    if (S.sent === true){ st.textContent = '✓ Результат надіслано вчителю.'; st.className = 'send-st ok'; $('resendBtn').hidden = true; }
+    else if (S.sent === 'err'){ st.textContent = '✕ Не вдалося надіслати результат. Перевір інтернет і натисни «Надіслати ще раз».'; st.className = 'send-st err'; $('resendBtn').hidden = false; }
+    else { st.textContent = '⏳ Надсилаю результат учителю…'; st.className = 'send-st'; $('resendBtn').hidden = true; }
+  }
+  function sendResult(G){
+    if (typeof SCRIPT_URL === 'undefined' || SCRIPT_URL.indexOf('ВСТАВ_СЮДИ') !== -1){ S.sent = 'err'; save(); paintSend(); return; }
+    var L = ['РЕЗУЛЬТАТ: ' + fmt(G.total) + '/12 балів — оцінка ' + G.grade + ' (' + rankOf(G.total)[1] + ')', 'Заявки: ' + G.R.map(function(r, i){ return (i + 1) + ') ' + fmt(r.pts) + '/' + fmt(MAXP[i]); }).join(', '), ''];
+    G.R.forEach(function(r, i){ L.push('— Заявка ' + (i + 1) + ': ' + NAMES[i]); r.items.forEach(function(x){ L.push((x.ok ? '✓ ' : '✗ ') + x.q + ' → ' + x.your); }); });
+    var data = new URLSearchParams({ lastname: S.who.lastname, firstname: S.who.firstname, klass: S.who.klass, lesson: LESSON, worktype: 'Тематичне оцінювання (авто)', link: '', answer: L.join('\n'), timestamp: new Date().toLocaleString('uk-UA') });
+    S.sent = null; paintSend();
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() })
+      .then(function(){ S.sent = true; save(); paintSend(); })
+      .catch(function(){ S.sent = 'err'; save(); paintSend(); });
+  }
+  $('resendBtn').addEventListener('click', function(){ sendResult(grade()); });
+
+  // ---------- старт ----------
+  $('startBtn').addEventListener('click', function(){
+    var w = { lastname: $('lastname').value.trim(), firstname: $('firstname').value.trim(), klass: $('klass').value };
+    if (!w.lastname || !w.firstname || !w.klass){ $('gateErr').hidden = false; $('gateErr').textContent = 'Заповни, будь ласка, прізвище, ім’я та групу.'; return; }
+    S = newState(w); save(); begin();
+  });
+  function begin(){
+    $('gate').hidden = true; $('game').hidden = false; paintHud(); render(); clock(); tickT = setInterval(clock, 1000);
+  }
+  if (S && S.done){ if (S.sent !== true) S.sent = 'err'; showCert(grade()); }
+  else if (S && S.who) begin();
+  window.__atest = { C: C, get S(){ return S; }, grade: grade, visRows: visRows, REP: REP, CARS: CARS, MCQ: MCQ, DESIGN: DESIGN, MATCH: MATCH, get VIEW(){ return VIEW; } };
+})();
+</script>
+</body>
+</html>
