@@ -34,7 +34,7 @@
     <p class="lead">Як влаштовані бази даних, чому таблиці зв’язують між собою та як у СКБД Microsoft Access створювати таблиці, форми, шукати й фільтрувати записи.</p>
   </div></div>
   </div>
-  <div class="sec-meta"><span class="tag-pill">9 тем</span><span class="tag-pill tag-green">2 з матеріалами</span><div class="progress"><i id="secBar"></i></div><span class="progress-label" id="secPct"></span><span class="sec-actions"><a class="btn btn-sm" href="../kartky?r=3">🃏 Картки розділу</a><button class="btn btn-ghost btn-sm" onclick="setAll(true)">Розгорнути все</button><button class="btn btn-ghost btn-sm" onclick="setAll(false)">Згорнути все</button></span></div>
+  <div class="sec-meta"><span class="tag-pill">9 тем</span><span class="tag-pill tag-green">3 з матеріалами</span><div class="progress"><i id="secBar"></i></div><span class="progress-label" id="secPct"></span><span class="sec-actions"><a class="btn btn-sm" href="../kartky?r=3">🃏 Картки розділу</a><button class="btn btn-ghost btn-sm" onclick="setAll(true)">Розгорнути все</button><button class="btn btn-ghost btn-sm" onclick="setAll(false)">Згорнути все</button></span></div>
   <section class="topics">
 <details class="topic" id="tema-01" data-i="1">
   <summary><span class="num"><span>01</span></span><span class="t-title">Система управління базами даних Microsoft Office Access</span><span class="t-badges"></span><span class="chev">▼</span></summary>
@@ -141,15 +141,45 @@
   </div>
 </details>
 <details class="topic" id="tema-07" data-i="7">
-  <summary><span class="num"><span>07</span></span><span class="t-title">Практична робота. Створення бази даних у середовищі СУБД, створення форм і введення даних</span><span class="t-badges"><span class="badge badge-warn">практична</span></span><span class="chev">▼</span></summary>
+  <summary><span class="num"><span>07</span></span><span class="t-title">Практична робота. Створення бази даних у середовищі СУБД, створення форм і введення даних</span><span class="t-badges"><span class="badge badge-warn">практична</span><span class="badge badge-done">є матеріали</span></span><span class="chev">▼</span></summary>
   <div class="topic-body">
     <p class="t-text">Створи форму для зручного введення даних у свою таблицю за допомогою майстра форм, налаштуй її вигляд і внеси щонайменше 10 записів.</p>
     <!-- ПРЕЗЕНТАЦІЯ: встав код вбудовування з Google Slides (iframe) всередину блоку slides нижче -->
     <div class="slides"></div>
+    <h3 class="t-h">Навіщо потрібні форми</h3>
+    <p class="t-p">Таблиця показує всі записи одразу — це зручно, щоб переглянути дані, але незручно, щоб їх уводити: рядки довгі, легко влучити не в ту клітинку. Форма — це «вікно-анкета», яке показує один запис: поля розміщені одне під одним, з підписами, списками й прапорцями. Дані, введені у форму, одразу зберігаються в таблиці.</p>
+    <div class="t-cards"><div><b>📋 Таблиця</b><span>зберігає дані; показує багато записів одразу</span></div><div><b>📝 Форма</b><span>зручне введення й перегляд записів по одному; сама даних не зберігає</span></div><div><b>🔍 Запит</b><span>відбирає записи за умовою</span></div><div><b>🖨️ Звіт</b><span>оформлює дані для друку</span></div></div>
+    <h3 class="t-h">Способи створити форму в Access</h3>
+    <div class="t-cards"><div><b>Форма (одним клацанням)</b><span>Створити → Форма: Access сам будує форму з усіма полями виділеної таблиці</span></div><div><b>Майстер форм</b><span>Створити → Майстер форм: покроково обираєш таблицю, поля, макет і ім’я</span></div><div><b>Пуста форма</b><span>Створити → Пуста форма: поля перетягуєш зі списку вручну</span></div><div><b>Конструктор форм</b><span>повний контроль над розміщенням і властивостями кожного елемента</span></div></div>
+    <h3 class="t-h">Кроки майстра форм</h3>
+    <ol class="t-timeline"><li><span class="tl-date">Крок 1</span><span class="tl-text">У списку «Таблиці/запити» обери таблицю. Кнопкою &gt; перенеси потрібні поля зі «Доступних» у «Вибрані» (&gt;&gt; — усі одразу). Поле-лічильник «Код» можна не додавати: Access заповнює його сам.</span></li><li><span class="tl-date">Крок 2</span><span class="tl-text">Обери макет: «В один стовпець» (один запис, поля одне під одним — найзручніше для введення), «Табличний», «Таблиця даних» або «Вирівняний».</span></li><li><span class="tl-date">Крок 3</span><span class="tl-text">Введи ім’я форми, наприклад «Запис на ремонт».</span></li><li><span class="tl-date">Крок 4</span><span class="tl-text">Обери «Відкрити форму для перегляду й введення даних» і натисни «Готово».</span></li></ol>
+    <h3 class="t-h">Режими роботи з формою</h3>
+    <ul class="t-list"><li>Режим форми — для введення й перегляду даних (так працює користувач).</li><li>Режим макета — видно дані, можна міняти розмір і розташування полів.</li><li>Режим конструктора — повне налаштування: елементи керування, їхні властивості, заголовок і примітки форми.</li></ul>
+    <h3 class="t-h">Елементи керування форми</h3>
+    <div class="t-cards"><div><b>Напис</b><span>текст-підпис поля або заголовок форми</span></div><div><b>Текстове поле</b><span>введення тексту, чисел, дат</span></div><div><b>Поле зі списком</b><span>вибір одного з готових варіантів — без помилок і різнописів</span></div><div><b>Прапорець</b><span>значення Так/Ні одним дотиком</span></div><div><b>Кнопка</b><span>дія: зберегти, новий запис, закрити форму</span></div><div><b>Вкладення / рисунок</b><span>фото товару, логотип</span></div></div>
+    <p class="t-p">Щоб уводити дані без помилок, у конструкторі таблиці або форми налаштовують: маску введення (телефон (000) 000-00-00), умову на значення (ціна &gt; 0), значення за замовчуванням (сьогоднішня дата), обов’язкове поле.</p>
+    <h3 class="t-h">Введення даних через форму</h3>
+    <ul class="t-list"><li>Переходь між полями клавішею Tab, до попереднього — Shift+Tab.</li><li>Внизу форми — кнопки навігації: перший ◀◀, попередній ◀, «Запис 3 з 10», наступний ▶, останній ▶▶ і новий запис ▶✱.</li><li>Запис зберігається автоматично, коли переходиш до іншого запису або закриваєш форму. Олівець ✏️ зліва означає, що зміни ще не збережені.</li><li>Скасувати введення в поточному записі — клавіша Esc.</li><li>Якщо значення не відповідає типу поля, Access покаже повідомлення й не збереже запис — виправ дані.</li><li>Видалити запис: Основне → Видалити → Видалити запис. Видалення незворотне!</li></ul>
+    <h3 class="t-h">Хід практичної роботи (в Access)</h3>
+    <ol class="t-timeline"><li><span class="tl-date">1</span><span class="tl-text">Відкрий свою базу з попередньої практичної (або створи нову: Файл → Створити → Пуста база даних).</span></li><li><span class="tl-date">2</span><span class="tl-text">Перевір у конструкторі таблиці типи полів, ключове поле, маску для телефону та підстановку (список) для поля з варіантами.</span></li><li><span class="tl-date">3</span><span class="tl-text">Створи форму майстром: Створити → Майстер форм → таблиця → поля → «В один стовпець» → ім’я.</span></li><li><span class="tl-date">4</span><span class="tl-text">У режимі макета зроби форму охайною: заголовок, однакова ширина полів, за бажанням — логотип.</span></li><li><span class="tl-date">5</span><span class="tl-text">Внеси через форму щонайменше 10 записів. Перевір у таблиці, що всі вони там з’явилися.</span></li><li><span class="tl-date">6</span><span class="tl-text">Збережи базу й покажи вчителю форму та таблицю (або надішли файл .accdb).</span></li></ol>
+    <p class="t-p">Немає комп’ютера з Access? Пройди інтерактив «Майстер форм» на телефоні — він повторює ті самі кроки й зараховується як практична робота.</p>
+    <div class="t-block"><h4>Перевір себе</h4><ol class="t-quiz"><li>Чим форма відрізняється від таблиці? Де насправді зберігаються дані?</li><li>Назви чотири способи створити форму в Access.</li><li>Який макет майстра форм найзручніший для введення даних і чому?</li><li>Для якого поля доречно використати поле зі списком, а для якого — прапорець?</li><li>Як у формі перейти до нового запису? Коли запис зберігається?</li></ol></div>
     <div class="t-block"><h4>Ключові поняття</h4><dl class="t-terms">
       <div><dt>Форма</dt><dd>об’єкт для зручного введення та перегляду записів по одному</dd></div>
       <div><dt>Майстер форм</dt><dd>покроковий помічник створення форми</dd></div>
+      <div><dt>Елемент керування</dt><dd>об’єкт форми: поле, напис, список, прапорець, кнопка</dd></div>
+      <div><dt>Макет форми</dt><dd>спосіб розміщення полів: в один стовпець, табличний, таблиця даних, вирівняний</dd></div>
+      <div><dt>Поле зі списком</dt><dd>елемент для вибору значення з готового переліку</dd></div>
+      <div><dt>Режим конструктора</dt><dd>режим налаштування форми та її елементів</dd></div>
+      <div><dt>Кнопки навігації</dt><dd>перехід між записами у формі: ◀ ▶ і новий запис</dd></div>
     </dl></div>
+    <div class="t-block"><h4>Матеріали на сайті</h4><div class="t-mat">
+      <a class="btn btn-ghost" href="pr-formy-dani">🎮 Практична робота — інтерактив «Майстер форм» (12 балів, зручно на телефоні)</a>
+    </div></div>
+    <div class="t-block"><h4>Корисні ресурси</h4><ul class="t-res">
+      <li><a class="" href="https://support.microsoft.com/access" target="_blank" rel="noopener">Довідка Microsoft Access</a> — офіційні інструкції: форми, введення даних</li>
+      <li><a class="" href="https://help.libreoffice.org/latest/uk/text/shared/autopi/01090000.html" target="_blank" rel="noopener">LibreOffice Base: помічник форм</a> — як те саме зробити в безкоштовній СКБД</li>
+    </ul></div>
     <div class="t-block"><h4>Інструменти</h4><div class="t-tools"><a class="chip" href="https://www.microsoft.com/microsoft-365/access" target="_blank" rel="noopener">Microsoft Access</a></div></div>
     <div class="t-done"><button class="btn btn-sm" type="button" onclick="toggleDone(this)">✓ Позначити як вивчене</button><button class="btn btn-ghost btn-sm" type="button" onclick="copyLink(this)">🔗 Посилання на тему</button></div>
   </div>

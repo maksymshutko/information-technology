@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<script>/*clean-url*/(function(){if(location.protocol==="file:")return;var p=location.pathname,q=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(q!==p)history.replaceState(null,"",q+location.search+location.hash);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: особливості створення та адміністрування сайту · Інформатика КПЛТ</title>
+<meta name="description" content="10 питань з вибором відповіді і 2 завдання на відповідність. Відповідай, натисни «Перевірити», подивись пояснення — і надішли результат учителю.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css?v=23f00d98">
+<style>
+  .qz{ --coral:#ff7a59; --sun:#ffd166; --sky:#4cc9f0; --grape:#a78bfa; --lime:#3ee6b5; --ok:#12a77a; --bad:#e5484d; }
+  .qz-hero{ position:relative; overflow:hidden; border-radius: 28px; padding: 28px 32px; margin-bottom: 24px; display:flex; gap: 22px; align-items:center;
+    background: linear-gradient(120deg, rgba(76,201,240,.22), rgba(167,139,250,.25) 55%, rgba(255,122,89,.2)), var(--panel); border: 1px solid rgba(76,201,240,.4); }
+  .qz-hero h1{ margin: 6px 0 10px; }
+  .qz-hero h1 .grad{ background: linear-gradient(90deg, var(--sky), var(--grape), var(--coral)); -webkit-background-clip:text; background-clip:text; color: transparent; }
+  .qz-hero .hi{ width: 220px; flex-shrink: 0; background: #fff; border-radius: 20px; padding: 12px; transform: rotate(3deg); box-shadow: 0 16px 34px rgba(0,0,0,.4); }
+  .qz-hero .hi img{ width: 100%; display:block; }
+  .qz-prog{ display:flex; align-items:center; gap: 10px; font-weight: 700; font-size: 14px; position: sticky; top: 78px; z-index: 5; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 16px; }
+  .qz-prog .bar{ flex: 1; height: 8px; background: rgba(255,255,255,.08); border-radius: 8px; overflow: hidden; }
+  .qz-prog .bar i{ display:block; height: 100%; width: 0; background: linear-gradient(90deg, var(--sky), var(--grape)); transition: width .3s; }
+  .qs{ display:grid; gap: 14px; counter-reset: q; }
+  .q{ background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px 18px; display:grid; grid-template-columns: 1fr; gap: 12px; }
+  .q.has-img{ grid-template-columns: 210px 1fr; }
+  .q .img{ background: #fff; border-radius: 14px; height: 170px; display:grid; place-items:center; padding: 8px; }
+  .q .img img{ max-width: 100%; max-height: 154px; object-fit: contain; }
+  .q h3{ margin: 0 0 10px; font-size: 16px; display:flex; gap: 10px; align-items: baseline; }
+  .q h3::before{ counter-increment: q; content: counter(q); flex-shrink: 0; width: 28px; height: 28px; border-radius: 9px; display:grid; place-items:center; background: var(--grape); color: #10172e; font: 800 13px var(--font-mono); }
+  .q h3 small{ font-weight: 700; color: var(--sun); font-size: 12px; }
+  .opts{ display:grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+  .opt{ display:flex; gap: 10px; align-items:center; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border-strong); cursor: pointer; font-weight: 600; font-size: 14px; line-height: 1.4; }
+  .opt:hover{ border-color: var(--sky); } .opt input{ accent-color: var(--grape); width: 18px; height: 18px; flex-shrink: 0; margin: 0; }
+  .opt.chosen{ border-color: var(--grape); background: rgba(167,139,250,.14); }
+  .opt.r{ border-color: var(--ok); background: rgba(18,167,122,.16); } .opt.w{ border-color: var(--bad); background: rgba(229,72,77,.14); }
+  .q textarea{ width: 100%; min-height: 96px; padding: 10px 12px; background: var(--panel-soft); border: 1px solid var(--border-strong); border-radius: 12px; color: var(--ink); font: 600 14px/1.5 var(--font-body); resize: vertical; }
+  .why{ display:none; margin-top: 10px; font-size: 13.3px; line-height: 1.55; color: #d9def5; background: rgba(255,255,255,.04); border-left: 3px solid var(--sky); border-radius: 8px; padding: 8px 11px; }
+  .checked .why{ display:block; }
+  .q.good{ border-color: rgba(18,167,122,.6); } .q.badq{ border-color: rgba(229,72,77,.6); }
+  .fin{ margin-top: 22px; background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 20px 22px; }
+  .fin h2{ margin: 0 0 12px; font-family: var(--font-display); font-size: 20px; }
+  .score{ display:none; align-items:center; gap: 16px; padding: 14px 18px; border-radius: 16px; margin-bottom: 14px; background: linear-gradient(120deg, rgba(76,201,240,.2), rgba(167,139,250,.25)); border: 1px solid rgba(167,139,250,.5); }
+  .score.show{ display:flex; } .score b{ font: 800 30px var(--font-display); } .score span{ font-weight: 700; }
+  .who{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .who label{ display:grid; gap: 4px; font-size: 12px; font-weight: 800; color: var(--muted); }
+  .who input, .who select{ padding: 9px 11px; background: var(--panel-soft); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--ink); font: 600 14px var(--font-body); width: 100%; }
+  .acts{ display:flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .mt{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mt-l, .mt-r{ display:grid; gap: 8px; align-content: start; }
+  .mt-row{ display:flex; gap: 10px; align-items:center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border-strong); font-weight: 600; font-size: 14px; line-height: 1.4; }
+  .mt-row .n, .mt-opt .n{ flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; display:grid; place-items:center; font: 800 13px var(--font-mono); }
+  .mt-row .n{ background: rgba(76,201,240,.18); color: var(--sky); } .mt-opt .n{ background: rgba(255,209,102,.16); color: var(--sun); }
+  .mt-row span.t{ flex: 1; }
+  .mt-row select{ flex-shrink: 0; width: 70px; padding: 7px 8px; background: var(--panel-soft); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--ink); font: 800 14px var(--font-body); cursor: pointer; }
+  .mt-row select.set{ border-color: var(--grape); background: rgba(167,139,250,.16); }
+  .mt-opt{ display:flex; gap: 10px; align-items:center; padding: 8px 10px; border-radius: 12px; border: 1px dashed var(--border-strong); font-size: 14px; line-height: 1.4; }
+  .mt-row.r{ border-color: var(--ok); background: rgba(18,167,122,.16); } .mt-row.w{ border-color: var(--bad); background: rgba(229,72,77,.14); }
+  .mt-row .fix{ display:none; font: 800 12px var(--font-body); color: var(--ok); white-space: nowrap; } .mt-row.w .fix{ display:inline; }
+  .mt-hint{ font-size: 12.5px; color: var(--muted); margin: -4px 0 10px; }
+  @media (max-width: 760px){ .mt{ grid-template-columns: 1fr; } }
+  @media (max-width: 760px){ .q.has-img{ grid-template-columns: 1fr; } .opts{ grid-template-columns: 1fr; } .qz-hero .hi{ display:none; } .qz-hero{ padding: 22px 18px; } .who{ grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="logo" href="../">
+      <img src="../assets/logo.png" alt="Логотип КПЛТ">
+      <span class="brand"><b>Інформатика</b><small>КПЛТ</small></span>
+    </a>
+    <div class="links">
+      <a href="../">Головна</a>
+      <a href="../#rozdily" class="active">Розділи</a>
+      <a href="../pidruchnyk">Підручник</a>
+      <a href="../submit">Здати роботу</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap qz">
+  <section class="qz-hero">
+    <div>
+      <div class="eyebrow">Розділ 4 · Тема 4 · Тест</div>
+      <h1>Створення та адміністрування <span class="grad">сайту</span></h1>
+      <p class="lead" style="margin-bottom:0">10 питань з вибором відповіді і 2 завдання на відповідність. Відповідай, натисни «Перевірити», подивись пояснення — і надішли результат учителю.</p>
+    </div>
+    <div class="hi"><img src="../assets/img/rozdil-04-sm.webp" alt=""></div>
+  </section>
+  <div class="qz-prog">Відповіді: <span id="pn"></span><div class="bar"><i id="pb"></i></div></div>
+  <div class="qs"><div class="q" data-i="0"><div><h3><span>Хостинг — це…</span></h3><div class="opts"><label class="opt"><input type="radio" name="q0" value="0"><span>спосіб шифрування даних між браузером і сервером</span></label><label class="opt"><input type="radio" name="q0" value="1"><span>програма для створення веб-сторінок без знання коду</span></label><label class="opt"><input type="radio" name="q0" value="2"><span>послуга розміщення файлів сайту на сервері, що працює цілодобово</span></label><label class="opt"><input type="radio" name="q0" value="3"><span>текстова адреса сайту, яку вводять у рядку браузера</span></label></div><div class="why">💡 Хостинг — це «земельна ділянка» для сайту: місце на сервері, що працює цілодобово. Адреса — це домен, захищене з’єднання — SSL/TLS.</div></div></div><div class="q" data-i="1"><div><h3><span>Що з наведеного є доменним ім’ям?</span></h3><div class="opts"><label class="opt"><input type="radio" name="q1" value="0"><span>kplt.kyiv.ua</span></label><label class="opt"><input type="radio" name="q1" value="1"><span>185.199.108.153</span></label><label class="opt"><input type="radio" name="q1" value="2"><span>admin@kplt.ua</span></label><label class="opt"><input type="radio" name="q1" value="3"><span>index.html</span></label></div><div class="why">💡 kplt.kyiv.ua — домен. 185.199.108.153 — IP-адреса, index.html — ім’я файлу, admin@kplt.ua — адреса електронної пошти.</div></div></div><div class="q" data-i="2"><div><h3><span>Яку роботу виконує DNS?</span></h3><div class="opts"><label class="opt"><input type="radio" name="q2" value="0"><span>Шифрує паролі користувачів сайту</span></label><label class="opt"><input type="radio" name="q2" value="1"><span>Створює резервні копії сайту щоночі</span></label><label class="opt"><input type="radio" name="q2" value="2"><span>Перевіряє сайт на віруси</span></label><label class="opt"><input type="radio" name="q2" value="3"><span>Перетворює доменне ім’я на IP-адресу сервера</span></label></div><div class="why">💡 DNS — «телефонна книга» Інтернету: за назвою сайту знаходить числову IP-адресу сервера, до якого підключиться браузер.</div></div></div><div class="q" data-i="3"><div><h3><span>Що означає адреса https:// і значок замка 🔒 у браузері?</span></h3><div class="opts"><label class="opt"><input type="radio" name="q3" value="0"><span>Сайт працює навіть без підключення до Інтернету</span></label><label class="opt"><input type="radio" name="q3" value="1"><span>З’єднання з сайтом зашифроване SSL/TLS-сертифікатом</span></label><label class="opt"><input type="radio" name="q3" value="2"><span>Сайт гарантовано не містить вірусів і реклами</span></label><label class="opt"><input type="radio" name="q3" value="3"><span>Сайт перевірений державою і йому можна довіряти</span></label></div><div class="why">💡 Замок гарантує лише шифрування: дані між тобою і сервером не підглянуть. Але фішинговий сайт теж може мати https — читай адресу уважно!</div></div></div><div class="q" data-i="4"><div><h3><span>Користувач з якою роллю в WordPress може встановлювати плагіни та змінювати тему сайту?</span></h3><div class="opts"><label class="opt"><input type="radio" name="q4" value="0"><span>Підписник</span></label><label class="opt"><input type="radio" name="q4" value="1"><span>Редактор</span></label><label class="opt"><input type="radio" name="q4" value="2"><span>Адміністратор</span></label><label class="opt"><input type="radio" name="q4" value="3"><span>Автор</span></label></div><div class="why">💡 Лише адміністратор керує зовнішнім виглядом, плагінами, налаштуваннями та користувачами. Редактор працює тільки з вмістом.</div></div></div><div class="q" data-i="5"><div><h3><span>Що означає правило резервного копіювання 3-2-1?</span></h3><div class="opts"><label class="opt"><input type="radio" name="q5" value="0"><span>3 адміністратори, 2 редактори і 1 автор сайту</span></label><label class="opt"><input type="radio" name="q5" value="1"><span>3 копії щодня, 2 щотижня і 1 щомісяця на флешці</span></label><label class="opt"><input type="radio" name="q5" value="2"><span>копії зберігають 3 дні, 2 тижні і 1 місяць</span></label><label class="opt"><input type="radio" name="q5" value="3"><span>3 копії, на 2 різних носіях, 1 — в іншому місці (у хмарі)</span></label></div><div class="why">💡 Якщо згорить сервер чи офіс, копія в іншому місці врятує сайт. А два різні носії захищають від поломки одного з них.</div></div></div><div class="q" data-i="6"><div><h3><span>CMS (наприклад, WordPress) — це…</span></h3><div class="opts"><label class="opt"><input type="radio" name="q6" value="0"><span>система керування вмістом сайту через адмін-панель без коду</span></label><label class="opt"><input type="radio" name="q6" value="1"><span>служба, яка реєструє домени в зоні .ua</span></label><label class="opt"><input type="radio" name="q6" value="2"><span>антивірус, що захищає веб-сервери від зламу</span></label><label class="opt"><input type="radio" name="q6" value="3"><span>мова розмітки для створення веб-сторінок</span></label></div><div class="why">💡 CMS — Content Management System. Вміст додають через зручну адмін-панель, як у текстовому редакторі. Мова розмітки — це HTML.</div></div></div><div class="q" data-i="7"><div><h3><span>Познач усі дії, які підвищують безпеку сайту: <small>кілька правильних</small></span></h3><div class="opts"><label class="opt"><input type="checkbox" name="q7" value="0"><span>Дати роль адміністратора всім, хто пише новини</span></label><label class="opt"><input type="checkbox" name="q7" value="1"><span>Використовувати логін admin і пароль 123456, щоб не забути</span></label><label class="opt"><input type="checkbox" name="q7" value="2"><span>Увімкнути двофакторну автентифікацію для входу в адмін-панель</span></label><label class="opt"><input type="checkbox" name="q7" value="3"><span>Вчасно оновлювати CMS, теми й плагіни</span></label><label class="opt"><input type="checkbox" name="q7" value="4"><span>Встановлювати платні плагіни безкоштовно з неперевірених сайтів</span></label><label class="opt"><input type="checkbox" name="q7" value="5"><span>Регулярно робити резервні копії</span></label></div><div class="why">💡 Оновлення закривають відомі вразливості, 2FA захищає навіть при вкраденому паролі, бекап дозволяє відновитися. Зайві права й «зламані» плагіни — прямий шлях до зламу.</div></div></div><div class="q" data-i="8"><div><h3><span>Студент хоче безкоштовно опублікувати своє портфоліо — кілька HTML-сторінок. Що йому найкраще підходить?</span></h3><div class="opts"><label class="opt"><input type="radio" name="q8" value="0"><span>Встановлення Microsoft Access</span></label><label class="opt"><input type="radio" name="q8" value="1"><span>Оренда VPS-сервера</span></label><label class="opt"><input type="radio" name="q8" value="2"><span>Реєстрація домену без хостингу</span></label><label class="opt"><input type="radio" name="q8" value="3"><span>GitHub Pages</span></label></div><div class="why">💡 GitHub Pages безкоштовно публікує статичні сайти з репозиторію та одразу дає https. VPS платний і потребує налаштування, а домен без хостингу нікуди не веде.</div></div></div><div class="q" data-i="9"><div><h3><span>Для чого адміністратор займається SEO?</span></h3><div class="opts"><label class="opt"><input type="radio" name="q9" value="0"><span>Щоб сайт швидше завантажувався на телефоні</span></label><label class="opt"><input type="radio" name="q9" value="1"><span>Щоб сайт вище показувався в результатах пошуку Google</span></label><label class="opt"><input type="radio" name="q9" value="2"><span>Щоб автоматично продовжувати оплату домену</span></label><label class="opt"><input type="radio" name="q9" value="3"><span>Щоб захистити сайт від DDoS-атак</span></label></div><div class="why">💡 SEO (Search Engine Optimization) — пошукова оптимізація: зрозумілі заголовки, описи, адреси сторінок, підписи до картинок.</div></div></div><div class="q" data-i="10"><div><h3><span>Установи відповідність між поняттям і його поясненням: <small>відповідність · 4 бали</small></span></h3><p class="mt-hint">Для кожного пункту 1–4 обери букву правильного варіанта. Один варіант зайвий.</p><div class="mt"><div class="mt-l"><div class="mt-row"><span class="n">1</span><span class="t">Хостинг</span><b class="fix"></b><select aria-label="відповідь"><option value="">—</option><option value="0">А</option><option value="1">Б</option><option value="2">В</option><option value="3">Г</option><option value="4">Д</option></select></div><div class="mt-row"><span class="n">2</span><span class="t">Домен</span><b class="fix"></b><select aria-label="відповідь"><option value="">—</option><option value="0">А</option><option value="1">Б</option><option value="2">В</option><option value="3">Г</option><option value="4">Д</option></select></div><div class="mt-row"><span class="n">3</span><span class="t">DNS</span><b class="fix"></b><select aria-label="відповідь"><option value="">—</option><option value="0">А</option><option value="1">Б</option><option value="2">В</option><option value="3">Г</option><option value="4">Д</option></select></div><div class="mt-row"><span class="n">4</span><span class="t">SSL-сертифікат</span><b class="fix"></b><select aria-label="відповідь"><option value="">—</option><option value="0">А</option><option value="1">Б</option><option value="2">В</option><option value="3">Г</option><option value="4">Д</option></select></div></div><div class="mt-r"><div class="mt-opt"><span class="n">А</span><span>служба, що знаходить IP-адресу за назвою сайту</span></div><div class="mt-opt"><span class="n">Б</span><span>шифрує з’єднання — з’являється https://</span></div><div class="mt-opt"><span class="n">В</span><span>програма, у якій переглядають веб-сторінки</span></div><div class="mt-opt"><span class="n">Г</span><span>місце на сервері, де зберігаються файли сайту</span></div><div class="mt-opt"><span class="n">Д</span><span>текстова адреса сайту, напр. wikipedia.org</span></div></div></div><div class="why">💡 Зайвий варіант — «програма, у якій переглядають веб-сторінки»: це браузер.</div></div></div><div class="q" data-i="11"><div><h3><span>Установи відповідність між роллю користувача WordPress і її правами: <small>відповідність · 4 бали</small></span></h3><p class="mt-hint">Для кожного пункту 1–4 обери букву правильного варіанта. Один варіант зайвий.</p><div class="mt"><div class="mt-l"><div class="mt-row"><span class="n">1</span><span class="t">Адміністратор</span><b class="fix"></b><select aria-label="відповідь"><option value="">—</option><option value="0">А</option><option value="1">Б</option><option value="2">В</option><option value="3">Г</option><option value="4">Д</option></select></div><div class="mt-row"><span class="n">2</span><span class="t">Редактор</span><b class="fix"></b><select aria-label="відповідь"><option value="">—</option><option value="0">А</option><option value="1">Б</option><option value="2">В</option><option value="3">Г</option><option value="4">Д</option></select></div><div class="mt-row"><span class="n">3</span><span class="t">Автор</span><b class="fix"></b><select aria-label="відповідь"><option value="">—</option><option value="0">А</option><option value="1">Б</option><option value="2">В</option><option value="3">Г</option><option value="4">Д</option></select></div><div class="mt-row"><span class="n">4</span><span class="t">Підписник</span><b class="fix"></b><select aria-label="відповідь"><option value="">—</option><option value="0">А</option><option value="1">Б</option><option value="2">В</option><option value="3">Г</option><option value="4">Д</option></select></div></div><div class="mt-r"><div class="mt-opt"><span class="n">А</span><span>публікує й редагує записи всіх авторів, модерує коментарі</span></div><div class="mt-opt"><span class="n">Б</span><span>керує всім: темами, плагінами, налаштуваннями, користувачами</span></div><div class="mt-opt"><span class="n">В</span><span>пише записи, але не може сам їх опублікувати</span></div><div class="mt-opt"><span class="n">Г</span><span>лише читає сайт і змінює свій профіль</span></div><div class="mt-opt"><span class="n">Д</span><span>публікує та редагує лише власні записи</span></div></div></div><div class="why">💡 Зайвий варіант описує роль «Учасник» (Contributor): він пише чернетки, а публікує їх редактор.</div></div></div></div>
+  <section class="fin">
+    <h2>🏁 Завершення</h2>
+    <div class="score" id="score"><b id="scB"></b><span id="scT"></span></div>
+    <div class="who">
+      <label>Прізвище<input id="lastname" placeholder="Шевченко"></label>
+      <label>Ім’я<input id="firstname" placeholder="Тарас"></label>
+      <label>Група<select id="klass"><option value="">— обери —</option><option>102</option><option>105</option><option>109</option><option>110</option><option>201</option><option>202</option><option>205</option><option>209</option><option>210</option><option>301</option><option>310</option></select></label>
+    </div>
+    <div class="acts"><button type="button" class="btn btn-ghost" id="checkBtn">🔎 Перевірити відповіді</button><button type="button" class="btn" id="sendBtn">📨 Надіслати вчителю</button><button type="button" class="btn btn-ghost btn-sm" id="resetBtn">↺ Пройти заново</button></div>
+    <div class="status-msg" id="statusMsg"></div>
+  </section>
+  <a class="btn btn-ghost" href="./#tema-04" style="margin-top:20px">← до теми</a>
+</main>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-brand"><img src="../assets/logo.png" alt=""><div><b>Інформатика</b><small>Київський професійний ліцей транспорту</small></div></div>
+    <div class="sf-teacher">Викладач інформатики — <b>Шутько Максим Олександрович</b></div>
+    <div class="sf-links"><a href="../#rozdily">Розділи</a><a href="../submit">Здати роботу</a><a href="../qr-quest/">QR-квест</a><a href="https://kplt.in.ua/" target="_blank" rel="noopener">Сайт ліцею ↗</a></div>
+    <div class="sf-credits">Ілюстрації: <a href="https://storyset.com/" target="_blank" rel="noopener">Storyset</a>, <a href="https://undraw.co/" target="_blank" rel="noopener">unDraw</a></div>
+  </div>
+</footer>
+<script src="../assets/config.js"></script>
+<script>
+(function(){
+  var Q = [{"t": "one", "q": "Хостинг — це…", "o": ["спосіб шифрування даних між браузером і сервером", "програма для створення веб-сторінок без знання коду", "послуга розміщення файлів сайту на сервері, що працює цілодобово", "текстова адреса сайту, яку вводять у рядку браузера"], "a": [2], "l": []}, {"t": "one", "q": "Що з наведеного є доменним ім’ям?", "o": ["kplt.kyiv.ua", "185.199.108.153", "admin@kplt.ua", "index.html"], "a": [0], "l": []}, {"t": "one", "q": "Яку роботу виконує DNS?", "o": ["Шифрує паролі користувачів сайту", "Створює резервні копії сайту щоночі", "Перевіряє сайт на віруси", "Перетворює доменне ім’я на IP-адресу сервера"], "a": [3], "l": []}, {"t": "one", "q": "Що означає адреса https:// і значок замка 🔒 у браузері?", "o": ["Сайт працює навіть без підключення до Інтернету", "З’єднання з сайтом зашифроване SSL/TLS-сертифікатом", "Сайт гарантовано не містить вірусів і реклами", "Сайт перевірений державою і йому можна довіряти"], "a": [1], "l": []}, {"t": "one", "q": "Користувач з якою роллю в WordPress може встановлювати плагіни та змінювати тему сайту?", "o": ["Підписник", "Редактор", "Адміністратор", "Автор"], "a": [2], "l": []}, {"t": "one", "q": "Що означає правило резервного копіювання 3-2-1?", "o": ["3 адміністратори, 2 редактори і 1 автор сайту", "3 копії щодня, 2 щотижня і 1 щомісяця на флешці", "копії зберігають 3 дні, 2 тижні і 1 місяць", "3 копії, на 2 різних носіях, 1 — в іншому місці (у хмарі)"], "a": [3], "l": []}, {"t": "one", "q": "CMS (наприклад, WordPress) — це…", "o": ["система керування вмістом сайту через адмін-панель без коду", "служба, яка реєструє домени в зоні .ua", "антивірус, що захищає веб-сервери від зламу", "мова розмітки для створення веб-сторінок"], "a": [0], "l": []}, {"t": "many", "q": "Познач усі дії, які підвищують безпеку сайту:", "o": ["Дати роль адміністратора всім, хто пише новини", "Використовувати логін admin і пароль 123456, щоб не забути", "Увімкнути двофакторну автентифікацію для входу в адмін-панель", "Вчасно оновлювати CMS, теми й плагіни", "Встановлювати платні плагіни безкоштовно з неперевірених сайтів", "Регулярно робити резервні копії"], "a": [2, 3, 5], "l": []}, {"t": "one", "q": "Студент хоче безкоштовно опублікувати своє портфоліо — кілька HTML-сторінок. Що йому найкраще підходить?", "o": ["Встановлення Microsoft Access", "Оренда VPS-сервера", "Реєстрація домену без хостингу", "GitHub Pages"], "a": [3], "l": []}, {"t": "one", "q": "Для чого адміністратор займається SEO?", "o": ["Щоб сайт швидше завантажувався на телефоні", "Щоб сайт вище показувався в результатах пошуку Google", "Щоб автоматично продовжувати оплату домену", "Щоб захистити сайт від DDoS-атак"], "a": [1], "l": []}, {"t": "match", "q": "Установи відповідність між поняттям і його поясненням:", "o": ["служба, що знаходить IP-адресу за назвою сайту", "шифрує з’єднання — з’являється https://", "програма, у якій переглядають веб-сторінки", "місце на сервері, де зберігаються файли сайту", "текстова адреса сайту, напр. wikipedia.org"], "a": [3, 4, 0, 1], "l": ["Хостинг", "Домен", "DNS", "SSL-сертифікат"]}, {"t": "match", "q": "Установи відповідність між роллю користувача WordPress і її правами:", "o": ["публікує й редагує записи всіх авторів, модерує коментарі", "керує всім: темами, плагінами, налаштуваннями, користувачами", "пише записи, але не може сам їх опублікувати", "лише читає сайт і змінює свій профіль", "публікує та редагує лише власні записи"], "a": [1, 0, 4, 3], "l": ["Адміністратор", "Редактор", "Автор", "Підписник"]}], KEY = 'test-4-4', LESSON = 'Розділ 4 — Тема 4: Особливості створення та адміністрування сайту';
+  var $ = function(id){ return document.getElementById(id); };
+  var S = {ans: {}, done: false, who: {}};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+  try { var st = JSON.parse(localStorage.getItem(KEY)); if (st && st.ans) S = Object.assign(S, st); } catch(e){}
+  var LET = 'АБВГДЕЄЖ';
+  function w(q){ return q.t === 'open' ? 0 : q.t === 'match' ? q.a.length : 1; }
+  var graded = Q.reduce(function(s, q){ return s + w(q); }, 0);
+  function get(i){ var q = Q[i], el = document.querySelector('.q[data-i="' + i + '"]');
+    if (q.t === 'open') return el.querySelector('textarea').value;
+    if (q.t === 'match') return [].slice.call(el.querySelectorAll('select')).map(function(x){ return x.value === '' ? -1 : +x.value; });
+    return [].slice.call(el.querySelectorAll('input:checked')).map(function(x){ return +x.value; }); }
+  function answered(i){ var v = S.ans[i]; if (Q[i].t === 'match') return !!(v && v.length && v.indexOf(-1) === -1); return Q[i].t === 'open' ? !!(v && v.trim()) : !!(v && v.length); }
+  function pts(i){ var q = Q[i], v = S.ans[i] || []; if (q.t === 'open') return 0; if (q.t === 'match') return q.a.filter(function(x, k){ return v[k] === x; }).length; return same(v, q.a) ? 1 : 0; }
+  function prog(){ var n = Q.filter(function(q, i){ return answered(i); }).length; $('pn').textContent = n + ' / ' + Q.length; $('pb').style.width = (100 * n / Q.length) + '%'; }
+  document.querySelectorAll('.q').forEach(function(el){
+    var i = +el.getAttribute('data-i'), q = Q[i];
+    if (q.t === 'open'){ var ta = el.querySelector('textarea'); if (S.ans[i]) ta.value = S.ans[i]; ta.addEventListener('input', function(){ S.ans[i] = ta.value; save(); prog(); }); return; }
+    if (q.t === 'match'){ el.querySelectorAll('select').forEach(function(sel, k){ var v = (S.ans[i] || [])[k]; if (v != null && v >= 0) sel.value = String(v); sel.classList.toggle('set', sel.value !== '');
+      sel.addEventListener('change', function(){ if (S.done) return; S.ans[i] = get(i); sel.classList.toggle('set', sel.value !== ''); save(); prog(); }); }); return; }
+    el.querySelectorAll('input').forEach(function(inp){
+      if ((S.ans[i] || []).indexOf(+inp.value) !== -1) inp.checked = true;
+      inp.addEventListener('change', function(){ if (S.done) return; S.ans[i] = get(i); save(); paint(el); prog(); });
+    });
+    paint(el);
+  });
+  function paint(el){ el.querySelectorAll('.opt').forEach(function(o){ o.classList.toggle('chosen', o.querySelector('input').checked); }); }
+  function same(a, b){ a = (a || []).slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function(x, k){ return x === b[k]; }); }
+  function grade(){
+    var sc = 0;
+    document.querySelectorAll('.q').forEach(function(el){
+      var i = +el.getAttribute('data-i'), q = Q[i];
+      el.classList.add('checked'); if (q.t === 'open'){ el.querySelector('textarea').readOnly = true; return; }
+      if (q.t === 'match'){ var p = pts(i); sc += p; el.classList.add(p === q.a.length ? 'good' : 'badq');
+        el.querySelectorAll('.mt-row').forEach(function(r, k){ r.querySelector('select').disabled = true; r.classList.add((S.ans[i] || [])[k] === q.a[k] ? 'r' : 'w'); r.querySelector('.fix').textContent = '✓ ' + LET[q.a[k]]; });
+        return; }
+      var ok = same(S.ans[i], q.a); if (ok) sc++;
+      el.classList.add(ok ? 'good' : 'badq');
+      el.querySelectorAll('.opt').forEach(function(o){ var v = +o.querySelector('input').value; o.querySelector('input').disabled = true;
+        if (q.a.indexOf(v) !== -1) o.classList.add('r'); else if ((S.ans[i] || []).indexOf(v) !== -1) o.classList.add('w'); });
+    });
+    $('scB').textContent = sc + ' / ' + graded;
+    var pct = sc / graded;
+    $('scT').textContent = pct >= .9 ? '🏆 Чудово! Ти готовий адмініструвати сайт.' : pct >= .7 ? '👍 Добре! Переглянь пояснення до помилок.' : pct >= .5 ? '🙂 Непогано, але варто ще раз перечитати конспект.' : '📘 Повтори конспект теми — і все вийде!';
+    $('score').classList.add('show'); $('checkBtn').disabled = true;
+    return sc;
+  }
+  $('checkBtn').addEventListener('click', function(){
+    var miss = Q.map(function(q, i){ return answered(i) ? 0 : i + 1; }).filter(Boolean);
+    if (miss.length){ $('statusMsg').textContent = '⚠ Дай відповідь на всі питання. Пропущено: ' + miss.join(', ') + '.'; $('statusMsg').className = 'status-msg show status-err'; return; }
+    $('statusMsg').className = 'status-msg'; S.done = true; save(); grade();
+    $('score').scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
+  if (S.done) grade();
+  ['lastname', 'firstname', 'klass'].forEach(function(id){ if (S.who[id]) $(id).value = S.who[id];
+    ['input', 'change'].forEach(function(ev){ $(id).addEventListener(ev, function(){ S.who[id] = $(id).value; save(); }); }); });
+  $('sendBtn').addEventListener('click', function(){
+    var st = $('statusMsg');
+    if (!S.done){ st.textContent = '⚠ Спершу натисни «Перевірити відповіді».'; st.className = 'status-msg show status-err'; return; }
+    if (!$('lastname').value.trim() || !$('firstname').value.trim() || !$('klass').value){ st.textContent = '⚠ Вкажи прізвище, ім’я та групу.'; st.className = 'status-msg show status-err'; return; }
+    if (typeof SCRIPT_URL === 'undefined' || SCRIPT_URL.indexOf('ВСТАВ_СЮДИ') !== -1){ st.textContent = '⚠ Форма тимчасово не працює. Повідом, будь ласка, вчителя.'; st.className = 'status-msg show status-err'; return; }
+    var sc = 0, L = [];
+    Q.forEach(function(q, i){
+      if (q.t === 'open'){ L.push((i + 1) + '. ' + q.q + '\n   Відповідь: ' + (S.ans[i] || '').trim().replace(/\n+/g, ' ')); return; }
+      if (q.t === 'match'){ var p = pts(i); sc += p; L.push((i + 1) + '. [' + p + '/' + q.a.length + '] ' + q.q + ' → ' + (S.ans[i] || []).map(function(x, k){ return (k + 1) + '-' + (LET[x] || '?'); }).join(', ')); return; }
+      var ok = same(S.ans[i], q.a); if (ok) sc++;
+      L.push((i + 1) + '. ' + (ok ? '✓ ' : '✗ ') + q.q + ' → ' + (S.ans[i] || []).map(function(k){ return q.o[k]; }).join('; '));
+    });
+    L.unshift('РЕЗУЛЬТАТ: ' + sc + '/' + graded, '');
+    var data = new URLSearchParams({ lastname: $('lastname').value.trim(), firstname: $('firstname').value.trim(), klass: $('klass').value,
+      lesson: LESSON, worktype: 'Тест', link: '', answer: L.join('\n'), timestamp: new Date().toLocaleString('uk-UA') });
+    st.textContent = '⏳ Надсилаю...'; st.className = 'status-msg show';
+    fetch(SCRIPT_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: data.toString()})
+      .then(function(){ st.textContent = '✓ Результат надіслано! Учитель побачить його в таблиці.'; st.className = 'status-msg show status-ok'; })
+      .catch(function(){ st.textContent = '✕ Не вдалося надіслати. Перевір інтернет і спробуй ще раз.'; st.className = 'status-msg show status-err'; });
+  });
+  $('resetBtn').addEventListener('click', function(){ if (confirm('Пройти тест заново? Відповіді на цій сторінці буде стерто.')){ try { localStorage.removeItem(KEY); } catch(e){} location.reload(); } });
+  prog();
+})();
+</script>
+</body>
+</html>

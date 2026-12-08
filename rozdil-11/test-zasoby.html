@@ -44,6 +44,19 @@
   .who label{ display:grid; gap: 4px; font-size: 12px; font-weight: 800; color: var(--muted); }
   .who input, .who select{ padding: 9px 11px; background: var(--panel-soft); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--ink); font: 600 14px var(--font-body); width: 100%; }
   .acts{ display:flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .mt{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mt-l, .mt-r{ display:grid; gap: 8px; align-content: start; }
+  .mt-row{ display:flex; gap: 10px; align-items:center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border-strong); font-weight: 600; font-size: 14px; line-height: 1.4; }
+  .mt-row .n, .mt-opt .n{ flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; display:grid; place-items:center; font: 800 13px var(--font-mono); }
+  .mt-row .n{ background: rgba(76,201,240,.18); color: var(--sky); } .mt-opt .n{ background: rgba(255,209,102,.16); color: var(--sun); }
+  .mt-row span.t{ flex: 1; }
+  .mt-row select{ flex-shrink: 0; width: 70px; padding: 7px 8px; background: var(--panel-soft); border: 1px solid var(--border-strong); border-radius: 10px; color: var(--ink); font: 800 14px var(--font-body); cursor: pointer; }
+  .mt-row select.set{ border-color: var(--grape); background: rgba(167,139,250,.16); }
+  .mt-opt{ display:flex; gap: 10px; align-items:center; padding: 8px 10px; border-radius: 12px; border: 1px dashed var(--border-strong); font-size: 14px; line-height: 1.4; }
+  .mt-row.r{ border-color: var(--ok); background: rgba(18,167,122,.16); } .mt-row.w{ border-color: var(--bad); background: rgba(229,72,77,.14); }
+  .mt-row .fix{ display:none; font: 800 12px var(--font-body); color: var(--ok); white-space: nowrap; } .mt-row.w .fix{ display:inline; }
+  .mt-hint{ font-size: 12.5px; color: var(--muted); margin: -4px 0 10px; }
+  @media (max-width: 760px){ .mt{ grid-template-columns: 1fr; } }
   @media (max-width: 760px){ .q.has-img{ grid-template-columns: 1fr; } .opts{ grid-template-columns: 1fr; } .qz-hero .hi{ display:none; } .qz-hero{ padding: 22px 18px; } .who{ grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -98,20 +111,26 @@
 <script src="../assets/config.js"></script>
 <script>
 (function(){
-  var Q = [{"t": "one", "q": "Що це за пристрій і яка його головна особливість?", "o": ["Ламінатор", "Струменевий принтер з СНПЧ: чорнило доливають у ємності", "Лазерний принтер з картриджем-тонером", "Планшетний сканер"], "a": [1]}, {"t": "one", "q": "Для чого використовують цей пристрій?", "o": ["Перетворює паперовий документ чи фото на цифровий файл", "Друкує фото", "Копіює документи на плівку", "Знищує документи"], "a": [0]}, {"t": "one", "q": "Що робить цей пристрій?", "o": ["Друкує на двох сторонах аркуша", "Розрізає документи на дрібні частини, щоб їх не можна було відновити", "Зшиває аркуші пружиною", "Сортує документи за датою"], "a": [1]}, {"t": "one", "q": "Навіщо пропускають документ через цей пристрій?", "o": ["Щоб стерти з нього текст", "Щоб надрукувати копію", "Щоб запаяти в захисну плівку", "Щоб відсканувати його"], "a": [2]}, {"t": "one", "q": "Яка роздільна здатність достатня для сканування текстових документів?", "o": ["2400 dpi", "30 dpi", "72 dpi", "300 dpi"], "a": [3]}, {"t": "one", "q": "OCR — це…", "o": ["розпізнавання тексту на скані чи фото", "формат електронного документа", "програма для створення презентацій", "електронний цифровий підпис"], "a": [0]}, {"t": "one", "q": "Чому договір зазвичай надсилають у PDF, а не у DOCX?", "o": ["PDF однаково виглядає на всіх пристроях і його складно випадково змінити", "DOCX не можна відкрити на телефоні", "PDF можна редагувати швидше", "PDF завжди менший за розміром"], "a": [0]}, {"t": "one", "q": "Як у Google Документах зберегти файл як PDF?", "o": ["Це неможливо, потрібна інша програма", "Вставлення → Зображення → PDF", "Файл → Завантажити → Документ PDF (.pdf)", "Правка → Копіювати → PDF"], "a": [2]}, {"t": "one", "q": "Яка можливість Google Документів найкорисніша для командної роботи?", "o": ["Друк на будь-якому принтері", "Робота без інтернету в будь-якому браузері", "Спільне редагування в реальному часі з коментарями та історією версій", "Великий вибір шрифтів"], "a": [2]}, {"t": "one", "q": "БФП (багатофункціональний пристрій) поєднує в собі…", "o": ["принтер, сканер і копір", "монітор, клавіатуру і мишу", "роутер і модем", "шредер і ламінатор"], "a": [0]}, {"t": "one", "q": "Які паперові документи обов’язково знищують шредером, а не викидають у смітник?", "o": ["Документи з персональними даними: паспортні дані, номери телефонів, підписи", "Чисті аркуші", "Старі газети", "Рекламні листівки"], "a": [0]}, {"t": "many", "q": "Познач усі ПРОГРАМНІ засоби обробки документів:", "o": ["Ламінатор", "Google Документи", "Google Lens", "Adobe Acrobat Reader", "Шредер", "LibreOffice Writer"], "a": [1, 2, 3, 5]}, {"t": "open", "q": "Опиши своїми словами (2–4 речення): як перетворити паперову довідку на PDF-файл і надіслати її в ліцей, не виходячи з дому?", "o": [], "a": []}], KEY = 'test-11-5', LESSON = 'Розділ 11 — Тема 5: Технічні та програмні засоби обробки документів';
+  var Q = [{"t": "one", "q": "Що це за пристрій і яка його головна особливість?", "o": ["Ламінатор", "Струменевий принтер з СНПЧ: чорнило доливають у ємності", "Лазерний принтер з картриджем-тонером", "Планшетний сканер"], "a": [1], "l": []}, {"t": "one", "q": "Для чого використовують цей пристрій?", "o": ["Перетворює паперовий документ чи фото на цифровий файл", "Друкує фото", "Копіює документи на плівку", "Знищує документи"], "a": [0], "l": []}, {"t": "one", "q": "Що робить цей пристрій?", "o": ["Друкує на двох сторонах аркуша", "Розрізає документи на дрібні частини, щоб їх не можна було відновити", "Зшиває аркуші пружиною", "Сортує документи за датою"], "a": [1], "l": []}, {"t": "one", "q": "Навіщо пропускають документ через цей пристрій?", "o": ["Щоб стерти з нього текст", "Щоб надрукувати копію", "Щоб запаяти в захисну плівку", "Щоб відсканувати його"], "a": [2], "l": []}, {"t": "one", "q": "Яка роздільна здатність достатня для сканування текстових документів?", "o": ["2400 dpi", "30 dpi", "72 dpi", "300 dpi"], "a": [3], "l": []}, {"t": "one", "q": "OCR — це…", "o": ["розпізнавання тексту на скані чи фото", "формат електронного документа", "програма для створення презентацій", "електронний цифровий підпис"], "a": [0], "l": []}, {"t": "one", "q": "Чому договір зазвичай надсилають у PDF, а не у DOCX?", "o": ["PDF однаково виглядає на всіх пристроях і його складно випадково змінити", "DOCX не можна відкрити на телефоні", "PDF можна редагувати швидше", "PDF завжди менший за розміром"], "a": [0], "l": []}, {"t": "one", "q": "Як у Google Документах зберегти файл як PDF?", "o": ["Це неможливо, потрібна інша програма", "Вставлення → Зображення → PDF", "Файл → Завантажити → Документ PDF (.pdf)", "Правка → Копіювати → PDF"], "a": [2], "l": []}, {"t": "one", "q": "Яка можливість Google Документів найкорисніша для командної роботи?", "o": ["Друк на будь-якому принтері", "Робота без інтернету в будь-якому браузері", "Спільне редагування в реальному часі з коментарями та історією версій", "Великий вибір шрифтів"], "a": [2], "l": []}, {"t": "one", "q": "БФП (багатофункціональний пристрій) поєднує в собі…", "o": ["принтер, сканер і копір", "монітор, клавіатуру і мишу", "роутер і модем", "шредер і ламінатор"], "a": [0], "l": []}, {"t": "one", "q": "Які паперові документи обов’язково знищують шредером, а не викидають у смітник?", "o": ["Документи з персональними даними: паспортні дані, номери телефонів, підписи", "Чисті аркуші", "Старі газети", "Рекламні листівки"], "a": [0], "l": []}, {"t": "many", "q": "Познач усі ПРОГРАМНІ засоби обробки документів:", "o": ["Ламінатор", "Google Документи", "Google Lens", "Adobe Acrobat Reader", "Шредер", "LibreOffice Writer"], "a": [1, 2, 3, 5], "l": []}, {"t": "open", "q": "Опиши своїми словами (2–4 речення): як перетворити паперову довідку на PDF-файл і надіслати її в ліцей, не виходячи з дому?", "o": [], "a": [], "l": []}], KEY = 'test-11-5', LESSON = 'Розділ 11 — Тема 5: Технічні та програмні засоби обробки документів';
   var $ = function(id){ return document.getElementById(id); };
   var S = {ans: {}, done: false, who: {}};
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
   try { var st = JSON.parse(localStorage.getItem(KEY)); if (st && st.ans) S = Object.assign(S, st); } catch(e){}
-  var graded = Q.filter(function(q){ return q.t !== 'open'; }).length;
+  var LET = 'АБВГДЕЄЖ';
+  function w(q){ return q.t === 'open' ? 0 : q.t === 'match' ? q.a.length : 1; }
+  var graded = Q.reduce(function(s, q){ return s + w(q); }, 0);
   function get(i){ var q = Q[i], el = document.querySelector('.q[data-i="' + i + '"]');
     if (q.t === 'open') return el.querySelector('textarea').value;
+    if (q.t === 'match') return [].slice.call(el.querySelectorAll('select')).map(function(x){ return x.value === '' ? -1 : +x.value; });
     return [].slice.call(el.querySelectorAll('input:checked')).map(function(x){ return +x.value; }); }
-  function answered(i){ var v = S.ans[i]; return Q[i].t === 'open' ? !!(v && v.trim()) : !!(v && v.length); }
+  function answered(i){ var v = S.ans[i]; if (Q[i].t === 'match') return !!(v && v.length && v.indexOf(-1) === -1); return Q[i].t === 'open' ? !!(v && v.trim()) : !!(v && v.length); }
+  function pts(i){ var q = Q[i], v = S.ans[i] || []; if (q.t === 'open') return 0; if (q.t === 'match') return q.a.filter(function(x, k){ return v[k] === x; }).length; return same(v, q.a) ? 1 : 0; }
   function prog(){ var n = Q.filter(function(q, i){ return answered(i); }).length; $('pn').textContent = n + ' / ' + Q.length; $('pb').style.width = (100 * n / Q.length) + '%'; }
   document.querySelectorAll('.q').forEach(function(el){
     var i = +el.getAttribute('data-i'), q = Q[i];
     if (q.t === 'open'){ var ta = el.querySelector('textarea'); if (S.ans[i]) ta.value = S.ans[i]; ta.addEventListener('input', function(){ S.ans[i] = ta.value; save(); prog(); }); return; }
+    if (q.t === 'match'){ el.querySelectorAll('select').forEach(function(sel, k){ var v = (S.ans[i] || [])[k]; if (v != null && v >= 0) sel.value = String(v); sel.classList.toggle('set', sel.value !== '');
+      sel.addEventListener('change', function(){ if (S.done) return; S.ans[i] = get(i); sel.classList.toggle('set', sel.value !== ''); save(); prog(); }); }); return; }
     el.querySelectorAll('input').forEach(function(inp){
       if ((S.ans[i] || []).indexOf(+inp.value) !== -1) inp.checked = true;
       inp.addEventListener('change', function(){ if (S.done) return; S.ans[i] = get(i); save(); paint(el); prog(); });
@@ -125,6 +144,9 @@
     document.querySelectorAll('.q').forEach(function(el){
       var i = +el.getAttribute('data-i'), q = Q[i];
       el.classList.add('checked'); if (q.t === 'open'){ el.querySelector('textarea').readOnly = true; return; }
+      if (q.t === 'match'){ var p = pts(i); sc += p; el.classList.add(p === q.a.length ? 'good' : 'badq');
+        el.querySelectorAll('.mt-row').forEach(function(r, k){ r.querySelector('select').disabled = true; r.classList.add((S.ans[i] || [])[k] === q.a[k] ? 'r' : 'w'); r.querySelector('.fix').textContent = '✓ ' + LET[q.a[k]]; });
+        return; }
       var ok = same(S.ans[i], q.a); if (ok) sc++;
       el.classList.add(ok ? 'good' : 'badq');
       el.querySelectorAll('.opt').forEach(function(o){ var v = +o.querySelector('input').value; o.querySelector('input').disabled = true;
@@ -153,6 +175,7 @@
     var sc = 0, L = [];
     Q.forEach(function(q, i){
       if (q.t === 'open'){ L.push((i + 1) + '. ' + q.q + '\n   Відповідь: ' + (S.ans[i] || '').trim().replace(/\n+/g, ' ')); return; }
+      if (q.t === 'match'){ var p = pts(i); sc += p; L.push((i + 1) + '. [' + p + '/' + q.a.length + '] ' + q.q + ' → ' + (S.ans[i] || []).map(function(x, k){ return (k + 1) + '-' + (LET[x] || '?'); }).join(', ')); return; }
       var ok = same(S.ans[i], q.a); if (ok) sc++;
       L.push((i + 1) + '. ' + (ok ? '✓ ' : '✗ ') + q.q + ' → ' + (S.ans[i] || []).map(function(k){ return q.o[k]; }).join('; '));
     });

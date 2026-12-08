@@ -34,7 +34,7 @@
     <p class="lead">Як опрацьовують звук, відео й зображення, як створюють сайти — від конструктора WordPress до мови HTML — і як зробити сайт зручним та помітним у пошуку.</p>
   </div></div>
   </div>
-  <div class="sec-meta"><span class="tag-pill">10 тем</span><div class="progress"><i id="secBar"></i></div><span class="progress-label" id="secPct"></span><span class="sec-actions"><a class="btn btn-sm" href="../kartky?r=4">🃏 Картки розділу</a><button class="btn btn-ghost btn-sm" onclick="setAll(true)">Розгорнути все</button><button class="btn btn-ghost btn-sm" onclick="setAll(false)">Згорнути все</button></span></div>
+  <div class="sec-meta"><span class="tag-pill">10 тем</span><span class="tag-pill tag-green">1 з матеріалами</span><div class="progress"><i id="secBar"></i></div><span class="progress-label" id="secPct"></span><span class="sec-actions"><a class="btn btn-sm" href="../kartky?r=4">🃏 Картки розділу</a><button class="btn btn-ghost btn-sm" onclick="setAll(true)">Розгорнути все</button><button class="btn btn-ghost btn-sm" onclick="setAll(false)">Згорнути все</button></span></div>
   <section class="topics">
 <details class="topic" id="tema-01" data-i="1">
   <summary><span class="num"><span>01</span></span><span class="t-title">Технології опрацювання мультимедійних даних</span><span class="t-badges"></span><span class="chev">▼</span></summary>
@@ -91,16 +91,57 @@
   </div>
 </details>
 <details class="topic" id="tema-04" data-i="4">
-  <summary><span class="num"><span>04</span></span><span class="t-title">Особливості створення та адміністрування сайту</span><span class="t-badges"></span><span class="chev">▼</span></summary>
+  <summary><span class="num"><span>04</span></span><span class="t-title">Особливості створення та адміністрування сайту</span><span class="t-badges"><span class="badge badge-done">є матеріали</span></span><span class="chev">▼</span></summary>
   <div class="topic-body">
     <div class="t-intro"><p class="t-text">Щоб сайт був доступний в Інтернеті, потрібні хостинг (місце на сервері) і доменне ім’я (адреса). Адміністратор оновлює вміст, керує користувачами та їхніми правами, робить резервні копії й стежить за безпекою (оновлення, надійні паролі).</p><img class="t-illu" src="../assets/illu/ss-server-amico.svg" alt="" loading="lazy"></div>
     <!-- ПРЕЗЕНТАЦІЯ: встав код вбудовування з Google Slides (iframe) всередину блоку slides нижче -->
     <div class="slides"></div>
+    <h3 class="t-h">Що потрібно, щоб сайт з’явився в Інтернеті</h3>
+    <p class="t-p">Сайт — це набір файлів (HTML-сторінки, стилі, зображення, скрипти) і часто ще база даних. Щоб будь-хто у світі міг відкрити його цілодобово, файли мають лежати на сервері, який постійно ввімкнений і підключений до Інтернету, а в сайту має бути зрозуміла адреса.</p>
+    <div class="t-cards"><div><b>🗄️ Хостинг</b><span>місце на сервері провайдера, де зберігаються файли й база даних сайту</span></div><div><b>🌐 Домен</b><span>людська адреса сайту: kplt.kyiv.ua, wikipedia.org</span></div><div><b>📒 DNS</b><span>«телефонна книга» Інтернету: перетворює домен на IP-адресу сервера</span></div><div><b>🔒 SSL/TLS-сертифікат</b><span>шифрує з’єднання — у браузері з’являється https:// і замок</span></div></div>
+    <h3 class="t-h">Що відбувається, коли ти вводиш адресу сайту</h3>
+    <ol class="t-timeline"><li><span class="tl-date">1</span><span class="tl-text">Ти вводиш у браузері адресу, наприклад kplt.kyiv.ua.</span></li><li><span class="tl-date">2</span><span class="tl-text">Браузер питає DNS-сервер: «Яка IP-адреса в цього домену?» — і отримує щось на кшталт 185.199.108.153.</span></li><li><span class="tl-date">3</span><span class="tl-text">Браузер з’єднується з сервером хостингу за цією IP-адресою (через https — захищено).</span></li><li><span class="tl-date">4</span><span class="tl-text">Сервер надсилає HTML-сторінку, стилі, картинки; браузер збирає з них сторінку на екрані.</span></li></ol>
+    <h3 class="t-h">Види хостингу</h3>
+    <div class="t-cards"><div><b>Безкоштовний</b><span>GitHub Pages, Google Sites, WordPress.com — для портфоліо, навчальних і невеликих сайтів; є обмеження й інколи реклама</span></div><div><b>Віртуальний (shared)</b><span>один сервер на сотні сайтів; дешево і просто, адмін-панель уже налаштована</span></div><div><b>VPS / VDS</b><span>власний «віртуальний сервер» з повним доступом; потрібні знання адміністрування</span></div><div><b>Хмарний</b><span>AWS, Google Cloud, Azure: ресурси додаються автоматично, коли зростає кількість відвідувачів</span></div></div>
+    <h3 class="t-h">Доменне ім’я</h3>
+    <ul class="t-list"><li>Домен читається справа наліво: kplt.kyiv.ua → ua (Україна) → kyiv (Київ) → kplt (наш ліцей).</li><li>Домени верхнього рівня: національні (.ua, .pl, .de) і загальні (.com, .org, .net, .edu, .gov).</li><li>Домен орендують у реєстратора на рік або кілька років. Не продовжив вчасно — адресу може зайняти хтось інший.</li><li>Хороший домен короткий, легко вимовляється, без дефісів і цифр, схожих на літери (0 і O, 1 і l).</li></ul>
+    <h3 class="t-h">Як створюють сайт: три підходи</h3>
+    <div class="t-cards"><div><b>Конструктор</b><span>Google Sites, Wix, Tilda: збираєш сторінки з готових блоків мишею, хостинг уже включено</span></div><div><b>CMS (система керування вмістом)</b><span>WordPress, Joomla, Drupal: адмін-панель, де вміст змінюють без коду; розширюється темами й плагінами</span></div><div><b>Власний код</b><span>HTML + CSS + JavaScript (статичний сайт) або програма на сервері (PHP, Python): найбільше свободи, але потрібен програміст</span></div></div>
+    <p class="t-p">Понад 40 % усіх сайтів світу працюють на WordPress. Його адмін-панель відкривається за адресою сайт/wp-admin: там є Записи, Сторінки, Медіафайли, Коментарі, Зовнішній вигляд (теми, меню), Плагіни, Користувачі та Налаштування.</p>
+    <h3 class="t-h">Адміністрування: хто такий адміністратор сайту</h3>
+    <p class="t-p">Створити сайт — це половина справи. Далі його треба щодня підтримувати: оновлювати інформацію, стежити, щоб він працював швидко й безпечно. Цим займається адміністратор (вебмайстер). На великих сайтах працює ціла команда з різними правами доступу — ролями.</p>
+    <div class="t-cards"><div><b>👑 Адміністратор</b><span>усе: теми, плагіни, налаштування, створення та видалення користувачів</span></div><div><b>✏️ Редактор</b><span>публікує й редагує записи всіх авторів, модерує коментарі</span></div><div><b>📝 Автор</b><span>пише, публікує та редагує лише власні записи</span></div><div><b>🧩 Учасник</b><span>пише записи, але опублікувати їх може лише редактор</span></div><div><b>👀 Підписник</b><span>читає сайт і змінює лише свій профіль</span></div></div>
+    <p class="t-p">Принцип найменших привілеїв: кожен отримує рівно ті права, які потрібні для його роботи. Учневі, що пише новини для сайту ліцею, достатньо ролі «Автор» — роль адміністратора йому не потрібна.</p>
+    <h3 class="t-h">Обов’язки адміністратора</h3>
+    <ul class="t-list"><li>📰 Оновлення вмісту: новини, розклад, оголошення, фото; видалення застарілої інформації.</li><li>👥 Керування користувачами: створення облікових записів, призначення ролей, видалення тих, хто вже не працює.</li><li>💾 Резервні копії (бекапи) сайту і бази даних — за правилом 3-2-1: 3 копії, на 2 різних носіях, 1 — в іншому місці (хмарі).</li><li>🔄 Оновлення CMS, тем і плагінів: більшість зламів відбувається через застарілі версії з відомими «дірками».</li><li>🛡️ Безпека: складні паролі, двофакторна автентифікація (2FA), антиспам для коментарів, HTTPS.</li><li>⚡ Швидкість: стиснення зображень (формат WebP), кешування, видалення зайвих плагінів.</li><li>📱 Адаптивність: перевірка, як сайт виглядає на телефоні, планшеті й комп’ютері.</li><li>📊 Аналітика: Google Analytics і Search Console показують, скільки людей приходить, звідки й що шукає.</li><li>🔍 SEO (пошукова оптимізація): зрозумілі заголовки, описи сторінок, «людські» адреси, підписи до зображень (alt).</li><li>⚖️ Законність: не публікувати чужі фото й тексти без дозволу, дотримуватися захисту персональних даних.</li></ul>
+    <h3 class="t-h">Типові загрози для сайту</h3>
+    <div class="t-cards"><div><b>Підбір пароля</b><span>боти перебирають admin/123456 — захист: складний пароль, 2FA, обмеження спроб входу</span></div><div><b>Застарілі плагіни</b><span>відома вразливість дозволяє зламати сайт — захист: вчасні оновлення</span></div><div><b>Спам у коментарях</b><span>рекламні посилання від ботів — захист: модерація, антиспам-плагін, капча</span></div><div><b>DDoS-атака</b><span>тисячі запитів «кладуть» сервер — захист: CDN, наприклад Cloudflare</span></div><div><b>Втрата даних</b><span>помилка, поломка сервера чи вірус — захист: регулярні резервні копії</span></div></div>
+    <h3 class="t-h">Чек-лист адміністратора</h3>
+    <ol class="t-timeline"><li><span class="tl-date">Щодня</span><span class="tl-text">перевірити, що сайт відкривається; модерувати коментарі; опублікувати новини.</span></li><li><span class="tl-date">Щотижня</span><span class="tl-text">оновити CMS, теми й плагіни; переглянути статистику відвідувань.</span></li><li><span class="tl-date">Щомісяця</span><span class="tl-text">перевірити резервні копії (чи вдається з них відновитися); видалити неактивних користувачів; перевірити швидкість і биті посилання.</span></li><li><span class="tl-date">Щороку</span><span class="tl-text">продовжити оплату домену й хостингу; переглянути структуру сайту та актуальність розділів.</span></li></ol>
+    <div class="t-block"><h4>Перевір себе</h4><ol class="t-quiz"><li>Чим хостинг відрізняється від домену? Наведи порівняння з реальним життям.</li><li>Що робить DNS, коли ти вводиш адресу сайту?</li><li>Що означає https:// і замок біля адреси?</li><li>Яку роль у WordPress ти даси учневі, який пише новини, і чому не «Адміністратор»?</li><li>Поясни правило резервного копіювання 3-2-1.</li><li>Назви три дії, які захищають сайт від зламу.</li></ol></div>
     <div class="t-block"><h4>Ключові поняття</h4><dl class="t-terms">
       <div><dt>Хостинг</dt><dd>послуга розміщення сайту на сервері</dd></div>
       <div><dt>Домен</dt><dd>адреса сайту, наприклад wikipedia.org</dd></div>
       <div><dt>Ролі користувачів</dt><dd>адміністратор, редактор, автор — різні права доступу</dd></div>
+      <div><dt>DNS</dt><dd>система доменних імен: перетворює домен на IP-адресу сервера</dd></div>
+      <div><dt>IP-адреса</dt><dd>числова адреса комп’ютера в мережі, напр. 185.199.108.153</dd></div>
+      <div><dt>SSL/TLS-сертифікат</dt><dd>забезпечує шифроване з’єднання https://</dd></div>
+      <div><dt>CMS</dt><dd>система керування вмістом сайту без програмування: WordPress, Joomla</dd></div>
+      <div><dt>Адмін-панель</dt><dd>закрита частина сайту для керування ним (у WordPress — /wp-admin)</dd></div>
+      <div><dt>Плагін</dt><dd>розширення, що додає сайту нову функцію: форму, галерею, захист</dd></div>
+      <div><dt>Резервна копія (бекап)</dt><dd>копія файлів і бази даних сайту для відновлення</dd></div>
+      <div><dt>SEO</dt><dd>пошукова оптимізація: щоб сайт краще знаходили в Google</dd></div>
+      <div><dt>2FA</dt><dd>двофакторна автентифікація: пароль + код з телефона</dd></div>
     </dl></div>
+    <div class="t-block"><h4>Матеріали на сайті</h4><div class="t-mat">
+      <a class="btn btn-ghost" href="test-sait">📝 Тест: створення та адміністрування сайту (вибір + відповідність)</a>
+    </div></div>
+    <div class="t-block"><h4>Корисні ресурси</h4><ul class="t-res">
+      <li><a class="" href="https://wordpress.org/documentation/article/roles-and-capabilities/" target="_blank" rel="noopener">Довідка WordPress: ролі користувачів</a> — офіційний опис ролей і їхніх прав (англ.)</li>
+      <li><a class="" href="https://docs.github.com/uk/pages" target="_blank" rel="noopener">Документація GitHub Pages</a> — як безкоштовно опублікувати сайт з репозиторію</li>
+      <li><a class="" href="https://pagespeed.web.dev/" target="_blank" rel="noopener">Google PageSpeed Insights</a> — перевірка швидкості сайту та порад щодо прискорення</li>
+      <li><a class="" href="https://www.hostmaster.ua/" target="_blank" rel="noopener">Whois доменів .ua</a> — кому належить домен в зоні .ua</li>
+    </ul></div>
     <div class="t-block"><h4>Інструменти</h4><div class="t-tools"><a class="chip" href="https://wordpress.com/" target="_blank" rel="noopener">WordPress.com</a><a class="chip" href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></div></div>
     <div class="t-done"><button class="btn btn-sm" type="button" onclick="toggleDone(this)">✓ Позначити як вивчене</button><button class="btn btn-ghost btn-sm" type="button" onclick="copyLink(this)">🔗 Посилання на тему</button></div>
   </div>
