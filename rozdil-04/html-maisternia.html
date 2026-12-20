@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<script>/*clean-url*/(function(){if(location.protocol==="file:")return;var p=location.pathname,q=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(q!==p)history.replaceState(null,"",q+location.search+location.hash);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Майстерня HTML — збери свою першу веб-сторінку</title>
+<meta name="description" content="Інтерактив з мови розмітки HTML: живий редактор, 8 місій, сторінка-візитка своєї професії.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css?v=23f00d98">
+<style>
+.hm [hidden]{ display:none !important; }
+.hm{ --acc:#f472b6; --acc2:#fb8fc6; --mint:#5eead4; }
+.hm-hero{ display:grid; grid-template-columns: 1.4fr .9fr; gap: 20px; align-items:end; margin-bottom: 18px; }
+@media (max-width: 860px){ .hm-hero{ grid-template-columns: 1fr; } }
+.hm-chips{ display:flex; flex-wrap:wrap; gap: 8px; }
+.hm-chip{ font-size: 12.5px; font-weight: 800; color:#d9def5; background: rgba(255,255,255,.05); border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 12px; }
+.profs{ padding: 16px 18px; }
+.profs b{ display:block; margin-bottom: 8px; }
+.profs .row{ display:flex; gap: 8px; flex-wrap: wrap; }
+.pf{ appearance:none; border: 1.5px solid var(--border-strong); background:#0d1430; color: var(--ink); border-radius: 12px; padding: 9px 13px; cursor:pointer; font: 800 14px var(--font-body); }
+.pf.sel{ border-color: var(--acc); box-shadow: 0 0 0 3px rgba(244,114,182,.2); }
+/* місія */
+.mis{ background:#fff; color:#1b1e27; border: 3px solid var(--acc); border-radius: 14px; overflow:hidden; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(244,114,182,.2); }
+.mis .zh{ background: var(--acc); color:#2a0b1c; display:flex; align-items:center; gap: 10px; padding: 9px 14px; font-weight: 900; font-size: 14.5px; letter-spacing: .4px; text-transform: uppercase; }
+.mis .zh span{ margin-left:auto; background:#fff; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; text-transform: none; }
+.mis .zt{ margin: 0; padding: 12px 16px 6px; font-size: 18.5px; font-weight: 900; line-height: 1.4; }
+.mis .hint{ margin: 0 16px 14px; }
+.mis .hint summary{ cursor:pointer; font-weight: 800; font-size: 13.5px; color:#a3195b; }
+.mis .hint pre{ margin: 8px 0 0; background:#1b1e27; color:#ffd1e8; border-radius: 8px; padding: 10px 12px; font: 600 14px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+.mis.all{ border-color: var(--mint); } .mis.all .zh{ background: var(--mint); }
+/* робоча зона */
+.ws{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+@media (max-width: 900px){ .ws{ grid-template-columns: 1fr; } }
+.pane{ border-radius: 14px; overflow:hidden; border: 1px solid var(--border-strong); background:#0b1024; display:flex; flex-direction: column; min-width: 0; }
+.pane .ph{ display:flex; align-items:center; gap: 8px; padding: 8px 12px; background:#141b38; font-size: 13px; font-weight: 800; color:#c7cdea; }
+.pane .ph i{ width: 10px; height: 10px; border-radius: 50%; display:inline-block; } .pane .ph i:nth-child(1){ background:#ff5f57; } .pane .ph i:nth-child(2){ background:#febc2e; } .pane .ph i:nth-child(3){ background:#28c840; }
+.pane .ph span{ margin-left: 6px; }
+.tools{ display:flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background:#10173a; border-bottom: 1px solid var(--border); }
+.tb{ border: 1px solid #3a4580; background:#1a2452; color:#e6e9ff; border-radius: 8px; padding: 6px 9px; font: 800 12.5px var(--font-body); cursor:pointer; }
+.tb:hover{ border-color: var(--acc); }
+.tb.pic{ border-color: var(--acc); }
+#code{ flex: 1; min-height: 430px; resize: vertical; border: 0; outline: none; background:#0b1024; color:#e6e9ff; font: 600 14.5px/1.6 ui-monospace, Menlo, Consolas, monospace; padding: 12px 14px; tab-size: 2; white-space: pre; overflow: auto; }
+@media (max-width: 900px){ #code{ min-height: 320px; } }
+.gal{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; padding: 10px; background:#10173a; border-bottom: 1px solid var(--border); }
+.gal button{ background:#fff; border: 2px solid transparent; border-radius: 10px; padding: 4px; cursor:pointer; }
+.gal button:hover{ border-color: var(--acc); }
+.gal img{ width: 100%; height: 64px; object-fit: contain; display:block; }
+.addr{ flex:1; background:#0b1024; border-radius: 8px; padding: 4px 10px; font-weight: 700; color:#8f98c7; white-space:nowrap; overflow:hidden; text-overflow: ellipsis; }
+#prev{ flex: 1; width: 100%; min-height: 480px; border: 0; background:#fff; }
+@media (max-width: 900px){ #prev{ min-height: 380px; } }
+.errline{ padding: 6px 12px; font-size: 13px; font-weight: 800; color:#fecaca; background:#3a1220; }
+/* список місій */
+.mlist{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 14px 0; }
+@media (max-width: 760px){ .mlist{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.mi{ appearance:none; text-align:left; border: 1.5px solid var(--border-strong); background: var(--panel); color: var(--ink); border-radius: 12px; padding: 9px 11px; cursor:pointer; font-family: var(--font-body); }
+.mi small{ display:block; font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.mi b{ display:block; font-size: 13.5px; margin-top: 2px; }
+.mi.ok{ border-color: rgba(94,234,212,.6); background: rgba(94,234,212,.08); } .mi.ok small{ color: var(--mint); }
+.mi.cur{ box-shadow: 0 0 0 3px rgba(244,114,182,.3); border-color: var(--acc); }
+.bar{ height: 10px; border-radius: 10px; background: rgba(255,255,255,.08); overflow:hidden; margin: 6px 0 4px; }
+.bar i{ display:block; height:100%; width:0; background: linear-gradient(90deg, var(--acc), var(--mint)); transition: width .4s; }
+.sendc{ padding: 18px 20px; margin-top: 16px; }
+.sendc h2{ font-family: var(--font-display); font-size: 19px; margin: 0 0 6px; }
+.sendc p{ color: var(--muted); font-weight: 600; font-size: 14px; margin: 0 0 12px; }
+.sendc .row{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 12px; }
+@media (max-width: 600px){ .sendc .row{ grid-template-columns: 1fr; } }
+.sendc label{ display:grid; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.sendc input, .sendc select{ font: 600 15px var(--font-body); color: var(--ink); background: #0d1430; border: 1.5px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; }
+.send-st{ font-weight: 800; font-size: 13.5px; margin-top: 10px; } .send-st.ok{ color: var(--green); } .send-st.err{ color: var(--red); }
+.toastm{ position: fixed; left:50%; bottom: 22px; transform: translate(-50%, 160%); background:#0f1a33; border:1px solid rgba(94,234,212,.6); color: var(--ink); border-radius: 14px; padding: 11px 18px; font-weight: 800; font-size: 14px; z-index: 300; transition: transform .35s cubic-bezier(.2,1.4,.4,1); max-width: calc(100vw - 32px); text-align:center; }
+.toastm.show{ transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="logo" href="../">
+      <img src="../assets/logo.png" alt="Логотип КПЛТ">
+      <span class="brand"><b>Інформатика</b><small>КПЛТ</small></span>
+    </a>
+    <div class="links">
+      <a href="../">Головна</a>
+      <a href="../#rozdily" class="active">Розділи</a>
+      <a href="../pidruchnyk">Підручник</a>
+      <a href="../submit">Здати роботу</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap hm">
+  <div class="hm-hero">
+    <div>
+      <div class="eyebrow">Розділ 4 · Мова розмітки HTML</div>
+      <h1>🛠️ Майстерня HTML</h1>
+      <p class="lead">Збери свою першу веб-сторінку — візитку професії. Ліворуч пишеш код, праворуч одразу бачиш, як браузер малює сторінку. Виконай 8 місій!</p>
+      <div class="hm-chips"><span class="hm-chip">⌨️ живий редактор</span><span class="hm-chip">🎯 8 місій</span><span class="hm-chip">💾 код зберігається</span><span class="hm-chip">📨 надіслати вчителю</span></div>
+    </div>
+    <div class="card-glass profs">
+      <b>Про яку професію сторінка?</b>
+      <div class="row" id="profs"><button type="button" class="pf" data-p="cook">👨‍🍳 Кухар</button><button type="button" class="pf" data-p="mech">🔧 Автомеханік</button><button type="button" class="pf" data-p="own">✨ Своя професія</button></div>
+    </div>
+  </div>
+
+  <div class="mis" id="mis"></div>
+  <div><small style="font-weight:800;color:var(--muted)">Виконано місій: <b id="cnt">0 / 8</b></small><div class="bar"><i id="bar"></i></div></div>
+  <div class="mlist" id="mlist"></div>
+
+  <div class="ws">
+    <div class="pane">
+      <div class="ph"><i></i><i></i><i></i><span>📝 index.html — код</span></div>
+      <div class="tools" id="tools"><button type="button" class="tb" data-t="0">H1 заголовок</button><button type="button" class="tb" data-t="1">H2 підзаголовок</button><button type="button" class="tb" data-t="2">¶ Абзац</button><button type="button" class="tb" data-t="3">B жирний</button><button type="button" class="tb" data-t="4">I курсив</button><button type="button" class="tb" data-t="5">↵ Новий рядок</button><button type="button" class="tb" data-t="6">• Список</button><button type="button" class="tb" data-t="7">🔗 Посилання</button><button type="button" class="tb pic" data-pic="1">🖼️ Картинка</button></div>
+      <div class="gal" id="gal" hidden><button type="button" data-src="../assets/illu/creative-drawing.svg" title="творчість"><img src="../assets/illu/creative-drawing.svg" alt="творчість"></button><button type="button" data-src="../assets/illu/code-thinking.svg" title="робота за комп’ютером"><img src="../assets/illu/code-thinking.svg" alt="робота за комп’ютером"></button><button type="button" data-src="../assets/illu/idea-to-plan.svg" title="ідея і план"><img src="../assets/illu/idea-to-plan.svg" alt="ідея і план"></button><button type="button" data-src="../assets/illu/organizing-work.svg" title="організація роботи"><img src="../assets/illu/organizing-work.svg" alt="організація роботи"></button></div>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="HTML-код сторінки"></textarea>
+      <div class="errline" id="errline" hidden></div>
+    </div>
+    <div class="pane">
+      <div class="ph"><i></i><i></i><i></i><span class="addr">🌐 file:///моя-професія/index.html</span></div>
+      <iframe id="prev" title="Перегляд сторінки" sandbox></iframe>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+    <button class="btn btn-ghost btn-sm" type="button" id="resetBtn">↺ Почати спочатку</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="dlBtn">💾 Завантажити index.html</button>
+  </div>
+
+  <div class="card-glass sendc">
+    <h2>📨 Надіслати роботу вчителю</h2>
+    <p>Коли виконаєш місії, впиши свої дані й надішли — учитель отримає твій код і список виконаних місій.</p>
+    <div class="row">
+      <label>Прізвище<input id="lastname" autocomplete="family-name"></label>
+      <label>Ім’я<input id="firstname" autocomplete="given-name"></label>
+      <label>Група<select id="klass"><option value="">— обери —</option><option>101</option><option>102</option><option>105</option><option>109</option><option>110</option><option>201</option><option>202</option><option>205</option><option>209</option><option>210</option><option>301</option><option>310</option></select></label>
+    </div>
+    <button class="btn" type="button" id="sendBtn">📨 Надіслати</button>
+    <div class="send-st" id="sendSt"></div>
+  </div>
+</main>
+<div class="toastm" id="toast" role="status"></div>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-brand"><img src="../assets/logo.png" alt=""><div><b>Інформатика</b><small>Київський професійний ліцей транспорту</small></div></div>
+    <div class="sf-teacher">Викладач інформатики — <b>Шутько Максим Олександрович</b></div>
+    <div class="sf-links"><a href="../#rozdily">Розділи</a><a href="../submit">Здати роботу</a><a href="../qr-quest/">QR-квест</a><a href="https://kplt.in.ua/" target="_blank" rel="noopener">Сайт ліцею ↗</a></div>
+    <div class="sf-credits">Ілюстрації: <a href="https://storyset.com/" target="_blank" rel="noopener">Storyset</a>, <a href="https://undraw.co/" target="_blank" rel="noopener">unDraw</a></div>
+  </div>
+</footer>
+<script src="../assets/config.js"></script>
+<script>
+(function(){
+  var D = {"key": "inf-html-maisternia", "lesson": "Розділ 4 — Поняття про мову розмітки гіпертекстового документа (Майстерня HTML)", "missions": [["h1", "Головний заголовок", "Додай головний заголовок \u003ch1> з назвою своєї професії.", "\u003ch1>Професія кухар\u003c/h1>"], ["p", "Абзац", "Напиши абзац \u003cp> про свою професію — хоча б одне повне речення (від 30 символів).", "\u003cp>Кухар готує смачні та корисні страви для людей.\u003c/p>"], ["b", "Жирне слово", "Виділи жирним \u003cb> найважливіше слово в абзаці.", "\u003cp>Кухар готує \u003cb>смачні\u003c/b> страви.\u003c/p>"], ["ul", "Список", "Додай маркований список \u003cul> з трьох пунктів \u003cli> — що вміє фахівець.", "\u003cul>\n  \u003cli>Готувати супи\u003c/li>\n  \u003cli>Пекти тісто\u003c/li>\n  \u003cli>Прикрашати страви\u003c/li>\n\u003c/ul>"], ["fix", "Знайди помилку", "У коді є помилка: заголовок «Контакти» відкрито тегом \u003ch2>, а закрито \u003c/h3>. Виправ закривальний тег.", "\u003ch2>Контакти\u003c/h2>"], ["img", "Картинка", "Встав зображення кнопкою «🖼️ Картинка» і заповни атрибут alt — коротко опиши, що на ній.", "\u003cimg src=\"…\" alt=\"кухар готує страву\">"], ["a", "Посилання", "Додай гіперпосилання \u003ca> на корисний сайт про професію (адреса починається з https://).", "\u003ca href=\"https://uk.wikipedia.org\">Більше на Вікіпедії\u003c/a>"], ["h2", "Новий розділ", "Додай ще один розділ: підзаголовок \u003ch2> (наприклад, «Де працювати») і абзац під ним.", "\u003ch2>Де працювати\u003c/h2>\n\u003cp>У ресторанах, кафе, їдальнях.\u003c/p>"]], "tools": [["h1", "H1 заголовок", "\u003ch1>", "\u003c/h1>", "Заголовок"], ["h2", "H2 підзаголовок", "\u003ch2>", "\u003c/h2>", "Підзаголовок"], ["p", "¶ Абзац", "\u003cp>", "\u003c/p>", "Текст абзацу"], ["b", "B жирний", "\u003cb>", "\u003c/b>", "слово"], ["i", "I курсив", "\u003ci>", "\u003c/i>", "слово"], ["br", "↵ Новий рядок", "\u003cbr>", "", ""], ["ul", "• Список", "\u003cul>\n  \u003cli>", "\u003c/li>\n  \u003cli>Пункт 2\u003c/li>\n  \u003cli>Пункт 3\u003c/li>\n\u003c/ul>", "Пункт 1"], ["a", "🔗 Посилання", "\u003ca href=\"https://\">", "\u003c/a>", "текст посилання"]], "start": "\u003c!DOCTYPE html>\n\u003chtml lang=\"uk\">\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003ctitle>Моя професія\u003c/title>\n\u003c/head>\n\u003cbody>\n\n  \u003c!-- Пиши свій код тут, нижче цього рядка -->\n\n\n  \u003ch2>Контакти\u003c/h3>\n  \u003cp>Мій телефон: 067 000 00 00\u003c/p>\n\n\u003c/body>\n\u003c/html>\n", "profs": [["cook", "👨‍🍳", "Кухар"], ["mech", "🔧", "Автомеханік"], ["own", "✨", "Своя професія"]]}, KEY = D.key, M = D.missions;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var toastT; function toast(t){ var e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ e.classList.remove('show'); }, 2400); }
+  var S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  if (!S || typeof S.code !== 'string') S = { code: D.start, prof: 'cook', done: {}, cur: 0 };
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var ed = $('code'); ed.value = S.code;
+
+  // ---------- перевірка місій ----------
+  function txt(el){ return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function check(code){
+    var doc = new DOMParser().parseFromString(code, 'text/html'), b = doc.body, r = {};
+    var h1 = b.querySelector('h1'); r.h1 = !!h1 && txt(h1).length >= 3 && txt(h1) !== 'Заголовок';
+    r.p = Array.prototype.some.call(b.querySelectorAll('p'), function(p){ var t = txt(p); return t.length >= 30 && !/^Мій телефон/.test(t) && t !== 'Текст абзацу'; });
+    r.b = Array.prototype.some.call(b.querySelectorAll('b, strong'), function(x){ return txt(x).length >= 2 && txt(x) !== 'слово'; });
+    r.ul = Array.prototype.some.call(b.querySelectorAll('ul, ol'), function(l){ var li = Array.prototype.filter.call(l.querySelectorAll('li'), function(x){ return txt(x).length >= 2 && !/^Пункт \d$/.test(txt(x)); }); return li.length >= 3; });
+    var h2o = (code.match(/<h2[\s>]/gi) || []).length, h2c = (code.match(/<\/h2>/gi) || []).length;
+    r.fix = !/<h2[^>]*>[^<]*<\/h3>/i.test(code) && h2o >= 1 && h2o === h2c && /Контакти/.test(code);
+    r.img = Array.prototype.some.call(b.querySelectorAll('img'), function(x){ return (x.getAttribute('src') || '').trim().length > 3 && (x.getAttribute('alt') || '').trim().length >= 3; });
+    r.a = Array.prototype.some.call(b.querySelectorAll('a'), function(x){ var h = (x.getAttribute('href') || '').trim(); return /^https?:\/\/[^\s\/]+\.[^\s]+/.test(h) && txt(x).length >= 2 && txt(x) !== 'текст посилання'; });
+    var h2s = Array.prototype.filter.call(b.querySelectorAll('h2'), function(x){ return txt(x) !== 'Контакти' && txt(x).length >= 3 && txt(x) !== 'Підзаголовок'; });
+    r.h2 = h2s.some(function(h){ var n = h.nextElementSibling; return n && n.tagName === 'P' && txt(n).length >= 5; });
+    var err = '';
+    if (/<h2[^>]*>[^<]*<\/h3>/i.test(code)) err = '⚠ У коді є тег, який відкрито як <h2>, а закрито як </h3>. Знайди й виправ!';
+    else if (!/<\/body>/i.test(code)) err = '⚠ Зник закривальний тег </body>. Поверни його перед </html>.';
+    return { r: r, err: err };
+  }
+  function nDone(){ return M.filter(function(m){ return S.done[m[0]]; }).length; }
+
+  // ---------- малювання ----------
+  function paintMission(){
+    var all = nDone() === M.length, m = M[S.cur];
+    $('mis').className = 'mis' + (all ? ' all' : '');
+    if (all){ $('mis').innerHTML = '<div class="zh">🎉 Усі місії виконано!<span>8 / 8</span></div><p class="zt">Твоя сторінка готова. Можеш ще прикрасити її, а потім надішли роботу вчителю внизу ↓</p>'; return; }
+    $('mis').innerHTML = '<div class="zh">📌 Місія ' + (S.cur + 1) + ' з ' + M.length + ' · ' + esc(m[1]) + '<span>' + (S.done[m[0]] ? '✔ виконано' : 'у роботі') + '</span></div><p class="zt">' + esc(m[2]) + '</p>' +
+      '<details class="hint"><summary>💡 Підказка — приклад коду</summary><pre>' + esc(m[3]) + '</pre></details>';
+  }
+  function paintList(){
+    var n = nDone();
+    $('cnt').textContent = n + ' / ' + M.length; $('bar').style.width = (n / M.length * 100) + '%';
+    $('mlist').innerHTML = M.map(function(m, i){ return '<button type="button" class="mi' + (S.done[m[0]] ? ' ok' : '') + (i === S.cur ? ' cur' : '') + '" data-mi="' + i + '"><small>' + (S.done[m[0]] ? '✔ ' : '') + 'Місія ' + (i + 1) + '</small><b>' + esc(m[1]) + '</b></button>'; }).join('');
+  }
+  var prevT;
+  function preview(){
+    var style = '<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:14px 18px;color:#1b1e27;line-height:1.5}img{max-width:100%;height:auto;max-height:220px}</style>';
+    $('prev').srcdoc = style + ed.value;
+  }
+  function update(fromUser){
+    S.code = ed.value;
+    var c = check(ed.value), newly = [];
+    M.forEach(function(m){ var was = !!S.done[m[0]]; S.done[m[0]] = !!c.r[m[0]]; if (!was && S.done[m[0]]) newly.push(m); });
+    if (fromUser && newly.length){
+      toast('✅ Місію «' + newly[0][1] + '» виконано!');
+      if (S.done[M[S.cur][0]]){ for (var k = 1; k <= M.length; k++){ var j = (S.cur + k) % M.length; if (!S.done[M[j][0]]){ S.cur = j; break; } } }
+    }
+    $('errline').hidden = !c.err; $('errline').textContent = c.err;
+    save(); paintMission(); paintList();
+    clearTimeout(prevT); prevT = setTimeout(preview, 150);
+  }
+
+  // ---------- вставка тегів ----------
+  function insert(open, close, ph){
+    var s = ed.selectionStart, e = ed.selectionEnd, sel = ed.value.slice(s, e) || ph;
+    var body = ed.value.lastIndexOf('</body>');
+    if (s === e && (s === 0 || (body >= 0 && s > body))){ // курсор поза body — вставляємо перед </body>
+      s = e = body >= 0 ? body : ed.value.length; open = '  ' + open; close = close + '\n';
+    }
+    ed.value = ed.value.slice(0, s) + open + sel + close + ed.value.slice(e);
+    ed.focus(); ed.selectionStart = s + open.length; ed.selectionEnd = s + open.length + sel.length;
+    update(true);
+  }
+  $('tools').addEventListener('click', function(e){
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.hasAttribute('data-pic')){ $('gal').hidden = !$('gal').hidden; return; }
+    var T = D.tools[+t.getAttribute('data-t')]; insert(T[2], T[3], T[4]);
+  });
+  $('gal').addEventListener('click', function(e){
+    var t = e.target.closest('button'); if (!t) return;
+    $('gal').hidden = true; insert('<img src="' + t.getAttribute('data-src') + '" alt="', '">', '');
+    toast('✍️ Тепер впиши опис картинки в alt="…"');
+  });
+  ed.addEventListener('input', function(){ update(true); });
+  ed.addEventListener('keydown', function(e){ if (e.key === 'Tab'){ e.preventDefault(); var s = ed.selectionStart; ed.value = ed.value.slice(0, s) + '  ' + ed.value.slice(ed.selectionEnd); ed.selectionStart = ed.selectionEnd = s + 2; update(true); } });
+  $('mlist').addEventListener('click', function(e){ var b = e.target.closest('.mi'); if (!b) return; S.cur = +b.getAttribute('data-mi'); save(); paintMission(); paintList(); });
+  $('profs').addEventListener('click', function(e){ var b = e.target.closest('.pf'); if (!b) return; S.prof = b.getAttribute('data-p'); save(); paintProf(); });
+  function paintProf(){ Array.prototype.forEach.call(document.querySelectorAll('.pf'), function(x){ x.classList.toggle('sel', x.getAttribute('data-p') === S.prof); }); }
+  $('resetBtn').addEventListener('click', function(){ if (!confirm('Почати спочатку? Твій код буде стерто.')) return; ed.value = D.start; S.cur = 0; S.done = {}; update(false); });
+  $('dlBtn').addEventListener('click', function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ed.value], { type: 'text/html' })); a.download = 'index.html'; a.click(); });
+
+  // ---------- надсилання ----------
+  $('sendBtn').addEventListener('click', function(){
+    var w = { lastname: $('lastname').value.trim(), firstname: $('firstname').value.trim(), klass: $('klass').value }, st = $('sendSt');
+    if (!w.lastname || !w.firstname || !w.klass){ st.textContent = 'Заповни прізвище, ім’я та групу.'; st.className = 'send-st err'; return; }
+    if (typeof SCRIPT_URL === 'undefined' || SCRIPT_URL.indexOf('ВСТАВ_СЮДИ') !== -1){ st.textContent = '✕ Надсилання не налаштоване.'; st.className = 'send-st err'; return; }
+    var n = nDone(), prof = D.profs.filter(function(p){ return p[0] === S.prof; })[0];
+    var L = ['Майстерня HTML: виконано місій ' + n + ' з ' + M.length + ' · професія: ' + (prof ? prof[2] : '—'), ''].concat(M.map(function(m){ return (S.done[m[0]] ? '✓ ' : '✗ ') + m[1]; }), ['', '===== КОД СТОРІНКИ =====', ed.value]);
+    var data = new URLSearchParams({ lastname: w.lastname, firstname: w.firstname, klass: w.klass, lesson: D.lesson, worktype: 'Інтерактив (авто)', link: '', answer: L.join('\n'), timestamp: new Date().toLocaleString('uk-UA') });
+    st.textContent = '⏳ Надсилаю…'; st.className = 'send-st';
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() })
+      .then(function(){ st.textContent = '✓ Роботу надіслано вчителю (місій: ' + n + ' / ' + M.length + ').'; st.className = 'send-st ok'; })
+      .catch(function(){ st.textContent = '✕ Не вдалося надіслати. Перевір інтернет і спробуй ще раз.'; st.className = 'send-st err'; });
+  });
+
+  paintProf(); update(false); preview();
+  window.__hm = { D: D, get S(){ return S; }, check: check };
+})();
+</script>
+</body>
+</html>

@@ -34,7 +34,7 @@
     <p class="lead">Як опрацьовують звук, відео й зображення, як створюють сайти — від конструктора WordPress до мови HTML — і як зробити сайт зручним та помітним у пошуку.</p>
   </div></div>
   </div>
-  <div class="sec-meta"><span class="tag-pill">10 тем</span><span class="tag-pill tag-green">1 з матеріалами</span><div class="progress"><i id="secBar"></i></div><span class="progress-label" id="secPct"></span><span class="sec-actions"><a class="btn btn-sm" href="../kartky?r=4">🃏 Картки розділу</a><button class="btn btn-ghost btn-sm" onclick="setAll(true)">Розгорнути все</button><button class="btn btn-ghost btn-sm" onclick="setAll(false)">Згорнути все</button></span></div>
+  <div class="sec-meta"><span class="tag-pill">10 тем</span><span class="tag-pill tag-green">2 з матеріалами</span><div class="progress"><i id="secBar"></i></div><span class="progress-label" id="secPct"></span><span class="sec-actions"><a class="btn btn-sm" href="../kartky?r=4">🃏 Картки розділу</a><button class="btn btn-ghost btn-sm" onclick="setAll(true)">Розгорнути все</button><button class="btn btn-ghost btn-sm" onclick="setAll(false)">Згорнути все</button></span></div>
   <section class="topics">
 <details class="topic" id="tema-01" data-i="1">
   <summary><span class="num"><span>01</span></span><span class="t-title">Технології опрацювання мультимедійних даних</span><span class="t-badges"></span><span class="chev">▼</span></summary>
@@ -157,17 +157,57 @@
   </div>
 </details>
 <details class="topic" id="tema-06" data-i="6">
-  <summary><span class="num"><span>06</span></span><span class="t-title">Поняття про мову розмітки гіпертекстового документа</span><span class="t-badges"></span><span class="chev">▼</span></summary>
+  <summary><span class="num"><span>06</span></span><span class="t-title">Поняття про мову розмітки гіпертекстового документа</span><span class="t-badges"><span class="badge badge-done">є матеріали</span></span><span class="chev">▼</span></summary>
   <div class="topic-body">
     <div class="t-intro"><p class="t-text">Веб-сторінки описуються мовою HTML. Теги розмічають структуру: заголовки &lt;h1&gt;, абзаци &lt;p&gt;, посилання &lt;a&gt;, зображення &lt;img&gt;, списки &lt;ul&gt;. Гіпертекст — це текст із посиланнями на інші документи. Зовнішній вигляд сторінки задає мова стилів CSS.</p><img class="t-illu" src="../assets/illu/code-thinking.svg" alt="" loading="lazy"></div>
     <!-- ПРЕЗЕНТАЦІЯ: встав код вбудовування з Google Slides (iframe) всередину блоку slides нижче -->
     <div class="slides"></div>
+    <h3 class="t-h">Що таке гіпертекст і HTML</h3>
+    <p class="t-p">Гіпертекст — це текст, у якому є посилання на інші частини тексту чи інші документи. Ти не читаєш його «від початку до кінця», а переходиш за посиланнями туди, куди потрібно. Уся Всесвітня павутина (WWW) — це величезний гіпертекст.</p>
+    <p class="t-p">HTML (HyperText Markup Language) — мова розмітки гіпертекстових документів. Її створив Тім Бернерс-Лі у 1991 році. HTML — не мова програмування: вона нічого не обчислює, а лише «розмічає» текст — показує браузеру, де заголовок, де абзац, де картинка чи посилання. Браузер читає розмітку і малює готову сторінку.</p>
+    <h3 class="t-h">Тег, елемент, атрибут</h3>
+    <div class="t-cards"><div><b>Тег</b><span>команда в кутових дужках: &lt;p&gt; — початок абзацу, &lt;/p&gt; — кінець (зі скісною рискою)</span></div><div><b>Парний тег</b><span>має відкривальний і закривальний: &lt;h1&gt;Заголовок&lt;/h1&gt;</span></div><div><b>Одиночний тег</b><span>не потребує закриття: &lt;br&gt; — новий рядок, &lt;img&gt; — зображення</span></div><div><b>Елемент</b><span>тег разом із вмістом: &lt;b&gt;важливо&lt;/b&gt;</span></div><div><b>Атрибут</b><span>додаткова властивість тегу: &lt;a href=&quot;адреса&quot;&gt;, &lt;img src=&quot;файл&quot; alt=&quot;опис&quot;&gt;</span></div><div><b>Вкладеність</b><span>теги вкладають один в одний, як матрьошки: &lt;p&gt;Це &lt;b&gt;жирне&lt;/b&gt; слово&lt;/p&gt;</span></div></div>
+    <h3 class="t-h">Будова HTML-документа</h3>
+    <figure style="margin:12px 0 16px"><figcaption style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px">Найпростіша веб-сторінка — файл index.html</figcaption><pre style="margin:0;background:#0b1024;border:1px solid var(--border-strong);border-radius:12px;padding:14px 16px;overflow-x:auto;font:600 14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#d9def5;white-space:pre">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;uk&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Моя перша сторінка&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Привіт, світе!&lt;/h1&gt;
+    &lt;p&gt;Це мій перший абзац.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre></figure>
+    <ul class="t-list"><li>&lt;!DOCTYPE html&gt; — повідомляє браузеру, що це документ HTML5.</li><li>&lt;html&gt; — «коробка» для всього документа; lang=&quot;uk&quot; — мова сторінки.</li><li>&lt;head&gt; — службова частина: кодування, назва вкладки (&lt;title&gt;), підключення стилів. Її не видно на сторінці.</li><li>&lt;body&gt; — усе, що видно на екрані: заголовки, текст, картинки, посилання.</li></ul>
+    <h3 class="t-h">Найважливіші теги</h3>
+    <div class="t-cards"><div><b>&lt;h1&gt; … &lt;h6&gt;</b><span>заголовки шести рівнів: h1 — найголовніший, один на сторінку</span></div><div><b>&lt;p&gt;</b><span>абзац тексту</span></div><div><b>&lt;b&gt;, &lt;strong&gt;</b><span>жирне виділення (strong — ще й «важливо» за змістом)</span></div><div><b>&lt;i&gt;, &lt;em&gt;</b><span>курсив</span></div><div><b>&lt;br&gt;</b><span>перенесення на новий рядок</span></div><div><b>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</b><span>маркований і нумерований списки, li — пункт списку</span></div><div><b>&lt;a href=&quot;…&quot;&gt;</b><span>гіперпосилання на іншу сторінку чи сайт</span></div><div><b>&lt;img src=&quot;…&quot; alt=&quot;…&quot;&gt;</b><span>зображення; alt — опис для тих, хто не бачить картинку</span></div><div><b>&lt;table&gt;, &lt;tr&gt;, &lt;td&gt;</b><span>таблиця, її рядок і клітинка</span></div><div><b>&lt;div&gt;</b><span>блок-контейнер для групування частин сторінки</span></div></div>
+    <figure style="margin:12px 0 16px"><figcaption style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px">Приклад: список і посилання</figcaption><pre style="margin:0;background:#0b1024;border:1px solid var(--border-strong);border-radius:12px;padding:14px 16px;overflow-x:auto;font:600 14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#d9def5;white-space:pre">&lt;h2&gt;Мої навички&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Працюю з комп’ютером&lt;/li&gt;
+  &lt;li&gt;Знаю &lt;b&gt;HTML&lt;/b&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Більше — на &lt;a href=&quot;https://uk.wikipedia.org&quot;&gt;Вікіпедії&lt;/a&gt;.&lt;/p&gt;</pre></figure>
+    <h3 class="t-h">HTML, CSS і JavaScript — команда сайту</h3>
+    <div class="t-cards"><div><b>HTML — каркас</b><span>структура й вміст сторінки: що де стоїть (стіни будинку)</span></div><div><b>CSS — оздоблення</b><span>кольори, шрифти, відступи, розташування блоків (фарба й меблі)</span></div><div><b>JavaScript — «електрика»</b><span>поведінка: кнопки, анімації, перевірка форм (світло вмикається)</span></div></div>
+    <h3 class="t-h">Як створити й переглянути свою сторінку</h3>
+    <ol class="t-timeline"><li><span class="tl-date">Крок 1</span><span class="tl-text">Відкрий текстовий редактор: Блокнот або Visual Studio Code (не Word!).</span></li><li><span class="tl-date">Крок 2</span><span class="tl-text">Напиши розмітку і збережи файл з розширенням .html, наприклад index.html, кодування UTF-8.</span></li><li><span class="tl-date">Крок 3</span><span class="tl-text">Відкрий файл у браузері — двічі клацни по ньому.</span></li><li><span class="tl-date">Крок 4</span><span class="tl-text">Змінив код — збережи файл і онови сторінку (F5).</span></li><li><span class="tl-date">Крок 5</span><span class="tl-text">Ctrl + U показує код будь-якої сторінки, F12 — інструменти розробника.</span></li></ol>
+    <h3 class="t-h">Типові помилки новачків</h3>
+    <ul class="t-list"><li>Забули закрити парний тег: &lt;p&gt;Текст без &lt;/p&gt; — далі все «зливається».</li><li>Переплутали вкладеність: &lt;b&gt;&lt;i&gt;текст&lt;/b&gt;&lt;/i&gt; — правильно &lt;b&gt;&lt;i&gt;текст&lt;/i&gt;&lt;/b&gt;.</li><li>Відкрили одним тегом, а закрили іншим: &lt;h2&gt;…&lt;/h3&gt;.</li><li>Картинка без alt — людина з вадами зору не дізнається, що на ній.</li><li>Зберегли файл як .txt, а не .html, або не в UTF-8 — замість літер «кракозябри».</li></ul>
+    <div class="t-block"><h4>Перевір себе</h4><ol class="t-quiz"><li>Що таке гіпертекст? Наведи приклад із повсякденного життя.</li><li>Чим HTML відрізняється від мови програмування?</li><li>Чим парний тег відрізняється від одиночного? Наведи по два приклади.</li><li>Що записують у &lt;head&gt;, а що — у &lt;body&gt;?</li><li>Навіщо зображенню атрибут alt?</li><li>Яку роль у сайті виконують HTML, CSS і JavaScript?</li></ol></div>
     <div class="t-block"><h4>Ключові поняття</h4><dl class="t-terms">
       <div><dt>HTML</dt><dd>мова розмітки гіпертекстових документів</dd></div>
       <div><dt>Тег</dt><dd>команда розмітки в кутових дужках, напр. &lt;p&gt;</dd></div>
       <div><dt>Гіперпосилання</dt><dd>елемент, що веде до іншого документа</dd></div>
       <div><dt>CSS</dt><dd>мова опису зовнішнього вигляду сторінки</dd></div>
+      <div><dt>Атрибут</dt><dd>додаткова властивість тегу, напр. href у посиланні</dd></div>
+      <div><dt>Парний тег</dt><dd>тег із відкривальною й закривальною частиною: &lt;p&gt;…&lt;/p&gt;</dd></div>
+      <div><dt>Браузер</dt><dd>програма, що читає HTML і показує сторінку</dd></div>
+      <div><dt>Веб-сторінка</dt><dd>гіпертекстовий документ, записаний мовою HTML</dd></div>
     </dl></div>
+    <div class="t-block"><h4>Матеріали на сайті</h4><div class="t-mat">
+      <a class="btn btn-ghost" href="html-maisternia">🧩 Інтерактив «Майстерня HTML»: збери свою першу веб-сторінку</a>
+    </div></div>
     <div class="t-block"><h4>Корисні ресурси</h4><ul class="t-res">
       <li><a class="" href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools HTML</a> — уроки з прикладами «спробуй сам»</li>
       <li><a class="" href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a> — довідник веб-технологій від Mozilla</li>
