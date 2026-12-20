@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<script>/*clean-url*/(function(){if(location.protocol==="file:")return;var p=location.pathname,q=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(q!==p)history.replaceState(null,"",q+location.search+location.hash);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Офіс документів — тематичне оцінювання</title>
+<meta name="description" content="Тематичне оцінювання з основ електронного документообігу: тести різних типів і діловий лист рекрутеру з резюме.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css?v=23f00d98">
+<style>
+.ed [hidden]{ display:none !important; }
+.ed{ --acc:#1f4fa3; --acc2:#3b6fd1; --stamp:#2350b5; --paper:#fffdf6; --lime:#c3f53c; }
+.ed-hero{ display:grid; grid-template-columns: 1.4fr .8fr; gap: 20px; align-items:end; margin-bottom: 20px; }
+@media (max-width: 860px){ .ed-hero{ grid-template-columns: 1fr; } }
+.ed-hero .lead{ margin-bottom: 14px; }
+.ed-chips{ display:flex; flex-wrap:wrap; gap: 8px; }
+.ed-chip{ font-size: 12.5px; font-weight: 800; color:#d9def5; background: rgba(255,255,255,.05); border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 12px; }
+.ed-rules{ padding: 18px 20px; font-size: 13.5px; color: var(--muted); font-weight: 600; line-height: 1.6; }
+.ed-rules b{ color: var(--ink); }
+.ed-rules table{ width:100%; border-collapse: collapse; margin-top: 6px; }
+.ed-rules td{ padding: 3px 0; border-bottom: 1px dashed var(--border); } .ed-rules td:last-child{ text-align:right; color: var(--ink); font-weight: 800; }
+.gate{ padding: 22px; max-width: 640px; margin: 0 auto 24px; }
+.gate h2{ font-family: var(--font-display); margin: 0 0 8px; font-size: 20px; }
+.gate p{ color: var(--muted); font-weight: 600; margin: 0 0 14px; font-size: 14px; line-height: 1.6; }
+.gate .row{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 600px){ .gate .row{ grid-template-columns: 1fr; } }
+.gate label{ display:grid; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.gate input, .gate select{ font: 600 15px var(--font-body); color: var(--ink); background: #0d1430; border: 1.5px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; }
+.gate .err{ color: #fb7185; font-weight: 800; font-size: 13px; margin-top: 8px; }
+.hudm{ display:grid; grid-template-columns: 1.4fr repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 720px){ .hudm{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.hudm div{ background: var(--glass); border:1px solid var(--border); border-radius: 16px; padding: 10px 14px; min-width: 0; }
+.hudm small{ display:block; font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.hudm b{ font-family: var(--font-display); font-size: 17px; font-weight: 700; white-space: nowrap; overflow:hidden; text-overflow: ellipsis; display:block; }
+.dbbar{ height: 8px; border-radius: 8px; background: rgba(255,255,255,.08); overflow:hidden; margin-top: 6px; }
+.dbbar i{ display:block; height:100%; width:0; background: linear-gradient(90deg, var(--acc2), var(--lime)); transition: width .5s; }
+.tickets{ display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+@media (max-width: 900px){ .tickets{ grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.tk{ appearance:none; text-align:left; border: 1.5px solid var(--border-strong); background: var(--panel); color: var(--ink); border-radius: 14px; padding: 10px 11px; cursor:pointer; font-family: var(--font-body); min-width:0; }
+.tk small{ display:block; font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.tk b{ display:block; font-size: 13px; font-weight: 800; line-height: 1.3; margin-top: 2px; }
+.tk .st{ display:block; margin-top: 5px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.tk.cur{ border-color: var(--lime); box-shadow: 0 0 0 3px rgba(195,245,60,.14); }
+.tk.done{ background: rgba(195,245,60,.07); } .tk.done .st{ color: var(--lime); }
+/* аркуш-папка */
+.desk{ background: var(--paper); color:#23262f; border-radius: 14px; box-shadow: var(--shadow-md); padding: 18px; position: relative; background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(31,79,163,.05) 31px 32px); }
+@media (max-width: 600px){ .desk{ padding: 12px; } }
+.zad{ background:#fff; border: 3px solid var(--acc); border-radius: 14px; overflow:hidden; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(31,79,163,.18); }
+.zad .zh{ background: var(--acc); color:#fff; display:flex; align-items:center; gap: 10px; padding: 10px 14px; font-weight: 900; font-size: 15px; letter-spacing: .4px; text-transform: uppercase; }
+.zad .zh .pts{ margin-left:auto; background:#fff; color: var(--acc); border-radius: 999px; padding: 3px 11px; font-size: 13px; text-transform: none; }
+.zad .zw{ padding: 12px 16px 0; font-size: 13.5px; font-weight: 700; color:#5b6070; }
+.zad .zt{ margin: 0; padding: 4px 16px 8px; font-size: 19px; font-weight: 900; color:#1b1e27; line-height: 1.35; }
+.zad .zk{ margin: 0 16px; font-size: 12.5px; font-weight: 900; color: var(--acc); text-transform: uppercase; letter-spacing: .4px; border-top: 1px dashed #d8dce6; padding-top: 10px; }
+.zad ol{ list-style:none; counter-reset: z; margin: 0; padding: 8px 16px 14px; display:grid; gap: 8px; }
+.zad li{ counter-increment: z; display:flex; gap: 10px; align-items:flex-start; font-size: 15px; font-weight: 600; color:#2d313c; line-height: 1.45; }
+.zad li::before{ content: counter(z); flex-shrink:0; width: 26px; height: 26px; border-radius: 50%; background:#fff4c2; border: 2px solid #e0b100; color:#7a5200; font-weight: 900; display:grid; place-items:center; font-size: 13px; }
+.theory{ background:#eef4ff; border:1px solid #b9cdf2; border-radius: 10px; margin-bottom: 14px; color:#2d313c; }
+.theory summary{ cursor:pointer; padding: 10px 14px; font-weight: 800; font-size: 14px; color: var(--acc); list-style: none; display:flex; align-items:center; gap: 8px; }
+.theory summary::-webkit-details-marker{ display:none; }
+.theory summary::after{ content:'показати ▾'; margin-left:auto; font-size: 12px; }
+.theory[open] summary::after{ content:'сховати ▴'; }
+.theory ul{ margin: 0; padding: 0 16px 12px 32px; font-size: 14px; line-height: 1.6; font-weight: 600; }
+.card{ background:#fff; border:1px solid #d8dce6; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.card .q{ font-size: 15.5px; font-weight: 800; margin: 0 0 10px; line-height: 1.45; display:flex; gap: 8px; }
+.card .q .n{ flex-shrink:0; width: 24px; height: 24px; border-radius: 6px; background: var(--acc); color:#fff; display:grid; place-items:center; font-size: 12.5px; }
+.opts{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 600px){ .opts{ grid-template-columns: 1fr; } }
+.opt{ appearance:none; text-align:left; display:flex; gap: 10px; align-items:center; border: 2px solid #d2d6df; border-radius: 10px; padding: 10px 12px; cursor:pointer; font: 600 14.5px var(--font-body); background:#fff; color:#1b1e27; }
+.opt .box{ flex-shrink:0; width: 20px; height: 20px; border: 2px solid #9aa1b1; border-radius: 50%; display:grid; place-items:center; font-size: 12px; color:#fff; }
+.opt.sq .box{ border-radius: 5px; }
+.opt.sel{ border-color: var(--acc); background:#eef4ff; }
+.opt.sel .box{ background: var(--acc); border-color: var(--acc); }
+.opt.sel .box::after{ content:'✔'; }
+.opt:disabled{ cursor: default; }
+.tfb{ display:flex; gap: 8px; flex-wrap: wrap; }
+.tfb .opt{ flex: 1 1 140px; justify-content:center; font-weight: 800; }
+.mrow{ display:grid; grid-template-columns: 150px minmax(0,1fr); gap: 10px; align-items:center; padding: 8px 0; border-top: 1px solid #eceef3; }
+.mrow:first-child{ border-top: 0; }
+@media (max-width: 600px){ .mrow{ grid-template-columns: 1fr; gap: 6px; } }
+.term{ font-weight: 900; font-size: 15px; background:#fff4c2; border: 1.5px solid #e0b100; border-radius: 8px; padding: 8px 10px; text-align:center; }
+.ed select.sel2{ width: 100%; font: 600 14px var(--font-body); color:#1b1e27; background:#fff; border: 2px solid #d2d6df; border-radius: 10px; padding: 9px 10px; }
+.ed select.sel2.on{ border-color: var(--acc); background:#eef4ff; }
+.ord{ display:grid; gap: 8px; }
+.oi{ display:grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; align-items:center; background:#fff; border: 2px solid #d2d6df; border-radius: 10px; padding: 8px 10px; font-size: 15px; font-weight: 700; }
+.oi .no{ width: 30px; height: 30px; border-radius: 50%; background: var(--acc); color:#fff; display:grid; place-items:center; font-weight: 900; }
+.oi .mv{ display:flex; gap: 4px; }
+.oi .mv button{ width: 38px; height: 34px; border: 1.5px solid #b9c0cf; background:#f4f6fa; border-radius: 8px; cursor:pointer; font-size: 14px; font-weight: 900; color: var(--acc); }
+.oi .mv button:disabled{ opacity: .3; cursor: default; }
+/* вакансії і пошта */
+.jobs{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 760px){ .jobs{ grid-template-columns: 1fr; } }
+.job{ appearance:none; text-align:left; background:#fff; border: 2px solid #d2d6df; border-radius: 12px; padding: 12px; cursor:pointer; font: 600 13.5px var(--font-body); color:#2d313c; line-height: 1.5; position: relative; }
+.job .ic{ font-size: 26px; } .job b{ display:block; font-size: 16px; color:#1b1e27; margin: 2px 0; }
+.job .mail{ display:inline-block; margin-top: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background:#eef4ff; color: var(--acc); border-radius: 6px; padding: 3px 6px; font-weight: 700; word-break: break-all; }
+.job.sel{ border-color: var(--acc); box-shadow: 0 0 0 3px rgba(31,79,163,.18); }
+.job.sel::after{ content:'ОБРАНО'; position:absolute; top: 10px; right: 10px; border: 2.5px solid var(--stamp); color: var(--stamp); font-weight: 900; font-size: 12px; letter-spacing: 1px; padding: 2px 6px; border-radius: 6px; transform: rotate(-8deg); }
+.mailw{ background:#fff; border: 1px solid #c3c9d6; border-radius: 12px; overflow:hidden; box-shadow: 0 8px 24px rgba(20,30,60,.15); }
+.mailw .mh{ background:#2d313c; color:#fff; padding: 9px 14px; font-weight: 800; font-size: 14px; display:flex; justify-content:space-between; }
+.mf{ display:grid; grid-template-columns: 70px minmax(0,1fr); align-items:center; gap: 8px; padding: 6px 14px; border-bottom: 1px solid #eceef3; }
+.mf span{ font-size: 13.5px; font-weight: 800; color:#5b6070; }
+.mf input{ border: 0; outline: none; font: 600 15px var(--font-body); color:#1b1e27; padding: 8px 2px; background: transparent; min-width: 0; width: 100%; }
+.mf input:focus{ background:#f6f8fc; }
+.mailw textarea{ display:block; width: 100%; box-sizing: border-box; min-height: 260px; border: 0; outline: none; resize: vertical; font: 500 15px/1.6 var(--font-body); color:#1b1e27; padding: 12px 14px; }
+.att{ display:flex; flex-wrap: wrap; gap: 8px; align-items:center; padding: 10px 14px; border-top: 1px solid #eceef3; background:#f8f9fc; }
+.att .fl{ display:inline-flex; gap: 6px; align-items:center; background:#fff; border:1px solid #c3c9d6; border-radius: 8px; padding: 5px 8px; font-size: 13px; font-weight: 700; }
+.att .fl button{ border:0; background: transparent; cursor:pointer; font-weight: 900; color:#8a8f9c; }
+.clip{ border: 1.5px solid #b9c0cf; background:#fff; border-radius: 8px; padding: 7px 12px; font: 800 13.5px var(--font-body); cursor:pointer; color:#2d313c; }
+.files{ border-top: 1px solid #eceef3; padding: 10px 14px; background:#fffef4; }
+.files h6{ margin: 0 0 8px; font-size: 13px; }
+.files button{ display:flex; gap: 8px; align-items:center; width: 100%; text-align:left; border: 1px solid #d8dce6; background:#fff; border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; font: 600 14px var(--font-body); cursor:pointer; color:#1b1e27; }
+.files button:hover{ border-color: var(--acc); }
+.files button small{ margin-left:auto; color:#8a8f9c; font-size: 12px; }
+.sendbar{ display:flex; gap: 10px; align-items:center; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid #eceef3; }
+.sentnote{ background:#e3f6e3; border:1px solid #9fd89f; color:#107c10; border-radius: 8px; padding: 10px 12px; font-weight: 800; font-size: 14px; }
+.foot{ display:flex; gap: 10px; flex-wrap: wrap; align-items:center; margin-top: 14px; }
+.foot .note{ font-size: 13px; font-weight: 700; color:#5b6070; }
+.abtn{ border: 0; border-radius: 10px; padding: 11px 16px; font: 800 14.5px var(--font-body); cursor:pointer; background: var(--acc); color:#fff; }
+.abtn:hover{ background: var(--acc2); }
+.locked-note{ background:#e3f6e3; border:1px solid #9fd89f; color:#107c10; border-radius: 8px; padding: 10px 12px; font-weight: 800; font-size: 14px; }
+.cert{ margin-top: 18px; padding: 24px; text-align:center; }
+.cert .seal{ font-size: 46px; }
+.cert h2{ font-family: var(--font-display); margin: 6px 0; font-size: 22px; }
+.cert .big{ font-family: var(--font-display); font-size: 48px; font-weight: 700; background: linear-gradient(90deg, var(--acc2), var(--lime)); -webkit-background-clip:text; background-clip:text; color: transparent; }
+.cert .sub{ color: var(--muted); font-weight: 700; }
+.cert-grid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 16px 0; text-align:left; }
+@media (max-width: 600px){ .cert-grid{ grid-template-columns: 1fr 1fr; } }
+.cert-grid div{ background: rgba(255,255,255,.04); border:1px solid var(--border); border-radius: 12px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.cert-grid b{ display:block; color: var(--ink); font-size: 16px; font-family: var(--font-display); }
+.send-st{ font-weight: 800; font-size: 13.5px; margin-top: 10px; }
+.send-st.ok{ color: var(--green); } .send-st.err{ color: var(--red); }
+.toastm{ position: fixed; left:50%; bottom: 22px; transform: translate(-50%, 160%); background:#0f1a33; border:1px solid rgba(195,245,60,.5); color: var(--ink); border-radius: 14px; padding: 11px 18px; font-weight: 800; font-size: 14px; z-index: 300; transition: transform .35s cubic-bezier(.2,1.4,.4,1); max-width: calc(100vw - 32px); text-align:center; }
+.toastm.show{ transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="logo" href="../">
+      <img src="../assets/logo.png" alt="Логотип КПЛТ">
+      <span class="brand"><b>Інформатика</b><small>КПЛТ</small></span>
+    </a>
+    <div class="links">
+      <a href="../">Головна</a>
+      <a href="../#rozdily" class="active">Розділи</a>
+      <a href="../pidruchnyk">Підручник</a>
+      <a href="../submit">Здати роботу</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap ed">
+  <div class="ed-hero">
+    <div>
+      <div class="eyebrow">Розділ 11 · Тематичне оцінювання</div>
+      <h1>🗂️ Офіс документів</h1>
+      <p class="lead">Покажи, що знаєш електронний документообіг: тести різних типів, терміни, підписання КЕП і справжнє життєве завдання — діловий лист рекрутеру з резюме.</p>
+      <div class="ed-chips"><span class="ed-chip">🧩 6 блоків</span><span class="ed-chip">🎯 12 балів</span><span class="ed-chip">✉️ лист рекрутеру</span><span class="ed-chip">🔄 можна пройти ще раз</span><span class="ed-chip">📨 результат — учителю</span></div>
+    </div>
+    <div class="card-glass ed-rules">
+      <b>Бали за блоки</b>
+      <table>
+        <tr><td>1 · Одна відповідь</td><td>2,5</td></tr>
+        <tr><td>2 · Кілька відповідей</td><td>1,5</td></tr>
+        <tr><td>3 · Правда чи міф</td><td>1,5</td></tr>
+        <tr><td>4 · Відповідність</td><td>1,5</td></tr>
+        <tr><td>5 · Порядок дій</td><td>1</td></tr>
+        <tr><td>6 · Лист рекрутеру</td><td>4</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card-glass gate" id="gate">
+    <h2>🪪 Перепустка в офіс</h2>
+    <p>Кожен блок підтверджуй кнопкою «Здати блок» — після цього відповіді не змінити. Наприкінці побачиш оцінку й бали за кожен блок, а результат автоматично піде вчителю. Пройти ще раз можна після завершення — учитель бачить усі спроби.</p>
+    <div class="row">
+      <label>Прізвище<input id="lastname" autocomplete="family-name"></label>
+      <label>Ім’я<input id="firstname" autocomplete="given-name"></label>
+      <label>Група<select id="klass"><option value="">— обери —</option><option>101</option><option>102</option><option>105</option><option>109</option><option>110</option><option>201</option><option>202</option><option>205</option><option>209</option><option>210</option><option>301</option><option>310</option></select></label>
+    </div>
+    <button class="btn" type="button" id="startBtn">🔑 Увійти в офіс</button>
+    <div class="err" id="gateErr" hidden></div>
+  </div>
+  <div id="game" hidden>
+    <div class="hudm">
+      <div><small>Співробітник</small><b id="hWho">—</b></div>
+      <div><small>Блоки</small><b id="hDone">0 / 6</b></div>
+      <div><small>Час</small><b id="hTime">0:00</b></div>
+      <div><small>Виконано</small><div class="dbbar"><i id="hBar"></i></div></div>
+    </div>
+    <div class="tickets" id="tickets"></div>
+    <div class="desk" id="desk"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn btn-ghost btn-sm" type="button" id="finishBtn">🏁 Завершити оцінювання</button>
+    </div>
+  </div>
+  <div class="card-glass cert" id="cert" hidden>
+    <div class="seal" id="cSeal">🏅</div>
+    <div class="sub" id="cWho"></div>
+    <h2 id="cRank"></h2>
+    <div class="big" id="cScore"></div>
+    <div class="sub" id="cGrade"></div>
+    <div class="cert-grid" id="cGrid"></div>
+    <div class="send-st" id="sendSt"></div>
+    <button class="btn btn-ghost btn-sm" type="button" id="resendBtn" hidden>📨 Надіслати ще раз</button>
+    <div style="display:flex;justify-content:center;margin-top:14px"><button class="btn" type="button" id="againBtn">🔄 Пройти ще раз</button></div>
+  </div>
+</main>
+<div class="toastm" id="toast" role="status"></div>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-brand"><img src="../assets/logo.png" alt=""><div><b>Інформатика</b><small>Київський професійний ліцей транспорту</small></div></div>
+    <div class="sf-teacher">Викладач інформатики — <b>Шутько Максим Олександрович</b></div>
+    <div class="sf-links"><a href="../#rozdily">Розділи</a><a href="../submit">Здати роботу</a><a href="../qr-quest/">QR-квест</a><a href="https://kplt.in.ua/" target="_blank" rel="noopener">Сайт ліцею ↗</a></div>
+    <div class="sf-credits">Ілюстрації: <a href="https://storyset.com/" target="_blank" rel="noopener">Storyset</a>, <a href="https://undraw.co/" target="_blank" rel="noopener">unDraw</a></div>
+  </div>
+</footer>
+<script src="../assets/config.js"></script>
+<script>
+(function(){
+  var D = {"key": "inf-atest-r11", "lesson": "Розділ 11 — Тематичне оцінювання (Основи електронного документообігу)", "names": ["Одна відповідь", "Кілька відповідей", "Правда чи міф", "Відповідність", "Порядок дій", "Лист рекрутеру"], "maxp": [2.5, 1.5, 1.5, 1.5, 1, 4], "one": [["Як називається обов’язковий елемент оформлення документа (дата, підпис, номер)?", ["Реквізит", "Бланк", "Поле", "Штамп"]], ["У якому форматі краще надсилати резюме, щоб воно однаково виглядало на будь-якому пристрої?", ["PDF", "DOCX", "JPG", "TXT"]], ["Яким ключем власник підписує електронний документ?", ["Особистим ключем", "Відкритим ключем", "Паролем від пошти", "Ключем від Wi-Fi"]], ["Що таке СЕД?", ["Система електронного документообігу", "Сервіс електронних дописів", "Стандарт етикету документів", "Сховище електронних дисків"]], ["Який стандарт визначає правила оформлення документів в Україні?", ["ДСТУ 4163:2020", "ISO 9001", "ГОСТ 2.104", "Закон про освіту"]]], "many": [["Які з цих елементів — реквізити документа?", ["Дата", "Підпис", "Реєстраційний номер", "Колір паперу", "Улюблений шрифт автора"], [0, 1, 2]], ["Що допомагає зберегти документи конфіденційними?", ["Шифрування", "Розмежування прав доступу", "Публікація в соцмережах", "Пароль на архів", "Надсилання у відкритий чат"], [0, 1, 3]], ["Що з переліченого — технічні засоби обробки документів?", ["Сканер", "Google Документи", "БФП", "Шредер", "Програма OCR"], [0, 2, 3]]], "tf": [["Електронний документ із КЕП має таку саму юридичну силу, як паперовий.", true], ["Свій особистий ключ можна передати колезі, якщо йому довіряєш.", false], ["У діловому листі доречно ставити смайлики 😊, щоб лист був дружнім.", false], ["Резервна копія допомагає не втратити документи після збою комп’ютера.", true], ["Дату в документі записують цифрами, наприклад 14.11.2026.", true], ["Відкритий ключ потрібно тримати в секреті від усіх.", false]], "match": [["КЕП", "кваліфікований електронний підпис, що підтверджує автора документа"], ["СЕД", "програма, де документи створюють, погоджують і зберігають без паперу"], ["OCR", "розпізнавання тексту на скані чи фото"], ["БФП", "принтер, сканер і копір в одному пристрої"], ["Бланк", "аркуш із заздалегідь надрукованими реквізитами"], ["Резервна копія", "запасна копія даних на випадок втрати"]], "order": ["Відкрити сервіс підписання (наприклад, czo.gov.ua)", "Завантажити файл документа", "Обрати файл свого особистого ключа", "Ввести пароль до особистого ключа", "Натиснути «Підписати»", "Зберегти підписаний файл і надіслати отримувачу"], "jobs": [["cook", "👨‍🍳", "Кухар", "ресторан «Затишна кухня»", "Олена Коваленко", "hr@zatyshna-kukhnia.com.ua", "кухар", "Кухар"], ["mech", "🔧", "Автомеханік", "СТО «Мотор-Сервіс»", "Ірина Бондар", "job@motor-servis.com.ua", "автомеханік|механік", "Автомеханік"], ["oper", "💻", "Оператор комп’ютерного набору", "компанія «Документ Плюс»", "Андрій Мельник", "hr@dokument-plus.com.ua", "оператор", "Оператор"]], "who": [["🧑‍💼", "Офіс-менеджерка", "Почнемо з основ: обери одну правильну відповідь у кожному питанні."], ["🧑‍💼", "Офіс-менеджерка", "Тут правильних відповідей кілька — познач усі. Бал зараховується, лише якщо обрано всі правильні й жодної зайвої."], ["🕵️", "Перевіряльник фактів", "Про документи ходить багато міфів. Визнач, де правда, а де міф."], ["📚", "Архіваріус", "Розклади картки термінів: до кожного терміна обери його пояснення."], ["✍️", "Юрист", "Треба підписати договір кваліфікованим електронним підписом. Розстав кроки в правильному порядку."], ["💼", "Кар’єрний радник", "Час шукати роботу! Обери вакансію і напиши рекрутеру діловий електронний лист, щоб він розглянув твою кандидатуру. Не забудь прикріпити резюме."]], "tasks": [["Обери одну правильну відповідь у кожному з 5 питань.", ["Прочитай питання.", "Натисни один варіант відповіді.", "Коли відповіси на всі — натисни «Здати блок»."]], ["У кожному питанні познач усі правильні відповіді (їх кілька).", ["Прочитай питання.", "Натисни всі варіанти, які вважаєш правильними (позначка ✔).", "Повторне натискання знімає позначку.", "Натисни «Здати блок»."]], ["Для кожного твердження обери: «Правда» чи «Міф».", ["Прочитай твердження.", "Натисни ✅ Правда або ❌ Міф.", "Натисни «Здати блок»."]], ["До кожного терміна обери правильне пояснення.", ["Подивись на термін ліворуч.", "У списку праворуч обери його пояснення.", "Кожне пояснення використовуй лише один раз.", "Натисни «Здати блок»."]], ["Розстав 6 кроків підписання документа КЕП у правильному порядку.", ["Прочитай усі кроки.", "Кнопками ▲ і ▼ переміщуй крок вище чи нижче.", "Зверху має бути перший крок, внизу — останній.", "Натисни «Здати блок»."]], ["Напиши рекрутеру електронний лист і прикріпи резюме.", ["Обери вакансію, яка тобі підходить.", "Заповни поле «Кому» — адресу рекрутера бери з картки вакансії.", "Напиши зрозумілу тему листа.", "У тексті: привітайся, назви себе, напиши, на яку посаду претендуєш і чому підходиш (навчання, вміння).", "Заверши ввічливо, підпишись і залиш номер телефону.", "Натисни 📎 і прикріпи правильний файл резюме.", "Натисни «Надіслати лист»."]]], "theory": [["<b>Реквізит</b> — обов’язковий елемент документа: дата, номер, заголовок, підпис, печатка.", "<b>PDF</b> однаково виглядає на всіх пристроях — для резюме й договорів.", "<b>Особистий ключ</b> — підписує, <b>відкритий</b> — перевіряє підпис.", "<b>СЕД</b> — система електронного документообігу (наприклад, «Вчасно»).", "Правила оформлення документів задає <b>ДСТУ 4163:2020</b>."], ["Реквізити: назва організації, <b>дата</b>, <b>реєстраційний номер</b>, заголовок, текст, <b>підпис</b>, печатка.", "Конфіденційність: <b>шифрування</b>, <b>права доступу</b>, <b>паролі</b>, захищені канали.", "Технічні засоби — це пристрої: комп’ютер, принтер, <b>сканер</b>, <b>БФП</b>, <b>шредер</b>. Програми (Word, OCR) — програмні засоби."], ["Електронний документ із КЕП = паперовий з підписом: однакова <b>юридична сила</b>.", "<b>Особистий ключ</b> — як власноручний підпис: нікому не передають.", "Діловий стиль — ввічливо й стримано, <b>без смайликів</b>."], ["<b>КЕП</b> — підпис. <b>СЕД</b> — програма документообігу. <b>OCR</b> — розпізнавання тексту.", "<b>БФП</b> — «все в одному». <b>Бланк</b> — аркуш з готовими реквізитами. <b>Резервна копія</b> — запасна копія."], ["Підписують на czo.gov.ua, у «Дії» чи в програмі надавача послуг.", "Спочатку завантажують документ, потім особистий ключ і пароль до нього, лише тоді — «Підписати».", "Підписаний файл зберігають і надсилають."], ["<b>Тема</b>: коротко й по суті — «Резюме на вакансію кухаря — Іван Петренко».", "<b>Звертання</b>: «Доброго дня, пані Олено!» (не «Привіт»).", "<b>Основна частина</b>: хто ти, на яку посаду претендуєш, де навчаєшся, що вмієш.", "<b>Завершення</b>: «Дякую за увагу. З повагою, …» + номер телефону.", "<b>Вкладення</b>: резюме у PDF з назвою «Резюме_Прізвище_Посада.pdf».", "Без смайликів, сленгу й «!!!»."]]}, KEY = D.key, NAMES = D.names, MAXP = D.maxp;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(x){ return String(x).replace('.', ','); }
+  function half(c, n, max){ return Math.round(c / n * max * 2) / 2; }
+  function rint(n){ return Math.floor(Math.random() * n); }
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = rint(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var toastT; function toast(t){ var e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ e.classList.remove('show'); }, 2200); }
+
+  var S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function newState(who){
+    var sh = rint(4), ord;
+    do { ord = shuffle(D.order.map(function(x, i){ return i; })); } while (ord.every(function(x, i){ return x === i; }));
+    return { who: who, t0: Date.now(), cur: 0, locked: [false, false, false, false, false, false], done: false,
+      v: { one: D.one.map(function(q, i){ var pos = (i + sh) % 4, rest = shuffle(q[1].slice(1)); rest.splice(pos, 0, q[1][0]); return rest; }),
+           many: D.many.map(function(q){ return shuffle(q[1].map(function(x, i){ return i; })); }),
+           mright: shuffle(D.match.map(function(m, i){ return i; })) },
+      a: { one: D.one.map(function(){ return null; }), many: D.many.map(function(){ return []; }), tf: D.tf.map(function(){ return null; }),
+           match: D.match.map(function(){ return ''; }), order: ord,
+           mail: { job: null, to: '', subj: '', body: '', att: [], sent: false } },
+      u: { files: false } };
+  }
+  function job(){ var id = S.a.mail.job; for (var k = 0; k < D.jobs.length; k++) if (D.jobs[k][0] === id) return D.jobs[k]; return null; }
+  function files(){ var ln = S.who.lastname.replace(/\s+/g, '_'), j = job(), p = j ? j[7] : 'Посада';
+    return [['resume', '📄', 'Резюме_' + ln + '_' + p + '.pdf', '86 КБ'], ['photo', '🖼️', 'IMG_20261201_1432.jpg', '3,4 МБ'], ['docx', '📝', 'резюме новое (2) final.docx', '41 КБ'], ['game', '🎮', 'скріншот_гри.png', '1,2 МБ']]; }
+
+  // ---------- перевірка листа ----------
+  function low(x){ return String(x || '').toLowerCase().replace(/[’'ʼ`]/g, '’'); }
+  function mailChecks(){
+    var m = S.a.mail, j = job(), b = low(m.body), body = String(m.body || ''), sj = low(m.subj), who = S.who;
+    var first = body.trim().split(/\n/)[0] || '', fl = low(first);
+    var root = j ? new RegExp(j[6]) : /^$/;
+    var emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(body + m.subj) || /[:;]-?[)(DP]/.test(body);
+    var slang = /(^|[^а-яіїєґ])(привіт|прив|хай|пліз|плз|ок|окей|чмок|інфу|скиньте|скинь)([^а-яіїєґ]|$)/.test(b + ' ' + sj) || /!!/.test(body + m.subj);
+    return [
+      { q: 'Кому: адреса рекрутера', ok: !!j && low(m.to).trim() === j[5], your: m.to || '—' },
+      { q: 'Тема листа зрозуміла (резюме / вакансія / посада)', ok: sj.trim().length >= 10 && /(резюме|ваканс|кандидат|посад)/.test(sj), your: m.subj || '—' },
+      { q: 'Ввічливе звертання на початку', ok: /^(добр|доброго|шановн|вітаю|здрастуйте|добрий)/.test(fl.trim()), your: first.slice(0, 60) || '—' },
+      { q: 'Назвав(ла) себе (ім’я або прізвище)', ok: b.indexOf(low(who.firstname)) >= 0 || b.indexOf(low(who.lastname)) >= 0, your: '' },
+      { q: 'Вказано посаду з вакансії', ok: root.test(b), your: '' },
+      { q: 'Розповідь про себе: навчання, вміння, досвід (від 250 символів)', ok: body.replace(/\s+/g, ' ').trim().length >= 250 && /(навча|ліце|коледж|досвід|практик|вмію|навич|умію|знаю)/.test(b), your: body.replace(/\s+/g, ' ').trim().length + ' символів' },
+      { q: 'Ввічливе завершення («Дякую», «З повагою»)', ok: /(з повагою|дякую|з надією)/.test(b), your: '' },
+      { q: 'Контактний телефон', ok: /(\+?38)?[\s(-]*0\d{2}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}/.test(body), your: '' },
+      { q: 'Прикріплено резюме у PDF (і нічого зайвого)', ok: m.att.length === 1 && m.att[0] === 'resume', your: m.att.length ? m.att.map(function(id){ return files().filter(function(f){ return f[0] === id; })[0][2]; }).join(', ') : 'нічого' },
+      { q: 'Діловий стиль: без смайликів, сленгу й «!!»', ok: body.trim().length > 0 && !emoji && !slang, your: emoji ? 'є смайлики' : slang ? 'є сленг або «!!»' : '' },
+    ];
+  }
+
+  // ---------- оцінювання ----------
+  function grade(){
+    var a = S.a, v = S.v, R = [], it;
+    it = D.one.map(function(q, i){ var ch = a.one[i]; return { q: q[0], ok: ch != null && v.one[i][ch] === q[1][0], your: ch != null ? v.one[i][ch] : '—' }; });
+    R.push({ pts: it.filter(function(x){ return x.ok; }).length * .5, items: it });
+    it = D.many.map(function(q, i){ var got = a.many[i].slice().sort(), want = q[2].slice().sort(); return { q: q[0], ok: got.join() === want.join(), your: got.length ? got.map(function(k){ return q[1][k]; }).join(', ') : '—' }; });
+    R.push({ pts: it.filter(function(x){ return x.ok; }).length * .5, items: it });
+    it = D.tf.map(function(q, i){ return { q: q[0], ok: a.tf[i] === q[1], your: a.tf[i] == null ? '—' : a.tf[i] ? 'правда' : 'міф' }; });
+    R.push({ pts: it.filter(function(x){ return x.ok; }).length * .25, items: it });
+    it = D.match.map(function(m, i){ return { q: m[0], ok: a.match[i] === String(i), your: a.match[i] === '' ? '—' : D.match[+a.match[i]][1] }; });
+    R.push({ pts: half(it.filter(function(x){ return x.ok; }).length, it.length, 1.5), items: it });
+    var moved = a.orderTouched;
+    it = a.order.map(function(k, pos){ return { q: 'Крок ' + (pos + 1), ok: !!moved && k === pos, your: D.order[k] }; });
+    R.push({ pts: half(it.filter(function(x){ return x.ok; }).length, it.length, 1), items: it });
+    it = a.mail.sent ? mailChecks() : mailChecks().map(function(x){ x.ok = false; x.your = 'лист не надіслано'; return x; });
+    R.push({ pts: half(it.filter(function(x){ return x.ok; }).length, it.length, 4), items: it });
+    var total = R.reduce(function(s, r){ return s + r.pts; }, 0);
+    return { R: R, total: total, grade: Math.max(1, Math.round(total)) };
+  }
+
+  // ---------- HUD ----------
+  function paintHud(){
+    var n = S.locked.filter(Boolean).length;
+    $('hWho').textContent = S.who.lastname + ' ' + S.who.firstname + ' · ' + S.who.klass;
+    $('hDone').textContent = n + ' / 6'; $('hBar').style.width = (n / 6 * 100) + '%';
+    $('tickets').innerHTML = NAMES.map(function(nm, i){
+      return '<button type="button" class="tk' + (i === S.cur ? ' cur' : '') + (S.locked[i] ? ' done' : '') + '" data-i="' + i + '"><small>Блок ' + (i + 1) + ' · ' + fmt(MAXP[i]) + ' б</small><b>' + esc(nm) + '</b><span class="st">' + (S.locked[i] ? '✔ здано' : i === S.cur ? '● відкритий' : '○ очікує') + '</span></button>';
+    }).join('');
+  }
+  var tickT = null;
+  function clock(){ var s = Math.floor((Date.now() - S.t0) / 1000); $('hTime').textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  $('tickets').addEventListener('click', function(e){ var b = e.target.closest('.tk'); if (!b) return; S.cur = +b.getAttribute('data-i'); S.u.files = false; save(); paintHud(); render(); });
+
+  function zad(i){
+    var w = D.who[i], z = D.tasks[i];
+    return '<div class="zad"><div class="zh">📌 Завдання · блок ' + (i + 1) + ' з 6<span class="pts">' + fmt(MAXP[i]) + ' б</span></div><div class="zw">' + w[0] + ' ' + esc(w[1]) + ': ' + esc(w[2]) + '</div><p class="zt">' + esc(z[0]) + '</p><div class="zk">Як виконати</div><ol>' +
+      z[1].map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' +
+      '<details class="theory"><summary>📖 Коротка теорія</summary><ul>' + D.theory[i].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></details>';
+  }
+  function foot(i, ready){
+    if (S.locked[i]) return '<div class="foot"><div class="locked-note">✔ Блок здано. Відповіді вже не змінити — результат побачиш після завершення.</div></div>';
+    return '<div class="foot"><button class="abtn" type="button" data-act="lock">📤 Здати блок</button><span class="note">' + (ready ? 'Усе виконано.' : 'Є невиконані завдання — їх буде зараховано як неправильні.') + '</span></div>';
+  }
+  function render(){
+    var i = S.cur, L = S.locked[i], dis = L ? ' disabled' : '', a = S.a, v = S.v, h = zad(i), ready = true;
+    if (i === 0) h += D.one.map(function(q, k){
+      if (a.one[k] == null) ready = false;
+      return '<div class="card"><p class="q"><span class="n">' + (k + 1) + '</span>' + esc(q[0]) + '</p><div class="opts">' + v.one[k].map(function(o, j){ return '<button type="button" class="opt' + (a.one[k] === j ? ' sel' : '') + '" data-one="' + k + '" data-j="' + j + '"' + dis + '><span class="box"></span>' + esc(o) + '</button>'; }).join('') + '</div></div>';
+    }).join('');
+    if (i === 1) h += D.many.map(function(q, k){
+      if (!a.many[k].length) ready = false;
+      return '<div class="card"><p class="q"><span class="n">' + (k + 1) + '</span>' + esc(q[0]) + '</p><div class="opts">' + v.many[k].map(function(j){ return '<button type="button" class="opt sq' + (a.many[k].indexOf(j) >= 0 ? ' sel' : '') + '" data-many="' + k + '" data-j="' + j + '"' + dis + '><span class="box"></span>' + esc(q[1][j]) + '</button>'; }).join('') + '</div></div>';
+    }).join('');
+    if (i === 2) h += D.tf.map(function(q, k){
+      if (a.tf[k] == null) ready = false;
+      return '<div class="card"><p class="q"><span class="n">' + (k + 1) + '</span>' + esc(q[0]) + '</p><div class="tfb">' + [[true, '✅ Правда'], [false, '❌ Міф']].map(function(o){ return '<button type="button" class="opt' + (a.tf[k] === o[0] ? ' sel' : '') + '" data-tf="' + k + '" data-v="' + o[0] + '"' + dis + '>' + o[1] + '</button>'; }).join('') + '</div></div>';
+    }).join('');
+    if (i === 3){
+      h += '<div class="card">' + D.match.map(function(m, k){
+        if (a.match[k] === '') ready = false;
+        return '<div class="mrow"><div class="term">' + esc(m[0]) + '</div><select class="sel2' + (a.match[k] !== '' ? ' on' : '') + '" data-m="' + k + '"' + dis + '><option value="">— обери пояснення —</option>' + v.mright.map(function(j){ return '<option value="' + j + '"' + (a.match[k] === String(j) ? ' selected' : '') + '>' + esc(D.match[j][1]) + '</option>'; }).join('') + '</select></div>';
+      }).join('') + '</div>';
+    }
+    if (i === 4){
+      if (!a.orderTouched) ready = false;
+      h += '<div class="ord">' + a.order.map(function(k, pos){
+        return '<div class="oi"><span class="no">' + (pos + 1) + '</span><span>' + esc(D.order[k]) + '</span><span class="mv"><button type="button" data-up="' + pos + '"' + (L || pos === 0 ? ' disabled' : '') + ' aria-label="Вище">▲</button><button type="button" data-down="' + pos + '"' + (L || pos === a.order.length - 1 ? ' disabled' : '') + ' aria-label="Нижче">▼</button></span></div>';
+      }).join('') + '</div>';
+    }
+    if (i === 5){
+      var m = a.mail, j = job();
+      h += '<div class="jobs">' + D.jobs.map(function(x){ return '<button type="button" class="job' + (m.job === x[0] ? ' sel' : '') + '" data-job="' + x[0] + '"' + dis + '><span class="ic">' + x[1] + '</span><b>' + esc(x[2]) + '</b>' + esc(x[3]) + '<br>Рекрутер: ' + esc(x[4]) + '<br><span class="mail">' + esc(x[5]) + '</span></button>'; }).join('') + '</div>';
+      if (m.sent) h += '<div class="sentnote">✉️ Лист надіслано рекрутеру ' + esc(m.to) + '. Тепер натисни «Здати блок».</div>';
+      var mdis = (L || m.sent) ? ' disabled' : '';
+      h += '<div class="mailw" style="margin-top:12px"><div class="mh"><span>✉️ Нове повідомлення</span><span>— ▢ ✕</span></div>' +
+        '<label class="mf"><span>Кому</span><input id="mTo" value="' + esc(m.to) + '" placeholder="адреса рекрутера з картки вакансії" autocomplete="off"' + mdis + '></label>' +
+        '<label class="mf"><span>Тема</span><input id="mSubj" value="' + esc(m.subj) + '" placeholder="про що лист — коротко"' + mdis + '></label>' +
+        '<textarea id="mBody" placeholder="Текст листа: звертання, хто ти, на яку посаду претендуєш, чому підходиш, ввічливе завершення, підпис і телефон."' + mdis + '>' + esc(m.body) + '</textarea>' +
+        '<div class="att">' + m.att.map(function(id){ var f = files().filter(function(x){ return x[0] === id; })[0]; return '<span class="fl">' + f[1] + ' ' + esc(f[2]) + (mdis ? '' : ' <button type="button" data-unatt="' + id + '" aria-label="Прибрати">✕</button>') + '</span>'; }).join('') +
+        (mdis ? '' : '<button type="button" class="clip" data-act="files">📎 Прикріпити файл</button>') + '</div>' +
+        (S.u.files && !mdis ? '<div class="files"><h6>📁 Мої документи — обери файл:</h6>' + files().map(function(f){ return '<button type="button" data-att="' + f[0] + '">' + f[1] + ' ' + esc(f[2]) + '<small>' + f[3] + '</small></button>'; }).join('') + '</div>' : '') +
+        (mdis ? '' : '<div class="sendbar"><button class="abtn" type="button" data-act="send">📨 Надіслати лист</button><span class="note" style="font-size:12.5px;font-weight:700;color:#5b6070">Перед надсиланням перечитай лист — після цього його не змінити.</span></div>') + '</div>';
+      ready = m.sent;
+    }
+    h += foot(i, ready);
+    $('desk').innerHTML = h;
+  }
+
+  function keep(fn){ var y = window.scrollY; fn(); save(); render(); window.scrollTo(0, y); }
+  $('desk').addEventListener('click', function(e){
+    var t = e.target.closest('button'); if (!t) return;
+    var i = S.cur, a = S.a;
+    if (t.getAttribute('data-act') === 'lock') return lock(i);
+    if (S.locked[i]) return;
+    if (t.hasAttribute('data-one')) return keep(function(){ a.one[+t.getAttribute('data-one')] = +t.getAttribute('data-j'); });
+    if (t.hasAttribute('data-many')) return keep(function(){ var l = a.many[+t.getAttribute('data-many')], j = +t.getAttribute('data-j'), p = l.indexOf(j); if (p >= 0) l.splice(p, 1); else l.push(j); });
+    if (t.hasAttribute('data-tf')) return keep(function(){ a.tf[+t.getAttribute('data-tf')] = t.getAttribute('data-v') === 'true'; });
+    if (t.hasAttribute('data-up') || t.hasAttribute('data-down')) return keep(function(){
+      var p = +(t.getAttribute('data-up') || t.getAttribute('data-down')), q = t.hasAttribute('data-up') ? p - 1 : p + 1, o = a.order, x = o[p]; o[p] = o[q]; o[q] = x; a.orderTouched = true;
+    });
+    if (a.mail.sent) return;
+    if (t.hasAttribute('data-job')) return keep(function(){ a.mail.job = t.getAttribute('data-job'); });
+    if (t.getAttribute('data-act') === 'files') return keep(function(){ S.u.files = !S.u.files; });
+    if (t.hasAttribute('data-att')) return keep(function(){ var id = t.getAttribute('data-att'); if (a.mail.att.indexOf(id) < 0) a.mail.att.push(id); S.u.files = false; toast('📎 Файл прикріплено'); });
+    if (t.hasAttribute('data-unatt')) return keep(function(){ a.mail.att = a.mail.att.filter(function(x){ return x !== t.getAttribute('data-unatt'); }); });
+    if (t.getAttribute('data-act') === 'send'){
+      var m = a.mail;
+      if (!m.job){ toast('Спочатку обери вакансію ↑'); return; }
+      if (!m.to.trim() || !m.body.trim()){ toast('Заповни поле «Кому» і текст листа'); return; }
+      if (!m.subj.trim() && !confirm('Лист без теми. Усе одно надіслати?')) return;
+      if (!m.att.length && !confirm('Ти нічого не прикріпив(ла). Усе одно надіслати?')) return;
+      if (!confirm('Надіслати лист? Після цього його не змінити.')) return;
+      return keep(function(){ m.sent = true; S.u.files = false; toast('✉️ Лист надіслано!'); });
+    }
+  });
+  $('desk').addEventListener('change', function(e){
+    var t = e.target; if (S.locked[S.cur]) return;
+    if (t.hasAttribute('data-m')) keep(function(){ S.a.match[+t.getAttribute('data-m')] = t.value; });
+  });
+  $('desk').addEventListener('input', function(e){
+    var t = e.target, m = S.a.mail; if (S.locked[S.cur] || m.sent) return;
+    if (t.id === 'mTo') m.to = t.value; else if (t.id === 'mSubj') m.subj = t.value; else if (t.id === 'mBody') m.body = t.value; else return;
+    save();
+  });
+
+  function lock(i){
+    if (i === 5 && !S.a.mail.sent && !confirm('Лист ще не надіслано — за нього буде 0 балів. Усе одно здати блок?')) return;
+    if (!confirm('Здати блок ' + (i + 1) + '? Після цього відповіді змінити не можна.')) return;
+    S.locked[i] = true;
+    var nx = S.locked.indexOf(false); if (nx >= 0) S.cur = nx;
+    save(); paintHud(); render(); window.scrollTo({ top: $('tickets').getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+    toast(nx >= 0 ? '✔ Блок ' + (i + 1) + ' здано! Далі — блок ' + (nx + 1) : '✔ Усі блоки здано!');
+    if (nx < 0) finish(true);
+  }
+  $('finishBtn').addEventListener('click', function(){
+    var left = S.locked.filter(function(x){ return !x; }).length;
+    if (!confirm(left ? 'Не здано блоків: ' + left + '. Їх буде зараховано як є (порожнє — як неправильне). Завершити?' : 'Завершити оцінювання?')) return;
+    finish(true);
+  });
+
+  function rankOf(t){ return t >= 10 ? ['🏆', 'Експерт з документообігу'] : t >= 7 ? ['🥇', 'Фахівець з документообігу'] : t >= 4 ? ['🥈', 'Діловод'] : ['🎓', 'Стажер офісу']; }
+  function finish(send){
+    S.locked = S.locked.map(function(){ return true; });
+    var G = grade(); S.done = true; S.result = { total: G.total, grade: G.grade, parts: G.R.map(function(r){ return r.pts; }) }; S.t1 = S.t1 || Date.now(); save();
+    clearInterval(tickT); showCert(G);
+    if (send && !S.sent) sendResult(G);
+  }
+  function showCert(G){
+    $('gate').hidden = true; $('game').hidden = true; $('cert').hidden = false;
+    var rk = rankOf(G.total), sec = Math.round(((S.t1 || Date.now()) - S.t0) / 1000);
+    $('cSeal').textContent = rk[0]; $('cRank').textContent = rk[1];
+    $('cWho').textContent = 'Офіс документів · ' + S.who.lastname + ' ' + S.who.firstname + ', група ' + S.who.klass;
+    $('cScore').textContent = fmt(G.total) + ' / 12';
+    $('cGrade').textContent = 'Оцінка: ' + G.grade + ' з 12 · час: ' + Math.floor(sec / 60) + ' хв ' + sec % 60 + ' с';
+    $('cGrid').innerHTML = G.R.map(function(r, i){ return '<div>' + (i + 1) + '. ' + esc(NAMES[i]) + '<b>' + fmt(r.pts) + ' / ' + fmt(MAXP[i]) + '</b></div>'; }).join('');
+    paintSend();
+  }
+  function paintSend(){
+    var st = $('sendSt');
+    if (S.sent === true){ st.textContent = '✓ Результат надіслано вчителю.'; st.className = 'send-st ok'; $('resendBtn').hidden = true; }
+    else if (S.sent === 'err'){ st.textContent = '✕ Не вдалося надіслати результат. Перевір інтернет і натисни «Надіслати ще раз».'; st.className = 'send-st err'; $('resendBtn').hidden = false; }
+    else { st.textContent = '⏳ Надсилаю результат учителю…'; st.className = 'send-st'; $('resendBtn').hidden = true; }
+  }
+  function sendResult(G){
+    if (typeof SCRIPT_URL === 'undefined' || SCRIPT_URL.indexOf('ВСТАВ_СЮДИ') !== -1){ S.sent = 'err'; save(); paintSend(); return; }
+    var m = S.a.mail, j = job();
+    var L = ['РЕЗУЛЬТАТ (спроба ' + (S.attempt || 1) + '): ' + fmt(G.total) + '/12 балів — оцінка ' + G.grade + ' (' + rankOf(G.total)[1] + ')', 'Блоки: ' + G.R.map(function(r, i){ return (i + 1) + ') ' + fmt(r.pts) + '/' + fmt(MAXP[i]); }).join(', '), ''];
+    G.R.forEach(function(r, i){ L.push('— Блок ' + (i + 1) + ': ' + NAMES[i]); r.items.forEach(function(x){ L.push((x.ok ? '✓ ' : '✗ ') + x.q + (x.your ? ' → ' + x.your : '')); }); });
+    L.push('', '===== ЛИСТ УЧНЯ =====', 'Вакансія: ' + (j ? j[2] + ', ' + j[3] : '—') + (m.sent ? '' : ' (НЕ НАДІСЛАНО)'), 'Кому: ' + m.to, 'Тема: ' + m.subj, 'Вкладення: ' + (m.att.length ? m.att.map(function(id){ return files().filter(function(f){ return f[0] === id; })[0][2]; }).join(', ') : '—'), '', m.body);
+    var data = new URLSearchParams({ lastname: S.who.lastname, firstname: S.who.firstname, klass: S.who.klass, lesson: D.lesson, worktype: 'Тематичне оцінювання (авто)', link: '', answer: L.join('\n'), timestamp: new Date().toLocaleString('uk-UA') });
+    S.sent = null; paintSend();
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() })
+      .then(function(){ S.sent = true; save(); paintSend(); })
+      .catch(function(){ S.sent = 'err'; save(); paintSend(); });
+  }
+  $('resendBtn').addEventListener('click', function(){ sendResult(grade()); });
+
+  $('startBtn').addEventListener('click', function(){
+    var w = { lastname: $('lastname').value.trim(), firstname: $('firstname').value.trim(), klass: $('klass').value };
+    if (!w.lastname || !w.firstname || !w.klass){ $('gateErr').hidden = false; $('gateErr').textContent = 'Заповни, будь ласка, прізвище, ім’я та групу.'; return; }
+    var NK = KEY + '-tries', T = {}; try { T = JSON.parse(localStorage.getItem(NK)) || {}; } catch (e) {}
+    var wk = (w.lastname + '|' + w.firstname + '|' + w.klass).toLowerCase(); T[wk] = (T[wk] || 0) + 1;
+    try { localStorage.setItem(NK, JSON.stringify(T)); } catch (e) {}
+    S = newState(w); S.attempt = T[wk]; save(); begin();
+  });
+  $('againBtn').addEventListener('click', function(){
+    if (!confirm('Пройти оцінювання ще раз? Почнеш з нуля — учитель побачить обидва результати.')) return;
+    var who = S.who; S = null; try { localStorage.removeItem(KEY); } catch (e) {}
+    $('cert').hidden = true; $('gate').hidden = false; $('gateErr').hidden = true;
+    $('lastname').value = who.lastname; $('firstname').value = who.firstname; $('klass').value = who.klass;
+    window.scrollTo({ top: $('gate').getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+  });
+  function begin(){ $('gate').hidden = true; $('game').hidden = false; paintHud(); render(); clock(); tickT = setInterval(clock, 1000); }
+  if (S && S.done){ if (S.sent !== true) S.sent = 'err'; showCert(grade()); }
+  else if (S && S.who) begin();
+  window.__edo = { D: D, get S(){ return S; }, grade: grade, mailChecks: mailChecks, files: function(){ return files(); } };
+})();
+</script>
+</body>
+</html>
