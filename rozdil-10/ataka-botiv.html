@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<script>/*clean-url*/(function(){if(location.protocol==="file:")return;var p=location.pathname,q=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");if(q!==p)history.replaceState(null,"",q+location.search+location.hash);})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Атака ботів — ботнет і DDoS</title>
+<meta name="description" content="Інтерактив: як пристрій стає ботом і як захистити сайт від DDoS-атаки.">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../assets/style.css?v=23f00d98">
+<style>
+.bn [hidden]{ display:none !important; }
+.bn{ --acc:#fb7185; --mint:#5eead4; --gold:#fbbf24; }
+.bn-hero{ margin-bottom: 16px; }
+.bn-chips{ display:flex; flex-wrap:wrap; gap: 8px; }
+.bn-chip{ font-size: 12.5px; font-weight: 800; color:#d9def5; background: rgba(255,255,255,.05); border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 12px; }
+.steps3{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 0 0 14px; }
+.st3{ border: 1.5px solid var(--border-strong); background: var(--panel); border-radius: 12px; padding: 9px 12px; }
+.st3 small{ display:block; font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.st3 b{ font-size: 14px; }
+.st3.cur{ border-color: var(--acc); box-shadow: 0 0 0 3px rgba(251,113,133,.25); }
+.st3.ok{ border-color: rgba(94,234,212,.6); background: rgba(94,234,212,.08); } .st3.ok small{ color: var(--mint); }
+/* завдання */
+.zv{ background:#fff; color:#1b1e27; border: 3px solid var(--acc); border-radius: 14px; overflow:hidden; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(251,113,133,.2); }
+.zv .zh{ background: var(--acc); color:#2a0b12; padding: 8px 14px; font-weight: 900; font-size: 14px; letter-spacing: .4px; text-transform: uppercase; }
+.zv .zt{ margin: 0; padding: 12px 16px 4px; font-size: 19px; font-weight: 900; line-height: 1.35; }
+.zv .how{ padding: 4px 16px 12px; }
+.zv .how b{ font-size: 13px; color:#a3193b; text-transform: uppercase; letter-spacing: .3px; }
+.zv ol{ margin: 6px 0 0; padding-left: 22px; font-size: 15px; font-weight: 600; line-height: 1.5; }
+.theory{ margin: 0 0 14px; }
+.theory summary{ cursor:pointer; font-weight: 800; color: var(--mint); font-size: 14.5px; }
+.theory .tb{ margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border-strong); font-size: 14.5px; line-height: 1.55; }
+.theory .tb p{ margin: 0 0 8px; } .theory .tb ul{ margin: 0 0 8px; padding-left: 20px; }
+/* сцена */
+.scene{ display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 14px; }
+@media (max-width: 900px){ .scene{ grid-template-columns: 1fr; } }
+.map{ background:#0b1024; border: 1px solid var(--border-strong); border-radius: 14px; overflow:hidden; align-self:start; }
+@media (min-width: 901px){ .map{ position: sticky; top: 92px; } }
+.map svg{ display:block; width:100%; height:auto; }
+.flow{ stroke-dasharray: 6 6; animation: bnDash 1s linear infinite; }
+.flow.fast{ animation-duration: .4s; }
+@keyframes bnDash{ to{ stroke-dashoffset: -12; } }
+.pulse{ animation: bnPulse 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bnPulse{ 50%{ opacity:.45; } }
+.qcard{ padding: 16px 18px; }
+.qcard .sn{ font-size: 12px; font-weight: 800; color: var(--acc); text-transform: uppercase; letter-spacing: .5px; }
+.qcard h2{ font-family: var(--font-display); font-size: 20px; margin: 4px 0 8px; }
+.qcard .story{ font-size: 15.5px; line-height: 1.55; margin: 0 0 12px; color:#dfe4fb; }
+.qcard .q{ font-size: 16.5px; font-weight: 900; margin: 0 0 10px; }
+.opts{ display:grid; gap: 8px; }
+.op{ appearance:none; text-align:left; border: 2px solid var(--border-strong); background:#0d1430; color: var(--ink); border-radius: 12px; padding: 11px 13px; cursor:pointer; font: 700 15px/1.35 var(--font-body); display:flex; gap: 10px; align-items:flex-start; }
+.op:hover:not(:disabled){ border-color: var(--acc); }
+.op .mk{ flex: 0 0 22px; height: 22px; border-radius: 50%; border: 2px solid #5b668f; display:grid; place-items:center; font-size: 13px; }
+.op.multi .mk{ border-radius: 6px; }
+.op.sel{ border-color: var(--acc); background: rgba(251,113,133,.1); } .op.sel .mk{ background: var(--acc); border-color: var(--acc); color:#fff; }
+.op.good{ border-color: var(--green); background: rgba(52,211,153,.12); } .op.bad{ border-color: var(--red); background: rgba(251,113,133,.16); }
+.op:disabled{ cursor: default; }
+.devs{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.dv{ appearance:none; text-align:left; border: 2px solid var(--border-strong); background:#0d1430; color: var(--ink); border-radius: 12px; padding: 9px 11px; cursor:pointer; font-family: var(--font-body); }
+.dv .e{ font-size: 24px; } .dv b{ display:block; font-size: 14.5px; } .dv small{ display:block; color: var(--muted); font-weight: 700; font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
+.dv.sel{ border-color: var(--acc); background: rgba(251,113,133,.12); } .dv.sel b::after{ content: ' — захопить!'; color: var(--acc); }
+.dv.good{ border-color: var(--green); } .dv.bad{ border-color: var(--red); }
+.fb{ margin-top: 12px; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.5; font-weight: 600; }
+.fb b{ display:block; font-size: 16px; margin-bottom: 4px; }
+.fb.ok{ background: rgba(52,211,153,.12); border: 1.5px solid rgba(52,211,153,.6); } .fb.half{ background: rgba(251,191,36,.12); border: 1.5px solid rgba(251,191,36,.6); } .fb.no{ background: rgba(251,113,133,.12); border: 1.5px solid rgba(251,113,133,.6); }
+.act{ display:flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+/* хвилі */
+.wave{ display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 14px; align-items:start; }
+@media (max-width: 900px){ .wave{ grid-template-columns: 1fr; } }
+.atk{ border: 2px solid var(--red); background: rgba(251,113,133,.1); border-radius: 14px; padding: 14px 16px; }
+.atk .t{ font-size: 12px; font-weight: 800; color: var(--acc); text-transform: uppercase; letter-spacing: .5px; }
+.atk h2{ font-family: var(--font-display); font-size: 20px; margin: 4px 0 6px; }
+.atk p{ margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
+.atk .num{ display:inline-block; font-weight: 900; background: var(--red); color:#2a0b12; border-radius: 999px; padding: 3px 11px; font-size: 13.5px; }
+.budget{ margin: 12px 0 8px; font-weight: 800; font-size: 14.5px; }
+.budget .bar{ height: 10px; border-radius: 10px; background: rgba(255,255,255,.08); overflow:hidden; margin-top: 6px; }
+.budget .bar i{ display:block; height:100%; width:0; background: linear-gradient(90deg, var(--gold), var(--acc)); transition: width .3s; }
+.defs{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+@media (max-width: 560px){ .defs{ grid-template-columns: 1fr; } }
+.df{ appearance:none; text-align:left; border: 2px solid var(--border-strong); background:#0d1430; color: var(--ink); border-radius: 12px; padding: 10px 12px; cursor:pointer; font-family: var(--font-body); position: relative; }
+.df .e{ font-size: 22px; } .df b{ display:block; font-size: 14.5px; margin-top: 2px; padding-right: 64px; } .df small{ display:block; color: var(--muted); font-weight: 600; font-size: 12.5px; line-height: 1.4; margin-top: 3px; }
+.df .c{ position:absolute; right: 10px; top: 10px; font-weight: 900; font-size: 13px; color: var(--gold); }
+.df.on{ border-color: var(--mint); background: rgba(94,234,212,.1); } .df.on .c::before{ content: '✔ '; color: var(--mint); }
+.df:disabled{ cursor: default; opacity: .85; }
+.arena{ background:#0b1024; border: 1px solid var(--border-strong); border-radius: 14px; overflow:hidden; }
+.arena canvas{ display:block; width:100%; height:auto; }
+.meter{ padding: 10px 14px; }
+.meter .lbl{ display:flex; justify-content: space-between; font-weight: 800; font-size: 13.5px; }
+.meter .bar{ position: relative; height: 16px; border-radius: 10px; background: rgba(255,255,255,.08); overflow:hidden; margin-top: 6px; }
+.meter .bar i{ display:block; height:100%; width:0; background: var(--green); }
+.meter .bar u{ position:absolute; top:0; bottom:0; width: 2px; background:#fff; }
+.meter .cap{ position: relative; height: 16px; font-size: 11px; font-weight: 800; color: var(--muted); }
+.meter .cap span{ position:absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.res{ margin-top: 12px; border-radius: 12px; padding: 12px 14px; font-weight: 600; font-size: 15px; line-height: 1.5; }
+.res b{ display:block; font-size: 17px; margin-bottom: 4px; }
+.res.ok{ background: rgba(52,211,153,.12); border: 1.5px solid rgba(52,211,153,.6); } .res.no{ background: rgba(251,113,133,.12); border: 1.5px solid rgba(251,113,133,.6); }
+.hintb{ margin-top: 10px; border-radius: 12px; padding: 10px 14px; background: rgba(251,191,36,.12); border: 1.5px solid rgba(251,191,36,.6); font-weight: 700; font-size: 14.5px; }
+/* результат */
+.fin{ padding: 20px; text-align:center; }
+.fin .big{ font-family: var(--font-display); font-size: 46px; margin: 6px 0; }
+.fin .parts{ display:flex; gap: 10px; justify-content:center; flex-wrap: wrap; margin: 10px 0 4px; }
+.fin .parts span{ border: 1px solid var(--border-strong); border-radius: 12px; padding: 8px 14px; font-weight: 800; background: var(--panel); }
+.sendc{ padding: 18px 20px; margin-top: 16px; }
+.sendc h2{ font-family: var(--font-display); font-size: 19px; margin: 0 0 6px; }
+.sendc p{ color: var(--muted); font-weight: 600; font-size: 14px; margin: 0 0 12px; }
+.sendc .row{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 12px; }
+@media (max-width: 600px){ .sendc .row{ grid-template-columns: 1fr; } }
+.sendc label{ display:grid; gap: 5px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.sendc input, .sendc select{ font: 600 15px var(--font-body); color: var(--ink); background: #0d1430; border: 1.5px solid var(--border-strong); border-radius: 10px; padding: 10px 12px; }
+.send-st{ font-weight: 800; font-size: 13.5px; margin-top: 10px; } .send-st.ok{ color: var(--green); } .send-st.err{ color: var(--red); }
+.toastm{ position: fixed; left:50%; bottom: 22px; transform: translate(-50%, 160%); background:#0f1a33; border:1px solid rgba(251,113,133,.6); color: var(--ink); border-radius: 14px; padding: 11px 18px; font-weight: 800; font-size: 14px; z-index: 300; transition: transform .35s cubic-bezier(.2,1.4,.4,1); max-width: calc(100vw - 32px); text-align:center; }
+.toastm.show{ transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="logo" href="../">
+      <img src="../assets/logo.png" alt="Логотип КПЛТ">
+      <span class="brand"><b>Інформатика</b><small>КПЛТ</small></span>
+    </a>
+    <div class="links">
+      <a href="../">Головна</a>
+      <a href="../#rozdily" class="active">Розділи</a>
+      <a href="../pidruchnyk">Підручник</a>
+      <a href="../submit">Здати роботу</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap bn">
+  <div class="bn-hero">
+    <div class="eyebrow">Розділ 10 · Безпека комп’ютерних мереж</div>
+    <h1>🤖 Атака ботів</h1>
+    <p class="lead">Дізнайся, як звичайна домашня камера стає солдатом армії ботів, а потім сам захисти сайт від DDoS-атаки.</p>
+    <div class="bn-chips"><span class="bn-chip">🧟 Частина 1 · Шлях бота</span><span class="bn-chip">🛡️ Частина 2 · Захисти сервер</span><span class="bn-chip">🏆 12 балів</span><span class="bn-chip">📨 результат — учителю</span></div>
+  </div>
+  <div class="steps3" id="steps"></div>
+
+  <div class="zv" id="zv"></div>
+  <details class="theory" id="th1"><summary>📖 Коротка теорія: ботнет і DDoS</summary><div class="tb"><p><b>Ботнет</b> (від англ. <i>robot network</i>) — мережа заражених пристроїв, якими зловмисник керує віддалено. Кожен такий пристрій називають <b>ботом</b> або «зомбі»: власник зазвичай нічого не помічає.</p>
+<ul><li><b>Як пристрій стає ботом:</b> стандартний чи простий пароль, неоновлена прошивка, вірус із неперевіреного сайту або вкладення.</li>
+<li><b>C&amp;C-сервер</b> (Command and Control) — командний центр, через який зловмисник віддає накази всім ботам одночасно.</li>
+<li><b>Для чого ботнети:</b> DDoS-атаки, розсилання спаму, підбір паролів, крадіжка даних, майнінг криптовалюти.</li>
+<li><b>Приклад:</b> у 2016 році ботнет <b>Mirai</b> захопив сотні тисяч камер і роутерів зі стандартними паролями й «поклав» Twitter, Netflix і GitHub.</li></ul>
+<p><b>DDoS</b> (Distributed Denial of Service) — розподілена атака на відмову в обслуговуванні: тисячі ботів одночасно засипають сервер запитами, і справжні користувачі не можуть відкрити сайт.</p></div></details>
+  <details class="theory" id="th2" hidden><summary>📖 Коротка теорія: види DDoS і захист</summary><div class="tb"><p>Види DDoS-атак:</p>
+<ul><li><b>Об’ємні</b> (наприклад, <b>UDP-флуд</b>) — сервер засипають «сміттєвими» пакетами, щоб забити канал зв’язку.</li>
+<li><b>Атаки на рівні застосунку</b> (<b>HTTP-флуд</b>) — боти масово відкривають сторінки сайту, ніби звичайні відвідувачі.</li>
+<li><b>Протокольні</b> (наприклад, SYN-флуд) — боти «зависають» на півдорозі з’єднання й займають ресурси сервера.</li></ul>
+<p>Засоби захисту:</p>
+<ul><li><b>Брандмауер</b> — фільтрує пакети за правилами (порт, протокол, адреса).</li>
+<li><b>Обмеження частоти</b> (rate limiting) — не дає одній адресі надсилати забагато запитів.</li>
+<li><b>CDN</b> (наприклад, Cloudflare) — мережа серверів по світу, яка приймає й розподіляє трафік.</li>
+<li><b>Капча</b> («Я не робот») — відрізняє людей від ботів.</li>
+<li><b>Резерв потужності</b> — допомагає лише проти невеликих атак.</li></ul>
+<p>Українські державні сайти та банки регулярно відбивають DDoS-атаки; про інциденти повідомляє <b>CERT-UA</b>.</p></div></details>
+
+  <section id="p1">
+    <div class="scene">
+      <div class="map" id="map"></div>
+      <div class="card-glass qcard" id="qcard"></div>
+    </div>
+  </section>
+
+  <section id="p2" hidden>
+    <div class="wave">
+      <div>
+        <div class="atk" id="atk"></div>
+        <div class="budget"><span id="bud"></span><div class="bar"><i id="budBar"></i></div></div>
+        <div class="defs" id="defs"></div>
+      </div>
+      <div>
+        <div class="arena"><canvas id="cv" width="640" height="260"></canvas>
+          <div class="meter"><div class="lbl"><span>Навантаження на сервер</span><span id="ldv">0%</span></div><div class="bar"><i id="ld"></i><u id="ldMax"></u></div><div class="cap"><span>▲ межа сервера (100%)</span></div></div>
+        </div>
+        <div class="act"><button class="btn" type="button" id="goBtn">🚀 Запустити атаку</button></div>
+        <div id="wres"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="p3" hidden>
+    <div class="card-glass fin">
+      <div style="font-size:44px">🏁</div>
+      <h2 style="font-family:var(--font-display);margin:4px 0">Місію завершено!</h2>
+      <div class="big" id="total">0 / 12</div>
+      <div class="parts" id="parts"></div>
+      <div style="display:flex;justify-content:center;margin-top:14px"><button class="btn btn-ghost" type="button" id="againBtn">🔄 Пройти ще раз</button></div>
+    </div>
+    <div class="card-glass sendc">
+      <h2>📨 Надіслати результат учителю</h2>
+      <p>Впиши свої дані й натисни «Надіслати» — учитель отримає бали та твої відповіді.</p>
+      <div class="row">
+        <label>Прізвище<input id="lastname" autocomplete="family-name"></label>
+        <label>Ім’я<input id="firstname" autocomplete="given-name"></label>
+        <label>Група<select id="klass"><option value="">— обери —</option><option>101</option><option>102</option><option>105</option><option>109</option><option>110</option><option>201</option><option>202</option><option>205</option><option>209</option><option>210</option><option>301</option><option>310</option></select></label>
+      </div>
+      <button class="btn" type="button" id="sendBtn">📨 Надіслати</button>
+      <div class="send-st" id="sendSt"></div>
+    </div>
+  </section>
+</main>
+<div class="toastm" id="toast" role="status"></div>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-brand"><img src="../assets/logo.png" alt=""><div><b>Інформатика</b><small>Київський професійний ліцей транспорту</small></div></div>
+    <div class="sf-teacher">Викладач інформатики — <b>Шутько Максим Олександрович</b></div>
+    <div class="sf-links"><a href="../#rozdily">Розділи</a><a href="../submit">Здати роботу</a><a href="../qr-quest/">QR-квест</a><a href="https://kplt.in.ua/" target="_blank" rel="noopener">Сайт ліцею ↗</a></div>
+    <div class="sf-credits">Ілюстрації: <a href="https://storyset.com/" target="_blank" rel="noopener">Storyset</a>, <a href="https://undraw.co/" target="_blank" rel="noopener">unDraw</a></div>
+  </div>
+</footer>
+<script src="../assets/config.js"></script>
+<script>
+(function(){
+  var D = {"key": "inf-botnet", "lesson": "Розділ 10 — Принципи роботи бот-мережі (botnet). Особливості DDoS-атак (інтерактив «Атака ботів»)", "scenes": [["one", "Нова камера", "Олег купив Wi-Fi-камеру, щоб стежити за котом, поки він на парах. Підключив за 2 хвилини: логін \u003cb>admin\u003c/b>, пароль \u003cb>admin\u003c/b> — як було написано в коробці. Камера працює, кіт на екрані 🐈.", "Що Олег мав зробити першим ділом?", [["Змінити стандартний пароль на власний надійний", 1], ["Нічого — головне, що камера працює", 0], ["Заклеїти об’єктив камери стрічкою", 0]], "Стандартні паролі на кшталт admin/admin відомі всім — їх першими пробують програми-сканери ботнетів. Саме так у 2016 році ботнет Mirai захопив сотні тисяч камер і роутерів."], ["devs", "Сканер шукає жертв", "Програма-сканер зловмисника цілодобово перебирає адреси в інтернеті й на кожному пристрої пробує паролі \u003cb>admin\u003c/b>, \u003cb>12345\u003c/b>, \u003cb>password\u003c/b>. Вона дісталася до дому Олега.", "Познач усі пристрої, які сканер зможе захопити.", [], "Ботами стають пристрої зі стандартним або простим паролем і без оновлень: камера, телевізор і принтер. Роутер, ноутбук і смартфон захищені — сканер іде далі."], ["one", "Командний центр", "Захоплені пристрої тихо підключилися до сервера зловмисника й чекають наказів. Власники нічого не помічають: камера, як і раніше, показує кота. Таких «зомбі» по світу вже 50 000.", "Як називають сервер, через який зловмисник керує ботами?", [["C&C-сервер (командний центр)", 1], ["DNS-сервер", 0], ["Хмарне сховище", 0]], "C&C (Command and Control) — командний центр ботнета. Через нього зловмисник одночасно віддає команди тисячам ботів: розсилати спам, підбирати паролі або атакувати сайт."], ["one", "Наказ: атакувати!", "О 19:00, коли всі замовляють вечерю, командний центр дає наказ: усім ботам надсилати запити на сайт «Піца-Експрес». 50 000 пристроїв з різних країн роблять це одночасно — і сайт перестає відкриватися.", "Чому таку атаку не вдасться зупинити, просто заблокувавши одну IP-адресу?", [["Запити йдуть з тисяч різних адрес по всьому світу — атака розподілена", 1], ["IP-адреси взагалі не можна блокувати", 0], ["Атака йде через Bluetooth, а не через інтернет", 0]], "DDoS (Distributed Denial of Service) — розподілена атака на відмову в обслуговуванні. «Розподілена» означає, що трафік іде з тисяч пристроїв одночасно, тому одну адресу заблокувати мало."], ["many", "Ознаки зараження", "Після атаки Олег помітив дивне: удома все працює якось не так. Можливо, його пристрої стали ботами?", "Обери всі ознаки, що пристрій може бути частиною ботнета.", [["Інтернет гальмує, хоча ніхто нічого не завантажує", 1], ["Камера чи роутер гріються й блимають навіть уночі", 1], ["Пристрій сам перезавантажується або зависає", 1], ["Удень екран телефона яскравіший, ніж увечері", 0], ["Пристрій вимкнений з розетки", 0]], "Бот постійно надсилає трафік, тому гальмує інтернет, пристрій гріється й працює нестабільно. Якщо помітив таке — скинь пристрій до заводських налаштувань, онови прошивку й зміни пароль."], ["many", "Захисти свій дім", "Олег вирішив: більше ніяких зомбі вдома! Допоможи йому скласти план захисту.", "Обери всі дії, які справді захистять пристрої від ботнета.", [["Змінити стандартні паролі роутера й камер", 1], ["Вчасно оновлювати прошивку та програми", 1], ["Вимкнути віддалений доступ, якщо ним не користуєшся", 1], ["Наклеїти на роутер наліпку «Не зламувати»", 0], ["Встановлювати програми з неперевірених сайтів", 0], ["Поставити антивірус на ноутбук і телефон", 1]], "Головне правило: жодних стандартних паролів, регулярні оновлення, вимкнені непотрібні функції й антивірус. Так твій пристрій не стане солдатом чужої армії ботів."]], "devs": [["cam", "📷", "Камера", 62, 78, 1, "Пароль: admin · прошивка 2019 року"], ["rt", "📡", "Роутер", 150, 62, 0, "Пароль: Kit-Barsyk_2026! · оновлено вчора"], ["lap", "💻", "Ноутбук", 226, 104, 0, "Антивірус увімкнено · автооновлення"], ["tv", "📺", "Телевізор", 62, 176, 1, "5 років без оновлень · відкритий віддалений доступ"], ["pr", "🖨️", "Wi-Fi-принтер", 148, 196, 1, "Пароль: 12345"], ["ph", "📱", "Смартфон", 228, 194, 0, "Оновлений · програми лише з Google Play"]], "defs": [["fw", "🧱", "Брандмауер", 20, "Відкидає «сміттєві» пакети на непотрібні порти (UDP-флуд). Звичайні запити до сторінок пропускає."], ["rl", "⏱️", "Обмеження частоти запитів", 30, "Одна адреса не може надсилати сотні запитів на секунду. Відсікає 80% HTTP-флуду."], ["cap", "🤖", "Перевірка «Я не робот»", 30, "Відсіює 70% запитів ботів, але дратує справжніх покупців."], ["cdn", "☁️", "CDN-мережа (як Cloudflare)", 50, "Сотні серверів по світу приймають удар на себе: до вашого сервера доходить лише 15% трафіку."], ["big", "🖥️", "Потужніший сервер", 60, "Сервер витримує 180% замість 100%. Проти великих атак — марно витрачені гроші."]], "waves": [["UDP-флуд", "300", "300 ботів засипають сервер «сміттєвими» UDP-пакетами на порт, яким сайт навіть не користується. Сервер витрачає всі сили, щоб їх відкинути.", 150, 0, 40, 30, "Це сміттєві пакети на непотрібний порт. Який захист фільтрує пакети за правилами?"], ["HTTP-флуд", "3 000", "3 000 ботів по 100 разів на секунду відкривають головну сторінку сайту — ніби дуже «голодні» покупці. Пакети звичайні, тож брандмауер їх пропускає.", 0, 300, 30, 40, "Кожен бот надсилає сотні запитів на секунду. Обмеж, скільки запитів може зробити одна адреса."], ["Мегаатака", "50 000", "50 000 ботів з 40 країн: одночасно і сміттєві пакети, і шквал запитів до сторінок. До того ж 19:00 — справжніх клієнтів теж багато.", 400, 800, 50, 100, "Атака величезна: одного сервера не вистачить. Розподіли удар по серверах у світі (CDN) і додай захист від шквалу запитів."]], "tasks": {"1": ["Пройди «Шлях бота»: 6 сцен про те, як звичайна камера стає зброєю", ["Прочитай історію сцени й подивись на схему мережі.", "Обери відповідь. У сценах 2, 5 і 6 правильних відповідей \u003cb>кілька\u003c/b> — познач усі.", "Натисни «Відповісти» і прочитай пояснення.", "Натисни «Далі →», щоб перейти до наступної сцени."]], "2": ["Захисти сайт «Піца-Експрес» від 3 хвиль DDoS-атаки", ["Прочитай, яка атака летить на сервер (червона картка).", "Увімкни захист: натискай на картки захисту. Стеж за бюджетом — він обмежений!", "Натисни «🚀 Запустити атаку» і подивись, чи витримає сервер.", "Якщо сайт упав — зміни захист і спробуй ще раз (за кожну невдачу −0,5 бала)."]]}}, KEY = D.key, SC = D.scenes, DEV = D.devs, DF = D.defs, WV = D.waves;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(x){ return String(Math.round(x * 10) / 10).replace('.', ','); }
+  var toastT; function toast(t){ var e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ e.classList.remove('show'); }, 2400); }
+  function fresh(){ return { part: 1, sc: 0, sel: [], ans: [], p1: [], w: 0, on: [], fails: [0, 0, 0], wp: [], wlog: [[], [], []], wdone: false, last: null }; }
+  var S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  if (!S || !S.p1) S = fresh();
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function sum(a){ return a.reduce(function(x, y){ return x + (y || 0); }, 0); }
+
+  /* ---------- завдання й кроки ---------- */
+  function paintTop(){
+    var names = ['Шлях бота', 'Захисти сервер', 'Результат'];
+    $('steps').innerHTML = names.map(function(n, i){ var k = i + 1; return '<div class="st3' + (k === S.part ? ' cur' : '') + (k < S.part ? ' ok' : '') + '"><small>' + (k < S.part ? '✔ ' : '') + (k < 3 ? 'Частина ' + k : 'Фініш') + '</small><b>' + n + '</b></div>'; }).join('');
+    var t = D.tasks[S.part];
+    $('zv').hidden = !t;
+    if (t) $('zv').innerHTML = '<div class="zh">📌 Завдання · частина ' + S.part + ' / 2</div><p class="zt">' + t[0] + '</p><div class="how"><b>Як виконати</b><ol>' + t[1].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
+    $('th1').hidden = S.part !== 1; $('th2').hidden = S.part !== 2;
+    $('p1').hidden = S.part !== 1; $('p2').hidden = S.part !== 2; $('p3').hidden = S.part !== 3;
+  }
+
+  /* ---------- схема мережі (SVG) ---------- */
+  var CC = [452, 58], SCN = [345, 128], SRV = [582, 182];
+  var WORLD = [[350, 210], [385, 232], [420, 205], [460, 236], [492, 208], [372, 180], [520, 238], [440, 176]];
+  function node(x, y, e, lbl, cls, fill){
+    return '<g class="' + (cls || '') + '"><circle cx="' + x + '" cy="' + y + '" r="24" fill="' + (fill || '#141b38') + '" stroke="' + (fill ? '#fff' : '#3a4580') + '" stroke-width="1.5"/>' +
+      '<text x="' + x + '" y="' + (y + 9) + '" font-size="24" text-anchor="middle">' + e + '</text>' +
+      '<text x="' + x + '" y="' + (y + 40) + '" font-size="11" font-weight="700" fill="#c7cdea" text-anchor="middle">' + lbl + '</text></g>';
+  }
+  function line(a, b, col, cls, w){ return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + col + '" stroke-width="' + (w || 2) + '" class="' + (cls || '') + '"/>'; }
+  function svg(k, done){
+    var vul = function(d){ return d[5] === 1; };
+    var inf = k >= 2 && k <= 4 || (k === 1 && done);
+    var o = '<svg viewBox="0 0 640 262" xmlns="http://www.w3.org/2000/svg" font-family="Manrope, sans-serif">';
+    o += '<rect x="12" y="22" width="268" height="232" rx="16" fill="rgba(94,234,212,.04)" stroke="' + (k === 5 ? '#34d399' : '#3a4580') + '" stroke-dasharray="5 5"/>';
+    o += '<text x="24" y="16" font-size="12" font-weight="800" fill="#98a3c7">🏠 Дім Олега</text>';
+    if (k === 1) DEV.forEach(function(d){ o += line(SCN, [d[3], d[4]], vul(d) ? '#fbbf24' : '#5b668f', 'flow', 1.5); });
+    if (k >= 2 && k <= 3) { DEV.filter(vul).forEach(function(d){ o += line([d[3], d[4]], CC, '#fb7185', 'flow', 1.5); }); WORLD.forEach(function(p){ o += line(p, CC, 'rgba(251,113,133,.35)', 'flow', 1); }); }
+    if (k === 3) { DEV.filter(vul).concat(WORLD.map(function(p){ return [0, 0, 0, p[0], p[1]]; })).forEach(function(d){ o += line([d[3], d[4]], SRV, '#fb7185', 'flow fast', 2.5); }); }
+    if (k >= 2 && k <= 3) WORLD.forEach(function(p){ o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#fb7185" class="pulse"/><text x="' + p[0] + '" y="' + (p[1] + 4) + '" font-size="9" text-anchor="middle">🧟</text>'; });
+    if (k === 1) o += node(SCN[0], SCN[1], '👾', 'Сканер', 'pulse', '#7c2d12');
+    if (k >= 2 && k <= 3) o += node(CC[0], CC[1], '🕹️', 'C&C-сервер', '', '#7f1d1d');
+    if (k >= 3) o += node(SRV[0], SRV[1], k === 3 ? '🔥' : '🍕', k === 3 ? 'Сайт упав!' : 'Піца-Експрес', k === 3 ? 'pulse' : '', k === 3 ? '#7f1d1d' : '');
+    if (k === 5) o += '<text x="345" y="120" font-size="38" text-anchor="middle">👾</text><text x="345" y="122" font-size="44" text-anchor="middle" fill="#fb7185" font-weight="900">✕</text>';
+    DEV.forEach(function(d){
+      var red = inf && vul(d), fill = red ? '#7f1d1d' : (k === 5 ? '#064e3b' : (k === 0 && d[0] === 'cam' ? '#713f12' : ''));
+      o += node(d[3], d[4], d[1], d[2], '', fill);
+      if (red) o += '<text x="' + (d[3] + 19) + '" y="' + (d[4] - 14) + '" font-size="15">' + (k === 4 ? '⚠️' : '🧟') + '</text>';
+      if (k === 5) o += '<text x="' + (d[3] + 19) + '" y="' + (d[4] - 14) + '" font-size="15">🛡️</text>';
+    });
+    if (k === 0) o += '<rect x="86" y="96" width="96" height="22" rx="6" fill="#fbbf24"/><text x="134" y="111" font-size="12" font-weight="800" text-anchor="middle" fill="#2a1a00">admin / admin</text>';
+    return o + '</svg>';
+  }
+
+  /* ---------- частина 1 ---------- */
+  function scenePts(k, sel){
+    var s = SC[k];
+    if (s[0] === 'one') return s[4][sel[0]] && s[4][sel[0]][1] ? 1 : 0;
+    var items = s[0] === 'devs' ? DEV.map(function(d){ return d[5]; }) : s[4].map(function(o){ return o[1]; });
+    var miss = 0; items.forEach(function(ok, i){ if (!!ok !== (sel.indexOf(i) !== -1)) miss++; });
+    return miss === 0 ? 1 : miss === 1 ? .5 : 0;
+  }
+  function paintScene(){
+    var k = S.sc, s = SC[k], done = S.ans[k] != null, sel = done ? S.ans[k] : S.sel;
+    $('map').innerHTML = svg(k, done);
+    var h = '<div class="sn">Сцена ' + (k + 1) + ' / ' + SC.length + (s[0] !== 'one' ? ' · кілька відповідей' : '') + '</div><h2>' + esc(s[1]) + '</h2><p class="story">' + s[2] + '</p><p class="q">' + esc(s[3]) + '</p>';
+    if (s[0] === 'devs') {
+      h += '<div class="devs">' + DEV.map(function(d, i){ var c = sel.indexOf(i) !== -1 ? ' sel' : ''; if (done) c += d[5] ? ' good' : (sel.indexOf(i) !== -1 ? ' bad' : ''); return '<button type="button" class="dv' + c + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '><span class="e">' + d[1] + '</span><b>' + esc(d[2]) + '</b><small>' + esc(d[6]) + '</small></button>'; }).join('') + '</div>';
+    } else {
+      var multi = s[0] === 'many';
+      h += '<div class="opts">' + s[4].map(function(o, i){ var on = sel.indexOf(i) !== -1, c = on ? ' sel' : ''; if (done && on) c += o[1] ? ' good' : ' bad'; return '<button type="button" class="op' + (multi ? ' multi' : '') + c + '" data-i="' + i + '"' + (done ? ' disabled' : '') + '><span class="mk">' + (on ? '✓' : '') + '</span><span>' + esc(o[0]) + '</span></button>'; }).join('') + '</div>';
+    }
+    if (done) {
+      var p = S.p1[k], cls = p === 1 ? 'ok' : p ? 'half' : 'no';
+      h += '<div class="fb ' + cls + '" id="fb"><b>' + (p === 1 ? '✅ Правильно! +1 бал' : p ? '🟡 Майже! +0,5 бала' : '❌ Не зовсім. 0 балів') + '</b>' + esc(s[5]) + '</div>';
+      h += '<div class="act"><button class="btn" type="button" id="nextBtn">' + (k + 1 < SC.length ? 'Далі →' : 'До частини 2: Захисти сервер →') + '</button></div>';
+    } else {
+      h += '<div class="act"><button class="btn" type="button" id="ansBtn"' + (sel.length ? '' : ' disabled') + '>Відповісти</button></div>';
+    }
+    $('qcard').innerHTML = h;
+  }
+  $('qcard').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    var k = S.sc, s = SC[k];
+    if (b.id === 'ansBtn') { S.ans[k] = S.sel.slice().sort(); S.p1[k] = scenePts(k, S.sel); S.sel = []; save(); paintScene(); $('qcard').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    if (b.id === 'nextBtn') { if (k + 1 < SC.length) S.sc = k + 1; else S.part = 2; save(); paintAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (b.hasAttribute('data-i')) {
+      var i = +b.getAttribute('data-i');
+      if (s[0] === 'one') S.sel = [i];
+      else { var j = S.sel.indexOf(i); if (j === -1) S.sel.push(i); else S.sel.splice(j, 1); }
+      save(); paintScene();
+    }
+  });
+
+  /* ---------- частина 2 ---------- */
+  function cost(on){ return sum(on.map(function(id){ return DF.filter(function(d){ return d[0] === id; })[0][3]; })); }
+  function calc(w, on){
+    var has = function(id){ return on.indexOf(id) !== -1; };
+    var udp = has('fw') ? 0 : w[3], http = w[4] * (has('rl') ? .2 : 1) * (has('cap') ? .3 : 1), users = w[5], k = has('cdn') ? .15 : 1;
+    var cap = has('big') ? 180 : 100, load = (udp + http + users) * k;
+    return { udp: udp * k, http: http * k, users: users * k, load: load, cap: cap, ok: load <= cap };
+  }
+  function wavePts(f){ return Math.max(2 - .5 * f, .5); }
+  function paintWave(){
+    var w = WV[S.w], spent = cost(S.on), locked = S.wdone;
+    $('atk').innerHTML = '<div class="t">⚠️ Хвиля ' + (S.w + 1) + ' / ' + WV.length + '</div><h2>' + esc(w[0]) + '</h2><p>' + esc(w[2]) + '</p><span class="num">🧟 ботів: ' + w[1] + '</span> <span class="num" style="background:var(--green)">🙂 справжні клієнти: ' + w[5] + '%</span>';
+    $('bud').innerHTML = '💰 Бюджет на захист: витрачено <b>' + spent + '</b> з <b>' + w[6] + '</b> монет';
+    $('budBar').style.width = Math.min(100, spent / w[6] * 100) + '%';
+    $('defs').innerHTML = DF.map(function(d){ return '<button type="button" class="df' + (S.on.indexOf(d[0]) !== -1 ? ' on' : '') + '" data-d="' + d[0] + '"' + (locked || running ? ' disabled' : '') + '><span class="c">' + d[3] + ' 💰</span><span class="e">' + d[1] + '</span><b>' + esc(d[2]) + '</b><small>' + esc(d[4]) + '</small></button>'; }).join('');
+    $('goBtn').hidden = locked; $('goBtn').disabled = running;
+    var r = '';
+    if (S.last) {
+      var c = S.last;
+      r += '<div class="res ' + (c.ok ? 'ok' : 'no') + '" id="wr"><b>' + (c.ok ? '✅ Сайт вистояв! Клієнти отримали свою піцу 🍕' : '💥 Сайт упав: «503 Service Unavailable»') + '</b>Навантаження <b style="display:inline;font-size:inherit">' + Math.round(c.load / c.cap * 100) + '%</b> від можливостей сервера: сміттєві пакети — ' + fmt(c.udp) + ', запити ботів — ' + fmt(c.http) + ', справжні клієнти — ' + fmt(c.users) + ' (сервер витримує ' + c.cap + ').' + (c.ok && S.on.indexOf('cap') !== -1 ? ' Щоправда, частина покупців пішла — їх розізлила капча 😤.' : '') + '</div>';
+    }
+    if (locked) r += '<div class="act"><button class="btn" type="button" id="wNext">' + (S.w + 1 < WV.length ? 'Наступна хвиля →' : 'До результатів 🏁') + '</button></div>';
+    else if (S.last && !S.last.ok) {
+      if (S.fails[S.w] >= 2) r += '<div class="hintb">💡 Підказка: ' + esc(w[7]) + '</div>';
+      r += '<p style="font-weight:700;margin:10px 0 0">Зміни захист і спробуй ще раз. За цю хвилю зараз можна отримати ' + fmt(wavePts(S.fails[S.w])) + ' бала.</p>';
+      if (S.fails[S.w] >= 3) r += '<div class="act"><button class="btn btn-ghost btn-sm" type="button" id="wSkip">Пропустити хвилю (0 балів)</button></div>';
+    }
+    $('wres').innerHTML = r;
+    drawArena(null, 0);
+  }
+  $('defs').addEventListener('click', function(e){
+    var b = e.target.closest('.df'); if (!b || b.disabled) return;
+    var id = b.getAttribute('data-d'), j = S.on.indexOf(id), w = WV[S.w];
+    if (j !== -1) S.on.splice(j, 1);
+    else { if (cost(S.on.concat([id])) > w[6]) { toast('💰 Не вистачає бюджету! Вимкни інший захист.'); return; } S.on.push(id); }
+    S.last = null; save(); paintWave();
+  });
+  $('wres').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'wNext' || b.id === 'wSkip') {
+      if (b.id === 'wSkip') { S.wp[S.w] = 0; }
+      if (S.w + 1 < WV.length) { S.w++; S.on = []; S.last = null; S.wdone = false; } else S.part = 3;
+      save(); paintAll(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  var running = false, cv = $('cv'), cx = cv.getContext('2d');
+  function drawArena(parts, prog){
+    var W = cv.width, H = cv.height, on = S.on, has = function(id){ return on.indexOf(id) !== -1; };
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = 'rgba(251,113,133,.08)'; cx.fillRect(0, 0, 96, H);
+    for (var i = 0; i < 40; i++) { cx.fillStyle = '#fb7185'; cx.beginPath(); cx.arc(14 + (i % 5) * 17, 16 + Math.floor(i / 5) * 30 + (i % 2) * 8, 4, 0, 7); cx.fill(); }
+    cx.font = '800 12px Manrope, sans-serif'; cx.fillStyle = '#fecdd3'; cx.textAlign = 'center'; cx.fillText('🧟 БОТИ', 48, H - 8);
+    cx.font = '26px sans-serif'; cx.fillStyle = '#fff'; cx.fillText('🙂', 48, 128);
+    function gate(x, e, lbl, col){ cx.fillStyle = col; cx.fillRect(x - 3, 20, 6, H - 50); cx.font = '22px sans-serif'; cx.fillStyle = '#fff'; cx.fillText(e, x, 18); cx.font = '800 11px Manrope, sans-serif'; cx.fillStyle = '#c7cdea'; cx.fillText(lbl, x, H - 10); }
+    if (has('fw')) gate(250, '🧱', 'Брандмауер', 'rgba(251,191,36,.7)');
+    if (has('rl')) gate(310, '⏱️', 'Ліміт', 'rgba(167,139,250,.7)');
+    if (has('cap')) gate(370, '🤖', 'Капча', 'rgba(96,165,250,.7)');
+    if (has('cdn')) { cx.fillStyle = 'rgba(94,234,212,.12)'; cx.beginPath(); cx.ellipse(450, H / 2 - 6, 34, H / 2 - 30, 0, 0, 7); cx.fill(); cx.font = '26px sans-serif'; cx.fillStyle = '#fff'; cx.fillText('☁️', 450, H / 2); cx.font = '800 11px Manrope, sans-serif'; cx.fillStyle = '#c7cdea'; cx.fillText('CDN', 450, H - 10); }
+    if (parts) parts.forEach(function(p){ if (p.dead) return; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 3, 0, 7); cx.fill(); });
+    var res = S.last && !running ? S.last : null, big = has('big');
+    cx.fillStyle = res ? (res.ok ? 'rgba(52,211,153,.25)' : 'rgba(251,113,133,.35)') : '#141b38';
+    cx.strokeStyle = big ? '#fbbf24' : '#5b668f'; cx.lineWidth = 2;
+    cx.beginPath(); cx.roundRect ? cx.roundRect(540, 70, 86, 110, 12) : cx.rect(540, 70, 86, 110); cx.fill(); cx.stroke();
+    cx.font = (big ? 40 : 32) + 'px sans-serif'; cx.fillStyle = '#fff'; cx.fillText(res && !res.ok ? '💥' : '🍕', 583, 130);
+    cx.font = '800 11px Manrope, sans-serif'; cx.fillStyle = '#e6e9ff'; cx.fillText(res && !res.ok ? '503' : 'Піца-Експрес', 583, 162);
+    cx.fillStyle = '#c7cdea'; cx.fillText(big ? 'Сервер ×1,8' : 'Сервер', 583, H - 10);
+    var c = calc(WV[S.w], on), shown = (res || prog) ? c.load * (res ? 1 : prog) : 0, pct = Math.round(shown / c.cap * 100);
+    $('ldv').textContent = pct + '%'; $('ld').style.width = Math.min(100, pct / 2) + '%';
+    $('ld').style.background = pct > 100 ? 'var(--red)' : pct > 75 ? 'var(--gold)' : 'var(--green)'; $('ldMax').style.left = '50%';
+  }
+  function launch(){
+    if (running || S.wdone) return;
+    var w = WV[S.w], on = S.on.slice(), has = function(id){ return on.indexOf(id) !== -1; }, c = calc(w, on);
+    running = true; S.last = null; paintWave();
+    var parts = [], t0 = performance.now(), DUR = window.__bnFast ? 1 : 4200;
+    var rate = [['u', w[3], '#fbbf24'], ['h', w[4], '#fb7185'], ['g', w[5], '#34d399']];
+    function fate(type){
+      if (type === 'u' && has('fw')) return 250;
+      if (type === 'h' && has('rl') && Math.random() < .8) return 310;
+      if (type === 'h' && has('cap') && Math.random() < .7) return 370;
+      if (has('cdn') && Math.random() < .85) return 450;
+      return 560;
+    }
+    function step(now){
+      var p = Math.min(1, (now - t0) / DUR);
+      if (p < .85) rate.forEach(function(r){ var n = r[1] / 60; while (n > 0) { if (Math.random() < n) parts.push({ x: 96, y: 24 + Math.random() * (cv.height - 70), v: 4 + Math.random() * 3, c: r[2], end: fate(r[0]) }); n -= 1; } });
+      parts.forEach(function(q){ if (q.dead) return; q.x += q.v; if (q.x >= q.end) q.dead = true; });
+      if (parts.length > 900) parts = parts.filter(function(q){ return !q.dead; });
+      drawArena(parts, p);
+      if (p < 1) requestAnimationFrame(step); else finish();
+    }
+    function finish(){
+      running = false;
+      S.wlog[S.w].push({ on: on, ok: c.ok, load: Math.round(c.load / c.cap * 100) });
+      S.last = c;
+      if (c.ok) { S.wp[S.w] = wavePts(S.fails[S.w]); S.wdone = true; } else S.fails[S.w]++;
+      save(); paintWave();
+      var r = $('wr'); if (r) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    requestAnimationFrame(step);
+  }
+  $('goBtn').addEventListener('click', function(){ if (!S.on.length) { toast('Спершу увімкни хоча б один захист 🛡️'); return; } launch(); });
+
+  /* ---------- результат ---------- */
+  function paintFin(){
+    var a = sum(S.p1), b = sum(S.wp);
+    $('total').textContent = fmt(a + b) + ' / 12';
+    $('parts').innerHTML = '<span>🧟 Шлях бота: ' + fmt(a) + ' / 6</span>' + WV.map(function(w, i){ return '<span>🛡️ ' + esc(w[0]) + ': ' + fmt(S.wp[i] || 0) + ' / 2</span>'; }).join('');
+  }
+  $('againBtn').addEventListener('click', function(){ if (!confirm('Пройти ще раз? Поточний результат буде стерто.')) return; S = fresh(); save(); paintAll(); window.scrollTo({ top: 0 }); });
+  $('sendBtn').addEventListener('click', function(){
+    var st = $('sendSt'), w = { lastname: $('lastname').value.trim(), firstname: $('firstname').value.trim(), klass: $('klass').value };
+    if (!w.lastname || !w.firstname || !w.klass){ st.textContent = 'Заповни прізвище, ім’я та групу.'; st.className = 'send-st err'; return; }
+    if (typeof SCRIPT_URL === 'undefined' || SCRIPT_URL.indexOf('ВСТАВ_СЮДИ') !== -1){ st.textContent = '✕ Надсилання не налаштоване.'; st.className = 'send-st err'; return; }
+    var NK = KEY + '-tries', T = {}, who = (w.lastname + ' ' + w.firstname).toLowerCase(); try { T = JSON.parse(localStorage.getItem(NK)) || {}; } catch (e) {}
+    T[who] = (T[who] || 0) + 1; try { localStorage.setItem(NK, JSON.stringify(T)); } catch (e) {}
+    var a = sum(S.p1), b = sum(S.wp), L = ['Атака ботів: ' + fmt(a + b) + ' / 12 · спроба надсилання №' + T[who], '', '===== ЧАСТИНА 1. Шлях бота: ' + fmt(a) + ' / 6 ====='];
+    SC.forEach(function(s, k){
+      var sel = S.ans[k] || [], names = sel.map(function(i){ return s[0] === 'devs' ? DEV[i][2] : s[4][i][0]; });
+      L.push(fmt(S.p1[k] || 0) + ' б · ' + (k + 1) + '. ' + s[1] + ': ' + (names.join('; ') || '—'));
+    });
+    L.push('', '===== ЧАСТИНА 2. Захисти сервер: ' + fmt(b) + ' / 6 =====');
+    WV.forEach(function(wv, i){
+      L.push(fmt(S.wp[i] || 0) + ' б · Хвиля ' + (i + 1) + ' (' + wv[0] + ') — спроб: ' + S.wlog[i].length);
+      S.wlog[i].forEach(function(t, j){ L.push('   ' + (j + 1) + ') ' + (t.ok ? '✓ вистояв' : '✗ упав') + ', навантаження ' + t.load + '% · ' + t.on.map(function(id){ return DF.filter(function(d){ return d[0] === id; })[0][2]; }).join(', ')); });
+    });
+    var data = new URLSearchParams({ lastname: w.lastname, firstname: w.firstname, klass: w.klass, lesson: D.lesson, worktype: 'Інтерактив (авто)', link: '', answer: L.join('\n'), score: fmt(a + b) + ' / 12', timestamp: new Date().toLocaleString('uk-UA') });
+    st.textContent = 'Надсилаю…'; st.className = 'send-st';
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() })
+      .then(function(){ st.textContent = '✓ Надіслано! Учитель отримав твій результат.'; st.className = 'send-st ok'; })
+      .catch(function(){ st.textContent = '✕ Не вдалося надіслати. Перевір інтернет і спробуй ще раз.'; st.className = 'send-st err'; });
+  });
+
+  function paintAll(){ paintTop(); if (S.part === 1) paintScene(); if (S.part === 2) paintWave(); if (S.part === 3) paintFin(); }
+  paintAll();
+  window.__bn = { D: D, get S(){ return S; }, calc: calc, launch: launch, get running(){ return running; } };
+})();
+</script>
+</body>
+</html>
